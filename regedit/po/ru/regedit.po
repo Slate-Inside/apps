@@ -1,4 +1,4 @@
-# Russian for Raye (regedit).
+# Russian for Slate (regedit).
 msgid ""
 msgstr ""
 "Project-Id-Version: regedit\n"
@@ -321,8 +321,8 @@ msgid "Export registry file"
 msgstr "Экспорт файла реестра"
 
 msgctxt "@item file type"
-msgid "Registry files (*.rayereg)"
-msgstr "Файлы реестра (*.rayereg)"
+msgid "Registry files (*.slatereg)"
+msgstr "Файлы реестра (*.slatereg)"
 
 msgctxt "@title:window"
 msgid "Import registry file"

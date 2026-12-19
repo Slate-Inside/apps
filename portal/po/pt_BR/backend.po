@@ -1,4 +1,4 @@
-# Brazilian Portuguese for Raye (backend).
+# Brazilian Portuguese for Slate (backend).
 msgid ""
 msgstr ""
 "Project-Id-Version: backend\n"

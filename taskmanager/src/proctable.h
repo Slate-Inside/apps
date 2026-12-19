@@ -22,7 +22,7 @@
 #include <QByteArray>
 #include <QString>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 // SCHED_IDLE, the "efficiency mode" scheduling class. Spelled out rather
@@ -97,4 +97,4 @@ QString displayName(const QString &comm, const QByteArray &cmdline);
 // smaps_rollup is for the Details tab, on the selected row alone.
 qlonglong residentBytes(const ProcStat &stat, int pageSize);
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

@@ -12,7 +12,7 @@
 #include <QVariantList>
 #include <QVariantMap>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 class DeviceList : public DiffableListModel
@@ -35,4 +35,4 @@ private:
     QList<QVariantMap> m_rows;
 };
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

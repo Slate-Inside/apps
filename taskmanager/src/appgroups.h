@@ -20,7 +20,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 struct AppUnit {
@@ -124,4 +124,4 @@ enum class Priority { Low, BelowNormal, Normal, AboveNormal, High };
 Priority priorityForNice(int nice);
 int niceForPriority(Priority priority);
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

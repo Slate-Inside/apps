@@ -9,7 +9,7 @@
 #include <cerrno>
 #include <csignal>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 EndTaskStep nextEndTaskStep(const EndTaskRequest &request, qint64 graceMs)
@@ -87,4 +87,4 @@ QStringList reniceAsRoot(const ProcIdentity &identity, int nice, const QString &
             QString::number(identity.startTime), QString::number(nice), renice};
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

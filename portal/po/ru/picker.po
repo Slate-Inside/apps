@@ -1,4 +1,4 @@
-# Russian for Raye (picker).
+# Russian for Slate (picker).
 msgid ""
 msgstr ""
 "Project-Id-Version: picker\n"

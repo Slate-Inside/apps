@@ -6,7 +6,7 @@
 #
 # Each sound is one bar of a loop: the ring tool plays it over and over,
 # so it starts and ends in silence and its gap is part of the rhythm.
-# Same voice as the Raye sound theme (a soft glass tone over a small
+# Same voice as the Slate sound theme (a soft glass tone over a small
 # marimba body) and the same motif, the eye opening: E5, B5, G#5.
 # Only the standard library, so the package build needs nothing more.
 

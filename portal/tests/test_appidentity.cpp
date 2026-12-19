@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
-#include "raye/appidentity.h"
+#include "slate/appidentity.h"
 
 #include <QTest>
 
-using namespace Raye;
+using namespace Slate;
 using namespace Qt::StringLiterals;
 
 class TestAppIdentity : public QObject

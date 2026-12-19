@@ -135,13 +135,13 @@ private Q_SLOTS:
         const QByteArray unit = Rings::timerUnit(local(18, 7));
         QVERIFY(unit.contains("OnCalendar=2026-11-18 12:00:00 UTC"));
         QVERIFY(unit.contains("Persistent=true"));
-        QVERIFY(unit.contains("Unit=raye-clock-ring.service"));
+        QVERIFY(unit.contains("Unit=slate-clock-ring.service"));
     }
 
     void schedule_writes_and_removes_the_timer()
     {
         QTemporaryDir dir;
-        const QString timer = dir.path() + "/systemd/user/raye-clock-ring.timer";
+        const QString timer = dir.path() + "/systemd/user/slate-clock-ring.timer";
         QStringList calls;
         auto fake = [&calls](const QStringList &args) {
             calls << args.join(' ');
@@ -150,12 +150,12 @@ private Q_SLOTS:
         const QList<Alarm> alarms{daily("a", 7)};
         QCOMPARE(Schedule::apply(alarms, {}, {}, local(18, 6), toronto, timer, fake), Schedule::Action::Timer);
         QVERIFY(QFile::exists(timer));
-        QVERIFY(QFileInfo(dir.path() + "/systemd/user/timers.target.wants/raye-clock-ring.timer").isSymLink());
-        QVERIFY(calls.contains("restart raye-clock-ring.timer"));
+        QVERIFY(QFileInfo(dir.path() + "/systemd/user/timers.target.wants/slate-clock-ring.timer").isSymLink());
+        QVERIFY(calls.contains("restart slate-clock-ring.timer"));
 
         calls.clear();
         QCOMPARE(Schedule::apply(alarms, {}, {}, local(18, 7, 0, 5), toronto, timer, fake), Schedule::Action::StartNow);
-        QCOMPARE(calls, QStringList{"start --no-block raye-clock-ring.service"});
+        QCOMPARE(calls, QStringList{"start --no-block slate-clock-ring.service"});
 
         Alarm off = alarms.first();
         off.enabled = false;

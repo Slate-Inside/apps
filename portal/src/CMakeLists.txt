@@ -1,25 +1,25 @@
 # The backend. The files of xdg-desktop-portal-kde keep its words (and
-# its translations, installed by xdg-desktop-portal-kde); Raye's code
+# its translations, installed by xdg-desktop-portal-kde); Slate's code
 # and main.cpp use this package's catalog.
 
-# Raye's logic, without Wayland, so the tests can link it
-add_library(raye-portal-logic STATIC
-    raye/appidentity.cpp raye/appidentity.h
-    raye/pickerchoice.cpp raye/pickerchoice.h
-    raye/sharesessions.cpp raye/sharesessions.h)
-target_include_directories(raye-portal-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_compile_definitions(raye-portal-logic PRIVATE
-    TRANSLATION_DOMAIN="${RAYE_APP_DOMAIN}"
-    RAYE_PORTAL_PICKER=${RAYE_PORTAL_PICKER})
-target_link_libraries(raye-portal-logic PUBLIC
+# Slate's logic, without Wayland, so the tests can link it
+add_library(slate-portal-logic STATIC
+    slate/appidentity.cpp slate/appidentity.h
+    slate/pickerchoice.cpp slate/pickerchoice.h
+    slate/sharesessions.cpp slate/sharesessions.h)
+target_include_directories(slate-portal-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_definitions(slate-portal-logic PRIVATE
+    TRANSLATION_DOMAIN="${SLATE_APP_DOMAIN}"
+    SLATE_PORTAL_PICKER=${SLATE_PORTAL_PICKER})
+target_link_libraries(slate-portal-logic PUBLIC
     Qt::Core Qt::DBus KF6::ConfigCore KF6::I18n)
 
-add_executable(xdg-desktop-portal-raye)
-ecm_add_qml_module(xdg-desktop-portal-raye
+add_executable(xdg-desktop-portal-slate)
+ecm_add_qml_module(xdg-desktop-portal-slate
     URI org.kde.xdgdesktopportal
     VERSION 1.0
     GENERATE_PLUGIN_SOURCE)
-ecm_target_qml_sources(xdg-desktop-portal-raye
+ecm_target_qml_sources(xdg-desktop-portal-slate
     SOURCES
         ScreenChooserDialog.qml
         RemoteDesktopDialog.qml
@@ -49,27 +49,27 @@ set(upstream_sources
     utils.cpp utils.h
     waylandintegration.cpp waylandintegration.h waylandintegration_p.h
     region-select/SelectionEditor.cpp region-select/SelectionEditor.h)
-set(raye_sources
+set(slate_sources
     main.cpp
-    raye/sharehook.cpp raye/sharehook.h)
+    slate/sharehook.cpp slate/sharehook.h)
 
 set_source_files_properties(${upstream_sources} PROPERTIES
     COMPILE_DEFINITIONS TRANSLATION_DOMAIN="xdg-desktop-portal-kde")
-set_source_files_properties(${raye_sources} PROPERTIES
-    COMPILE_DEFINITIONS TRANSLATION_DOMAIN="${RAYE_APP_DOMAIN}")
+set_source_files_properties(${slate_sources} PROPERTIES
+    COMPILE_DEFINITIONS TRANSLATION_DOMAIN="${SLATE_APP_DOMAIN}")
 
 set(logging_sources "")
 foreach(category IN ITEMS
-        "XdgDesktopPortalKde|xdp-raye|debug.h"
-        "XdgDesktopPortalKdeClipboard|xdp-raye.clipboard|clipboard_debug.h"
-        "XdgDesktopPortalKdeDesktopPortal|xdp-raye.desktop-portal|desktopportal_debug.h"
-        "XdgDesktopPortalKdeNotificationInhibition|xdp-raye.notificationinhibition|notificationinhibition_debug.h"
-        "XdgDesktopPortalKdeRemoteDesktop|xdp-raye.remotedesktop|remotedesktop_debug.h"
-        "XdgDesktopPortalKdeRemoteDesktopDialog|xdp-raye.remote-desktop-dialog|remotedesktopdialog_debug.h"
-        "XdgRequestKdeRequest|xdp-raye.request|request_debug.h"
-        "XdgDesktopPortalKdeScreenCast|xdp-raye.screencast|screencast_debug.h"
-        "XdgSessionKdeSession|xdp-raye.session|session_debug.h"
-        "XdgDesktopPortalKdeWaylandIntegration|xdp-raye.wayland-integration|waylandintegration_debug.h")
+        "XdgDesktopPortalKde|xdp-slate|debug.h"
+        "XdgDesktopPortalKdeClipboard|xdp-slate.clipboard|clipboard_debug.h"
+        "XdgDesktopPortalKdeDesktopPortal|xdp-slate.desktop-portal|desktopportal_debug.h"
+        "XdgDesktopPortalKdeNotificationInhibition|xdp-slate.notificationinhibition|notificationinhibition_debug.h"
+        "XdgDesktopPortalKdeRemoteDesktop|xdp-slate.remotedesktop|remotedesktop_debug.h"
+        "XdgDesktopPortalKdeRemoteDesktopDialog|xdp-slate.remote-desktop-dialog|remotedesktopdialog_debug.h"
+        "XdgRequestKdeRequest|xdp-slate.request|request_debug.h"
+        "XdgDesktopPortalKdeScreenCast|xdp-slate.screencast|screencast_debug.h"
+        "XdgSessionKdeSession|xdp-slate.session|session_debug.h"
+        "XdgDesktopPortalKdeWaylandIntegration|xdp-slate.wayland-integration|waylandintegration_debug.h")
     string(REPLACE "|" ";" parts "${category}")
     list(GET parts 0 identifier)
     list(GET parts 1 name)
@@ -83,26 +83,26 @@ set_source_files_properties(../data/org.freedesktop.impl.portal.PermissionStore.
     NO_NAMESPACE TRUE INCLUDE "dbushelpers.h")
 qt_add_dbus_interface(dbus_sources ../data/org.freedesktop.impl.portal.PermissionStore.xml permission_store)
 
-qt6_generate_wayland_protocol_client_sources(xdg-desktop-portal-raye
+qt6_generate_wayland_protocol_client_sources(xdg-desktop-portal-slate
     PRIVATE_CODE
     FILES
         ${PLASMA_WAYLAND_PROTOCOLS_DIR}/zkde-screencast-unstable-v1.xml
         ${PLASMA_WAYLAND_PROTOCOLS_DIR}/fake-input.xml
         ${Wayland_DATADIR}/wayland.xml)
 
-target_sources(xdg-desktop-portal-raye PRIVATE
-    ${upstream_sources} ${raye_sources} ${logging_sources} ${dbus_sources})
+target_sources(xdg-desktop-portal-slate PRIVATE
+    ${upstream_sources} ${slate_sources} ${logging_sources} ${dbus_sources})
 # the folders other packages add (access/...) include as "access/..."
-target_include_directories(xdg-desktop-portal-raye PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/..)
-target_compile_definitions(xdg-desktop-portal-raye PRIVATE
-    RAYE_PORTAL_PICKER=${RAYE_PORTAL_PICKER}
-    RAYE_PORTAL_ACCESS=${RAYE_PORTAL_ACCESS})
-target_link_libraries(xdg-desktop-portal-raye PRIVATE
-    raye-portal-logic
-    Raye::Version
+target_include_directories(xdg-desktop-portal-slate PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/..)
+target_compile_definitions(xdg-desktop-portal-slate PRIVATE
+    SLATE_PORTAL_PICKER=${SLATE_PORTAL_PICKER}
+    SLATE_PORTAL_ACCESS=${SLATE_PORTAL_ACCESS})
+target_link_libraries(xdg-desktop-portal-slate PRIVATE
+    slate-portal-logic
+    Slate::Version
     Qt::Core Qt::GuiPrivate Qt::DBus Qt::Widgets Qt::Quick Qt::Qml Qt::WaylandClient
     KF6::CoreAddons KF6::ConfigCore KF6::ConfigGui KF6::GuiAddons KF6::I18n
     KF6::Notifications KF6::WindowSystem KF6::StatusNotifierItem KF6::Crash
     Plasma::KWaylandClient Wayland::Client)
 
-install(TARGETS xdg-desktop-portal-raye DESTINATION ${KDE_INSTALL_LIBEXECDIR})
+install(TARGETS xdg-desktop-portal-slate DESTINATION ${KDE_INSTALL_LIBEXECDIR})

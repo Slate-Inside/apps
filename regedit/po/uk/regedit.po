@@ -1,4 +1,4 @@
-# Ukrainian for Raye (regedit).
+# Ukrainian for Slate (regedit).
 msgid ""
 msgstr ""
 "Project-Id-Version: regedit\n"
@@ -321,8 +321,8 @@ msgid "Export registry file"
 msgstr "Експортувати файл реєстру"
 
 msgctxt "@item file type"
-msgid "Registry files (*.rayereg)"
-msgstr "Файли реєстру (*.rayereg)"
+msgid "Registry files (*.slatereg)"
+msgstr "Файли реєстру (*.slatereg)"
 
 msgctxt "@title:window"
 msgid "Import registry file"

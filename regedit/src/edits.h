@@ -33,7 +33,7 @@ struct Outcome {
     QString backup; // where the copy went
 };
 
-// backupRoot: ~/.local/state/raye-regedit/backups or /var/backups/raye-regedit
+// backupRoot: ~/.local/state/slate-regedit/backups or /var/backups/slate-regedit
 Outcome applyChange(const Change &change, const QString &backupRoot, int keepBackups = 200);
 
 // the change that takes an applied one back

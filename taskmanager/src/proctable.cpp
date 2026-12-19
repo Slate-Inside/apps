@@ -5,7 +5,7 @@
 
 #include <QList>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 namespace
@@ -151,4 +151,4 @@ qlonglong residentBytes(const ProcStat &stat, int pageSize)
     return stat.rssPages * pageSize;
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

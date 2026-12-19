@@ -6,7 +6,7 @@
  * SPDX-FileCopyrightText: 2016 Jan Grulich <jgrulich@redhat.com>
  */
 
-// Raye: trimmed to the portals this backend serves (ScreenCast,
+// Slate: trimmed to the portals this backend serves (ScreenCast,
 // RemoteDesktop and the Clipboard of remote desktop sessions). The
 // desktop's own backend keeps every other portal.
 

@@ -15,16 +15,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CATALOGUE = HERE.parent / "src" / "Catalogue.qml"
-LAYOUT = Path(os.environ.get("RAYE_SETTINGS_LAYOUT", HERE.parents[2] / "settings" / "data" / "layout.json"))
+LAYOUT = Path(os.environ.get("SLATE_SETTINGS_LAYOUT", HERE.parents[2] / "settings" / "data" / "layout.json"))
 SNAPSHOT = HERE / "settings-pages.txt"
-CONTROL = HERE.parents[2] / "iso" / "packages" / "raye-base" / "debian" / "control"
+CONTROL = HERE.parents[2] / "iso" / "packages" / "slate-base" / "debian" / "control"
 
 # the package that brings each program the Control Panel starts
 PROGRAMS = {
-    "raye-settings": "raye-settings",
-    "raye-taskmanager": "raye-taskmanager",
-    "raye-regedit": "raye-regedit",
-    "raye-terminal": "raye-terminal",
+    "slate-settings": "slate-settings",
+    "slate-taskmanager": "slate-taskmanager",
+    "slate-regedit": "slate-regedit",
+    "slate-terminal": "slate-terminal",
     "konsole": "konsole",
     "partitionmanager": "partitionmanager",
     "ksystemlog": "ksystemlog",
@@ -34,7 +34,7 @@ PROGRAMS = {
     "kwalletmanager5": "kwalletmanager",
 }
 
-# the classic items that have something to open on Raye
+# the classic items that have something to open on Slate
 CLASSIC = {
     "admin", "autoplay", "backup", "credentials", "datetime", "defaults", "devices", "display",
     "encryption", "explorer", "firewall", "fonts", "access", "indexing", "internet", "keyboard",
@@ -69,7 +69,7 @@ def items():
 
 def desktop_depends():
     text = CONTROL.read_text()
-    stanza = text.split("Package: raye-desktop", 1)[1].split("\nPackage:", 1)[0]
+    stanza = text.split("Package: slate-desktop", 1)[1].split("\nPackage:", 1)[0]
     depends = stanza.split("Depends:", 1)[1]
     # a staged line starts with "#": its package is not in the image yet
     lines = [l for l in depends.splitlines() if not l.lstrip().startswith("#")]
@@ -97,8 +97,8 @@ class Catalogue(unittest.TestCase):
         if not CONTROL.is_file():
             self.skipTest("no iso repository next to this one")
         shipped = desktop_depends()
-        # Raye's own terminal is not written yet; konsole stands in for it
-        missing = sorted(p for p in named if PROGRAMS[p] not in shipped and p != "raye-terminal")
+        # Slate's own terminal is not written yet; konsole stands in for it
+        missing = sorted(p for p in named if PROGRAMS[p] not in shipped and p != "slate-terminal")
         self.assertEqual(missing, [], "programs the image does not install")
 
     def test_categories_are_full(self):
@@ -135,7 +135,7 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(len(names), len(set(names)))
 
     def test_no_raw_kde_module(self):
-        # an item opens a Raye page or a program, never kcmshell
+        # an item opens a Slate page or a program, never kcmshell
         self.assertNotIn("kcmshell", catalogue())
         self.assertNotIn("systemsettings", catalogue())
 

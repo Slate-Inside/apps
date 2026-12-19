@@ -7,8 +7,8 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.raye.ui
-import org.raye.controlpanel
+import org.slate.ui
+import org.slate.controlpanel
 
 ColumnLayout {
     id: page

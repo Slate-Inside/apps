@@ -13,7 +13,7 @@
 
 #include <csignal>
 
-using namespace Raye::TaskManager;
+using namespace Slate::TaskManager;
 
 class TestEndTask : public QObject
 {

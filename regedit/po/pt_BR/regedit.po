@@ -1,4 +1,4 @@
-# Brazilian Portuguese for Raye (regedit).
+# Brazilian Portuguese for Slate (regedit).
 msgid ""
 msgstr ""
 "Project-Id-Version: regedit\n"
@@ -319,8 +319,8 @@ msgid "Export registry file"
 msgstr "Exportar arquivo do Registro"
 
 msgctxt "@item file type"
-msgid "Registry files (*.rayereg)"
-msgstr "Arquivos do Registro (*.rayereg)"
+msgid "Registry files (*.slatereg)"
+msgstr "Arquivos do Registro (*.slatereg)"
 
 msgctxt "@title:window"
 msgid "Import registry file"

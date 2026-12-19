@@ -5,7 +5,7 @@
 
 #include <QTest>
 
-using namespace Raye::TaskManager;
+using namespace Slate::TaskManager;
 
 class TestServices : public QObject
 {

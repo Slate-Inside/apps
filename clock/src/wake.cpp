@@ -29,7 +29,7 @@ QByteArray Wake::timerUnit(qint64 epoch)
 {
     const QString when = QDateTime::fromSecsSinceEpoch(epoch, QTimeZone::UTC).toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
     return QStringLiteral(
-               "# Written by raye-clock-wake for the next Raye Clock alarm; rewritten each time.\n"
+               "# Written by slate-clock-wake for the next Slate Clock alarm; rewritten each time.\n"
                "[Unit]\n"
                "Description=Wake up for the next alarm\n"
                "\n"
@@ -37,14 +37,14 @@ QByteArray Wake::timerUnit(qint64 epoch)
                "OnCalendar=%1 UTC\n"
                "AccuracySec=1s\n"
                "WakeSystem=true\n"
-               "Unit=raye-clock-wake.service\n")
+               "Unit=slate-clock-wake.service\n")
         .arg(when)
         .toUtf8();
 }
 
 QString Wake::unitName(uint uid)
 {
-    return QStringLiteral("raye-clock-wake-%1.timer").arg(uid);
+    return QStringLiteral("slate-clock-wake-%1.timer").arg(uid);
 }
 
 bool Wake::validEpoch(qint64 epoch, qint64 now)
@@ -69,14 +69,14 @@ Wake::Helper Wake::realHelper()
 {
     return [](const QStringList &args) {
         QProcess p;
-        p.start(QStringLiteral("pkexec"), QStringList{QStringLiteral(RAYE_CLOCK_WAKE_HELPER)} + args);
+        p.start(QStringLiteral("pkexec"), QStringList{QStringLiteral(SLATE_CLOCK_WAKE_HELPER)} + args);
         return p.waitForFinished(30000) && p.exitStatus() == QProcess::NormalExit && p.exitCode() == 0;
     };
 }
 
 bool Wake::helperInstalled()
 {
-    return QFile::exists(QStringLiteral(RAYE_CLOCK_WAKE_HELPER)) && !QStandardPaths::findExecutable(QStringLiteral("pkexec")).isEmpty();
+    return QFile::exists(QStringLiteral(SLATE_CLOCK_WAKE_HELPER)) && !QStandardPaths::findExecutable(QStringLiteral("pkexec")).isEmpty();
 }
 
 Wake::Result Wake::apply(const QDateTime &nextAlarm, const QDateTime &now, const QString &lastPath, bool canWake, const Helper &helper)

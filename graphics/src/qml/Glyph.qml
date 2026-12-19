@@ -5,7 +5,7 @@
 // stroke and follow the text colour.
 
 import QtQuick
-import org.raye.ui
+import org.slate.ui
 
 Canvas {
     id: glyph

@@ -10,7 +10,7 @@
 
 // The text of File > Export, and what File > Import reads back.
 //
-//   Raye Registry Editor 1
+//   Slate Registry Editor 1
 //
 //   [HKEY_CURRENT_USER\Config\kdeglobals\General]
 //   "AccentColor"="123,60,255"
@@ -35,6 +35,6 @@ QString writeRegFile(const QList<RegSection> &sections);
 // nullopt with *error (and *line) on the first line it cannot read
 std::optional<QList<RegSection>> readRegFile(const QString &text, QString *error = nullptr, int *line = nullptr);
 
-inline const QString RegHeader = QStringLiteral("Raye Registry Editor 1");
+inline const QString RegHeader = QStringLiteral("Slate Registry Editor 1");
 
 }

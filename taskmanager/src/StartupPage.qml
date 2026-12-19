@@ -14,8 +14,8 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.ui
-import org.raye.taskmanager
+import org.slate.ui
+import org.slate.taskmanager
 
 Item {
     id: page

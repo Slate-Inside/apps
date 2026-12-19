@@ -12,7 +12,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace Raye::TaskManager;
+using namespace Slate::TaskManager;
 
 namespace
 {
@@ -117,7 +117,7 @@ private Q_SLOTS:
     {
         QCOMPARE(autostartUnitName(QStringLiteral("org.kde.kalendarac.desktop")),
                  QStringLiteral("app-org.kde.kalendarac@autostart.service"));
-        QCOMPARE(escapeUnitName(QStringLiteral("raye-update tray")), QStringLiteral("raye\\x2dupdate\\x20tray"));
+        QCOMPARE(escapeUnitName(QStringLiteral("slate-update tray")), QStringLiteral("slate\\x2dupdate\\x20tray"));
         QCOMPARE(escapeUnitName(QStringLiteral(".hidden")), QStringLiteral("\\x2ehidden"));
     }
 
@@ -139,8 +139,8 @@ private Q_SLOTS:
         const QString user = root.path() + QStringLiteral("/home");
         write(sys + QStringLiteral("/vmware-user.desktop"),
               "[Desktop Entry]\nName=VMware User Agent\nExec=/usr/bin/vmware-user\nNoDisplay=true\n");
-        write(sys + QStringLiteral("/raye-display-sanity.desktop"),
-              "[Desktop Entry]\nName=Raye Display Sanity\nExec=/usr/libexec/raye-display-sanity\nNoDisplay=true\n");
+        write(sys + QStringLiteral("/slate-display-sanity.desktop"),
+              "[Desktop Entry]\nName=Slate Display Sanity\nExec=/usr/libexec/slate-display-sanity\nNoDisplay=true\n");
         write(sys + QStringLiteral("/disabled-plumbing.desktop"),
               "[Desktop Entry]\nName=Disabled Plumbing\nExec=/usr/bin/foo\nNoDisplay=true\n");
         write(user + QStringLiteral("/disabled-plumbing.desktop"),
@@ -152,7 +152,7 @@ private Q_SLOTS:
 
         const QList<AutostartEntry> list = listAutostart({sys}, user, QStringLiteral("en"), QStringLiteral("KDE"));
         QVERIFY(!find(list, QStringLiteral("vmware-user.desktop")));
-        QVERIFY(!find(list, QStringLiteral("raye-display-sanity.desktop")));
+        QVERIFY(!find(list, QStringLiteral("slate-display-sanity.desktop")));
         QVERIFY(!find(list, QStringLiteral("missing-bin.desktop")));
         QVERIFY(find(list, QStringLiteral("visible.desktop")));
         const AutostartEntry *disabled = find(list, QStringLiteral("disabled-plumbing.desktop"));

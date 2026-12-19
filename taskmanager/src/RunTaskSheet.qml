@@ -6,8 +6,8 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.raye.ui
-import org.raye.taskmanager
+import org.slate.ui
+import org.slate.taskmanager
 
 QQC2.Dialog {
     id: sheet
@@ -93,7 +93,7 @@ QQC2.Dialog {
             Layout.fillWidth: true
             Layout.preferredWidth: 440
             wrapMode: Text.Wrap
-            text: i18nc("@info", "Type the name of a program and Raye will open it for you.")
+            text: i18nc("@info", "Type the name of a program and Slate will open it for you.")
             color: Tokens.textSecondary
             font: Tokens.body
         }

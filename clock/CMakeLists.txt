@@ -1,4 +1,4 @@
-# raye-clock: alarms, timers, a stopwatch and world clocks.
+# slate-clock: alarms, timers, a stopwatch and world clocks.
 #
 # README.md says where things are kept and how an alarm rings with the
 # window closed.

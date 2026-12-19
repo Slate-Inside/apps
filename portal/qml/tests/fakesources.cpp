@@ -127,7 +127,7 @@ FakeWindows::FakeWindows(int count, QObject *parent)
     // a few apps people share, over and over
     static const QList<std::pair<QString, QString>> apps = {
         {u"Notes for the meeting - Notepad"_s, u"accessories-text-editor"_s},
-        {u"Raye Settings"_s, u"preferences-system"_s},
+        {u"Slate Settings"_s, u"preferences-system"_s},
         {u"Quarterly report.ods"_s, u"x-office-spreadsheet"_s},
         {u"Home - Files"_s, u"system-file-manager"_s},
         {u"Photos"_s, u"multimedia-photo-viewer"_s},

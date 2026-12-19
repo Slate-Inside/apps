@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Waking the PC from sleep for the next alarm. A user timer cannot do it
-// (WakeSystem= needs a system timer), so raye-clock-wake, run as root
+// (WakeSystem= needs a system timer), so slate-clock-wake, run as root
 // through pkexec, keeps one system timer per user in /run/systemd/system:
-// raye-clock-wake-<uid>.timer, WakeSystem=true, a little before the alarm.
+// slate-clock-wake-<uid>.timer, WakeSystem=true, a little before the alarm.
 // The user timer then rings it as usual once the PC is up. Only alarms and
 // snoozes wake the PC, never a timer. A PC that is shut down stays off.
 
@@ -35,10 +35,10 @@ uint parseUid(const QByteArray &text, bool *ok);
 // the PC has a clock that can wake it (sysRoot is /sys but in tests)
 bool rtcCanWake(const QString &sysRoot = QStringLiteral("/sys"));
 
-// runs `pkexec raye-clock-wake <args>`; tests give their own
+// runs `pkexec slate-clock-wake <args>`; tests give their own
 using Helper = std::function<bool(const QStringList &args)>;
 Helper realHelper();
-// the helper is installed (pkexec and raye-clock-wake)
+// the helper is installed (pkexec and slate-clock-wake)
 bool helperInstalled();
 
 enum class Result { Set, Cleared, Unchanged, Unavailable, Failed };

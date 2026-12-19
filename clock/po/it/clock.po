@@ -1,4 +1,4 @@
-# Italian for Raye (clock).
+# Italian for Slate (clock).
 msgid ""
 msgstr ""
 "Project-Id-Version: clock\n"

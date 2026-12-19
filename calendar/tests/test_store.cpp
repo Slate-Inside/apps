@@ -81,7 +81,7 @@ private Q_SLOTS:
     void scheduleWritesOneTimer()
     {
         QTemporaryDir dir;
-        const QString timer = dir.filePath(QStringLiteral("systemd/user/raye-calendar-reminder.timer"));
+        const QString timer = dir.filePath(QStringLiteral("systemd/user/slate-calendar-reminder.timer"));
         QStringList calls;
         const auto fake = [&calls](const QStringList &a) { calls << a.join(QLatin1Char(' ')); return true; };
         const QDateTime now(QDate(2026, 11, 11), QTime(14, 0), QTimeZone::UTC);
@@ -91,25 +91,25 @@ private Q_SLOTS:
         QFile f(timer);
         QVERIFY(f.open(QIODevice::ReadOnly));
         QVERIFY(f.readAll().contains("OnCalendar=2026-11-11 14:02:00 UTC"));
-        QVERIFY(QFileInfo(dir.filePath(QStringLiteral("systemd/user/timers.target.wants/raye-calendar-reminder.timer"))).isSymLink());
-        QCOMPARE(calls, (QStringList{QStringLiteral("daemon-reload"), QStringLiteral("restart raye-calendar-reminder.timer")}));
+        QVERIFY(QFileInfo(dir.filePath(QStringLiteral("systemd/user/timers.target.wants/slate-calendar-reminder.timer"))).isSymLink());
+        QCOMPARE(calls, (QStringList{QStringLiteral("daemon-reload"), QStringLiteral("restart slate-calendar-reminder.timer")}));
 
         // the same time again: no reload of the manager
         calls.clear();
         Schedule::apply(ev, {}, now.addSecs(30), timer, fake);
-        QCOMPARE(calls, QStringList{QStringLiteral("restart raye-calendar-reminder.timer")});
+        QCOMPARE(calls, QStringList{QStringLiteral("restart slate-calendar-reminder.timer")});
 
         // due: the reminder service starts now, no waiting for a timer
         calls.clear();
         QCOMPARE(Schedule::apply(ev, {}, now.addSecs(150), timer, fake), Schedule::Action::StartNow);
-        QCOMPARE(calls, QStringList{QStringLiteral("start --no-block raye-calendar-reminder.service")});
+        QCOMPARE(calls, QStringList{QStringLiteral("start --no-block slate-calendar-reminder.service")});
 
         // nothing left: the timer goes away
         calls.clear();
         QCOMPARE(Schedule::apply({}, {}, now, timer, fake), Schedule::Action::Nothing);
         QVERIFY(!QFile::exists(timer));
-        QVERIFY(!QFileInfo(dir.filePath(QStringLiteral("systemd/user/timers.target.wants/raye-calendar-reminder.timer"))).isSymLink());
-        QCOMPARE(calls.first(), QStringLiteral("stop raye-calendar-reminder.timer"));
+        QVERIFY(!QFileInfo(dir.filePath(QStringLiteral("systemd/user/timers.target.wants/slate-calendar-reminder.timer"))).isSymLink());
+        QCOMPARE(calls.first(), QStringLiteral("stop slate-calendar-reminder.timer"));
     }
 
     void holidays()

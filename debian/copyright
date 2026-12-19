@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: raye-apps
-Source: https://github.com/Raye-Linux/apps
+Upstream-Name: slate-apps
+Source: https://github.com/Slate-Inside/apps
 
 Files: *
 Copyright: 2026 techoraye

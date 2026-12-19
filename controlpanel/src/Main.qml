@@ -11,8 +11,8 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Window
-import org.raye.ui
-import org.raye.controlpanel
+import org.slate.ui
+import org.slate.controlpanel
 import "search.js" as Search
 
 MicaWindow {
@@ -46,7 +46,7 @@ MicaWindow {
     readonly property string filter: search.text.trim()
     readonly property var visibleItems: Catalogue.items.filter(i => canOpen(i))
     readonly property var sortedItems: visibleItems.slice().sort((a, b) => a.name.localeCompare(b.name))
-    // one Terminal: Raye's own if it is there, the stock one otherwise
+    // one Terminal: Slate's own if it is there, the stock one otherwise
     readonly property var visibleTools: Catalogue.tools.filter(t =>
         appLauncher.hasProgram(t.program) && !(t.fallbackFor && appLauncher.hasProgram(t.fallbackFor)))
     // what a search looks through, worked out once: typing only filters it

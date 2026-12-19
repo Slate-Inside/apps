@@ -8,7 +8,7 @@
 
 import QtQuick
 import QtQuick.Controls as QQC2
-import org.raye.ui
+import org.slate.ui
 
 Item {
     id: editor

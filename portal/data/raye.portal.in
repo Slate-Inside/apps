@@ -1,3 +1,0 @@
-[portal]
-DBusName=org.freedesktop.impl.portal.desktop.raye
-Interfaces=@RAYE_PORTAL_INTERFACE_LIST@

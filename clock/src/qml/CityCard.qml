@@ -7,7 +7,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.raye.ui
+import org.slate.ui
 
 Card {
     id: card
@@ -24,7 +24,7 @@ Card {
     padding: Tokens.s6
     Accessible.name: name + ", " + clockText + " " + meridiem + ", " + when
 
-    // day: a warm glow from the top right; night: the Raye violet, deeper
+    // day: a warm glow from the top right; night: the Slate grey, deeper
     Rectangle {
         parent: card.background
         anchors.fill: parent

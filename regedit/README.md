@@ -1,6 +1,6 @@
-# Registry Editor, Raye edition
+# Registry Editor, Slate edition
 
-`raye-regedit` shows the settings files of the system the way the Windows
+`slate-regedit` shows the settings files of the system the way the Windows
 Registry Editor shows the registry: a tree of keys on the left, the
 values of the selected key on the right. It edits the real files, so
 everything it shows is what the apps read.
@@ -94,8 +94,8 @@ user picks (dconf: Text, Number, Yes/No, List of text).
    over it (`QSaveFile`), so a crash or a full disk leaves the old file.
    Its mode is kept.
 3. **A copy first.** Before each write the file as it was goes to
-   `~/.local/state/raye-regedit/backups/<date>/` (user files) or
-   `/var/backups/raye-regedit/<date>/` (system files), the 200 most recent
+   `~/.local/state/slate-regedit/backups/<date>/` (user files) or
+   `/var/backups/slate-regedit/<date>/` (system files), the 200 most recent
    kept.
 4. **Undo.** Every change made in the window goes on an undo list
    (Ctrl+Z): the value goes back to what it was, or goes away if it was
@@ -109,8 +109,8 @@ user picks (dconf: Text, Number, Yes/No, List of text).
 ### The admin part
 
 The window never runs as root. For a `HKEY_LOCAL_MACHINE` change it runs
-`pkexec /usr/libexec/raye-regedit-helper` (action
-`org.raye.regedit.write`, `auth_admin_keep`: the password is asked once
+`pkexec /usr/libexec/slate-regedit-helper` (action
+`org.slate.regedit.write`, `auth_admin_keep`: the password is asked once
 for a few minutes). The helper:
 
 - takes one change on its command line (`set` or `remove`, the path, the
@@ -124,7 +124,7 @@ for a few minutes). The helper:
 
 `File > Export` writes the selected key and everything under it as text:
 
-    Raye Registry Editor 1
+    Slate Registry Editor 1
 
     [HKEY_CURRENT_USER\Config\kdeglobals\General]
     "AccentColor"="123,60,255"
@@ -141,7 +141,7 @@ skipped and counted.
 ## Favourites
 
 `Favourites > Add` keeps the selected key under a name, in
-`~/.config/raye/raye-regedit.conf`.
+`~/.config/slate/slate-regedit.conf`.
 
 ## Not written yet
 

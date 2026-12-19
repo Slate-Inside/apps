@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Which reminders are due, and when the next one is. Nothing runs between
-// two reminders: raye-calendar-tool writes one systemd user timer for the
+// two reminders: slate-calendar-tool writes one systemd user timer for the
 // next one, and is started by it.
 //
 // A reminder is the pair (event, occurrence). Once shown it is "done";
@@ -48,6 +48,6 @@ qint64 wakeWhileShownMs(const QDateTime &now, const QDateTime &next);
 // or a day short of a year away when one is further than that
 QDateTime next(const QList<CalEvent> &events, const ReminderState &state, const QDateTime &now);
 
-// the timer unit that starts raye-calendar-reminder.service at `at`
+// the timer unit that starts slate-calendar-reminder.service at `at`
 QByteArray timerUnit(const QDateTime &at);
 }

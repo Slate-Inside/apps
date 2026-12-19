@@ -11,7 +11,7 @@
 #include <QSaveFile>
 #include <QStandardPaths>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 namespace
@@ -124,9 +124,9 @@ QList<AutostartEntry> listAutostart(const QStringList &systemDirs, const QString
         }
         const bool enabled = !e.hidden && e.autostartEnabled;
         // pieces of the desktop (NoDisplay=true in the system autostart folder,
-        // such as VMware User Agent, Spice vdagent, Raye Display Sanity): keep
+        // such as VMware User Agent, Spice vdagent, Slate Display Sanity): keep
         // them out of Startup apps unless the person explicitly turned one off,
-        // matching Raye Settings
+        // matching Slate Settings
         if (!sysFile.isEmpty() && sys.noDisplay && enabled) {
             continue;
         }
@@ -217,4 +217,4 @@ qlonglong parseCpuStatUsage(const QByteArray &cpuStat)
     return -1;
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

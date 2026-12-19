@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Which alarms and timers ring now, and when the next one does. Nothing
-// runs in between: raye-clock-tool writes one systemd user timer for the
+// runs in between: slate-clock-tool writes one systemd user timer for the
 // next ring and is started by it, so an alarm rings with the window closed.
 //
 // A ring that came due long ago (the computer was asleep or off) is
@@ -54,6 +54,6 @@ QDateTime next(const QList<Alarm> &alarms, const QList<Countdown> &timers, const
 // the next ring of one alarm, its snooze included; invalid when off
 QDateTime nextOf(const Alarm &alarm, const RingState &state, const QDateTime &now, const QTimeZone &zone);
 
-// the timer unit that starts raye-clock-ring.service at `at`
+// the timer unit that starts slate-clock-ring.service at `at`
 QByteArray timerUnit(const QDateTime &at);
 }

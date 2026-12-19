@@ -5,7 +5,7 @@
 // Drawn once per reading, and not at all while hidden.
 
 import QtQuick
-import org.raye.ui
+import org.slate.ui
 
 Canvas {
     id: graph

@@ -22,7 +22,7 @@ namespace
 // the colours an event can take, in the order the editor shows them;
 // the first is "the accent", stored as nothing
 const QStringList kColors{QString(), QStringLiteral("#2f80ed"), QStringLiteral("#1f9e75"), QStringLiteral("#d9822b"),
-                          QStringLiteral("#d6455d"), QStringLiteral("#8a8396")};
+                          QStringLiteral("#d6455d"), QStringLiteral("#858688")};
 
 Rule::Freq freqOf(const QString &s)
 {
@@ -77,7 +77,7 @@ bool CalendarModel::write()
     ++m_revision;
     Q_EMIT changed();
     // the timer of the next reminder; quick, but not the window's business
-    QProcess::startDetached(QStringLiteral(RAYE_CALENDAR_TOOL), {QStringLiteral("schedule")});
+    QProcess::startDetached(QStringLiteral(SLATE_CALENDAR_TOOL), {QStringLiteral("schedule")});
     return true;
 }
 

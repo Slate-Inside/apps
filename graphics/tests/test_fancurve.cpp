@@ -7,7 +7,7 @@
 
 #include <cmath>
 
-using namespace Raye::Graphics;
+using namespace Slate::Graphics;
 
 class TestFanCurve : public QObject
 {

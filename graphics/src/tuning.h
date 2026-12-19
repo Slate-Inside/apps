@@ -18,7 +18,7 @@
 
 #include <optional>
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 struct Config {
@@ -56,11 +56,11 @@ struct Write {
 QList<Write> planApply(const Card &card, const Limits &limits, const Config &config);
 
 // the writes that give the card back its own settings. capW is the
-// limit the card had before Raye changed it, for cards that do not
+// limit the card had before Slate changed it, for cards that do not
 // publish their default; 0 when unknown.
 QList<Write> planReset(const Card &card, const Limits &limits, int capW);
 
 // whether the fan service has to follow this config's curve itself
 bool needsFanService(const Limits &limits, const Config &config);
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// raye-clock. Started from Start, from the clock on the taskbar and from
+// slate-clock. Started from Start, from the clock on the taskbar and from
 // a ring's notification: --alarms, --timers, --stopwatch and --world open
 // that page.
 
-#include "raye-apps-version.h"
+#include "slate-apps-version.h"
 
 #include <KDBusService>
 #include <KLocalizedContext>
@@ -37,21 +37,21 @@ void deliver(QQmlApplicationEngine &engine, const QStringList &args)
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
-    QGuiApplication::setApplicationName(QStringLiteral("raye-clock"));
-    QGuiApplication::setOrganizationName(QStringLiteral("raye"));
-    QGuiApplication::setOrganizationDomain(QStringLiteral("raye.org"));
-    QGuiApplication::setApplicationVersion(QStringLiteral(RAYE_APPS_VERSION));
+    QGuiApplication::setApplicationName(QStringLiteral("slate-clock"));
+    QGuiApplication::setOrganizationName(QStringLiteral("slate"));
+    QGuiApplication::setOrganizationDomain(QStringLiteral("slate.org"));
+    QGuiApplication::setApplicationVersion(QStringLiteral(SLATE_APPS_VERSION));
     KLocalizedString::setApplicationDomain(QByteArrayLiteral(TRANSLATION_DOMAIN));
     QGuiApplication::setApplicationDisplayName(i18n("Clock"));
-    QGuiApplication::setDesktopFileName(QStringLiteral("org.raye.clock"));
-    QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("org.raye.clock")));
+    QGuiApplication::setDesktopFileName(QStringLiteral("org.slate.clock"));
+    QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("org.slate.clock")));
 
     // one window: a second start hands its arguments over here and exits
     KDBusService service(KDBusService::Unique | KDBusService::NoExitOnFailure);
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
-    engine.loadFromModule("org.raye.clock", "Main");
+    engine.loadFromModule("org.slate.clock", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     deliver(engine, app.arguments());

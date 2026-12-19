@@ -19,7 +19,7 @@
 
 #include <unistd.h>
 
-using namespace Raye::TaskManager;
+using namespace Slate::TaskManager;
 
 namespace
 {
@@ -39,8 +39,8 @@ class TestProcTable : public QObject
 private Q_SLOTS:
     void fullNameOfACutName()
     {
-        QCOMPARE(displayName(QStringLiteral("raye-taskmanage"), QByteArray("/usr/bin/raye-taskmanager\0-x\0", 29)),
-                 QStringLiteral("raye-taskmanager"));
+        QCOMPARE(displayName(QStringLiteral("slate-taskmanage"), QByteArray("/usr/bin/slate-taskmanager\0-x\0", 29)),
+                 QStringLiteral("slate-taskmanager"));
         // a short name is never looked up
         QCOMPARE(displayName(QStringLiteral("bash"), QByteArray("/bin/zsh\0", 9)), QStringLiteral("bash"));
         // a command line that does not match keeps the kernel's name

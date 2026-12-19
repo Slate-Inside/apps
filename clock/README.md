@@ -7,22 +7,22 @@ lays them out.
 
 | What | Where |
 |---|---|
-| alarms | `~/.local/share/raye-clock/alarms.json` |
-| timers | `~/.local/share/raye-clock/timers.json` |
-| stopwatch and laps | `~/.local/share/raye-clock/stopwatch.json` |
-| what rang, snoozes | `~/.local/state/raye-clock/rings.json` |
-| world clocks, timer sound, window | `~/.config/raye/raye-clock.conf` |
-| next ring | `~/.config/systemd/user/raye-clock-ring.timer` |
+| alarms | `~/.local/share/slate-clock/alarms.json` |
+| timers | `~/.local/share/slate-clock/timers.json` |
+| stopwatch and laps | `~/.local/share/slate-clock/stopwatch.json` |
+| what rang, snoozes | `~/.local/state/slate-clock/rings.json` |
+| world clocks, timer sound, window | `~/.config/slate/slate-clock.conf` |
+| next ring | `~/.config/systemd/user/slate-clock-ring.timer` |
 
 Each file is written whole, through a temporary file and a rename.
 
 ## Alarms ring with the window closed
 
-1. Every change to an alarm or a timer runs `raye-clock-tool schedule`. It
+1. Every change to an alarm or a timer runs `slate-clock-tool schedule`. It
    works out the next ring and writes one timer for that second (in UTC),
    or removes the timer when there is none.
-2. At that second systemd starts `raye-clock-ring.service`, which runs
-   `raye-clock-tool ring`: a notification with Snooze and Dismiss (a timer:
+2. At that second systemd starts `slate-clock-ring.service`, which runs
+   `slate-clock-tool ring`: a notification with Snooze and Dismiss (a timer:
    Restart and Dismiss), and the alarm's sound in a loop, soft at first.
    The sound stops after ten minutes; the notification stays.
 3. It writes the timer for the next ring and ends when the last ring on

@@ -60,26 +60,26 @@
       "comment": {"en": "See what is running and how hard your computer works", "fr": "Voir ce qui tourne et l'effort de votre ordinateur"},
       "keywords": {"en": "process;performance;memory;cpu;", "fr": "processus;performances;mémoire;processeur;"},
       "icon": "utilities-system-monitor",
-      "replaced_by": "org.raye.taskmanager.desktop"
+      "replaced_by": "org.slate.taskmanager.desktop"
     },
     "org.kde.kclock.desktop": {
       "name": {"en": "Clock", "fr": "Horloge"},
       "comment": {"en": "Alarms, timers and world clocks", "fr": "Alarmes, minuteurs et horloges du monde"},
       "keywords": {"en": "alarm;timer;stopwatch;", "fr": "alarme;minuteur;chronomètre;"},
-      "icon": "raye-clock",
-      "replaced_by": "org.raye.clock.desktop"
+      "icon": "slate-clock",
+      "replaced_by": "org.slate.clock.desktop"
     },
     "org.kde.krecorder.desktop": {
       "name": {"en": "Sound Recorder", "fr": "Enregistreur audio"},
       "comment": {"en": "Record your voice", "fr": "Enregistrer votre voix"},
       "keywords": {"en": "audio;microphone;voice;", "fr": "audio;micro;voix;"},
-      "icon": "raye-sound-recorder"
+      "icon": "slate-sound-recorder"
     },
     "org.kde.kolourpaint.desktop": {
       "name": {"en": "Paint", "fr": "Paint"},
       "comment": {"en": "Draw and touch up pictures", "fr": "Dessiner et retoucher des images"},
       "keywords": {"en": "draw;image;sketch;", "fr": "dessin;image;croquis;"},
-      "icon": "raye-paint"
+      "icon": "slate-paint"
     },
     "org.kde.kcharselect.desktop": {
       "name": {"en": "Character Map", "fr": "Table des caractères"},
@@ -97,32 +97,32 @@
       "name": {"en": "System Information", "fr": "Informations système"},
       "comment": {"en": "See what is inside your computer", "fr": "Voir ce que contient votre ordinateur"},
       "keywords": {"en": "hardware;specs;about;", "fr": "matériel;caractéristiques;"},
-      "icon": "raye-system-info"
+      "icon": "slate-system-info"
     },
     "org.kde.krdc.desktop": {
       "name": {"en": "Remote Desktop", "fr": "Bureau à distance"},
       "comment": {"en": "Use another computer from this one", "fr": "Utiliser un autre ordinateur depuis celui-ci"},
       "keywords": {"en": "rdp;vnc;remote;", "fr": "rdp;vnc;distance;"},
-      "icon": "raye-remote-desktop"
+      "icon": "slate-remote-desktop"
     },
     "org.kde.skanpage.desktop": {
       "name": {"en": "Scan", "fr": "Numériser"},
       "comment": {"en": "Scan documents and pictures", "fr": "Numériser des documents et des images"},
       "keywords": {"en": "scanner;document;pdf;", "fr": "numériseur;scanner;document;pdf;"},
-      "icon": "raye-scan",
-      "replaced_by": "org.raye.scan.desktop"
+      "icon": "slate-scan",
+      "replaced_by": "org.slate.scan.desktop"
     },
     "org.kde.kdeconnect.app.desktop": {
       "name": {"en": "Phone Connection", "fr": "Connexion au téléphone"},
       "comment": {"en": "Use your phone with this computer", "fr": "Utiliser votre téléphone avec cet ordinateur"},
       "keywords": {"en": "android;mobile;phone;sms;", "fr": "android;mobile;téléphone;sms;"},
-      "icon": "raye-phone"
+      "icon": "slate-phone"
     },
     "btrfs-assistant.desktop": {
       "name": {"en": "Restore Points", "fr": "Points de restauration"},
       "comment": {"en": "Go back to an earlier state of your system", "fr": "Revenir à un état antérieur de votre système"},
       "keywords": {"en": "snapshot;backup;rollback;", "fr": "instantané;sauvegarde;restauration;"},
-      "icon": "raye-restore",
+      "icon": "slate-restore",
       "hidden": true
     },
     "org.kde.ksystemlog.desktop": {

@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// raye-clock-wake: run as root by pkexec for Raye Clock.
+// slate-clock-wake: run as root by pkexec for Slate Clock.
 //
 //   set <seconds since 1970>   wake the PC from sleep then
 //   clear                      no wake for this user any more
@@ -31,7 +31,7 @@ bool systemctl(const QStringList &args)
 
 int fail(const char *why)
 {
-    std::fprintf(stderr, "raye-clock-wake: %s\n", why);
+    std::fprintf(stderr, "slate-clock-wake: %s\n", why);
     return 1;
 }
 } // namespace
@@ -57,7 +57,7 @@ int main(int argc, char **argv)
     }
 
     if (args.size() != 2 || args.at(0) != QLatin1String("set"))
-        return fail("usage: raye-clock-wake set <epoch> | clear");
+        return fail("usage: slate-clock-wake set <epoch> | clear");
     const qint64 epoch = args.at(1).toLongLong(&ok);
     if (!ok || !Wake::validEpoch(epoch, QDateTime::currentSecsSinceEpoch()))
         return fail("that time is not one to wake up at");

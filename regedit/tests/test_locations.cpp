@@ -17,7 +17,7 @@ class TestLocations : public QObject
 private Q_SLOTS:
     void helperList()
     {
-        for (const char *ok : {"/etc/default/grub", "/etc/systemd/logind.conf", "/etc/sddm.conf.d/10-raye.conf",
+        for (const char *ok : {"/etc/default/grub", "/etc/systemd/logind.conf", "/etc/sddm.conf.d/10-slate.conf",
                                "/etc/systemd/logind.conf.d/lid.conf", "/etc/snapper/configs/root", "/etc/xdg/kdeglobals",
                                "/etc/xdg/kcm-about-distrorc", "/etc/NetworkManager/conf.d/dns.conf"})
             QVERIFY2(systemWritable(QString::fromLatin1(ok)), ok);
@@ -80,14 +80,14 @@ private Q_SLOTS:
         QTemporaryDir tmp;
         QDir(tmp.path()).mkpath("etc/default");
         QDir(tmp.path()).mkpath("etc/sddm.conf.d");
-        for (const char *p : {"etc/default/grub", "etc/environment", "etc/sddm.conf.d/10-raye.conf", "etc/sddm.conf.d/README",
-                              "etc/sddm.conf.d/10-raye.conf.dpkg-old", "etc/fstab"}) {
+        for (const char *p : {"etc/default/grub", "etc/environment", "etc/sddm.conf.d/10-slate.conf", "etc/sddm.conf.d/README",
+                              "etc/sddm.conf.d/10-slate.conf.dpkg-old", "etc/fstab"}) {
             QFile f(tmp.filePath(QString::fromLatin1(p)));
             QVERIFY(f.open(QIODevice::WriteOnly));
         }
         // /etc/environment is shown but never written
         const QStringList want{tmp.filePath("etc/default/grub"), tmp.filePath("etc/environment"),
-                               tmp.filePath("etc/sddm.conf.d/10-raye.conf")};
+                               tmp.filePath("etc/sddm.conf.d/10-slate.conf")};
         QCOMPARE(systemFiles(tmp.path()), want);
     }
 };

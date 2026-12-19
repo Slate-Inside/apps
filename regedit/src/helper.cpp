@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// raye-regedit-helper: the one part of the Registry Editor that runs as
-// root, through pkexec (org.raye.regedit.write). It makes one change to
+// slate-regedit-helper: the one part of the Registry Editor that runs as
+// root, through pkexec (org.slate.regedit.write). It makes one change to
 // one value of one file on the list in locations.cpp, and nothing else.
 
 #include "edits.h"
@@ -19,7 +19,7 @@ int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
     if (::geteuid() != 0) {
-        std::fputs("raye-regedit-helper: run through pkexec\n", stderr);
+        std::fputs("slate-regedit-helper: run through pkexec\n", stderr);
         return 2;
     }
     QFile in;
@@ -30,18 +30,18 @@ int main(int argc, char **argv)
     QString error;
     const auto change = Reg::parseHelperArguments(app.arguments().mid(1), input, &error);
     if (!change) {
-        std::fprintf(stderr, "raye-regedit-helper: %s\n", qPrintable(error));
+        std::fprintf(stderr, "slate-regedit-helper: %s\n", qPrintable(error));
         const QStringList a = app.arguments();
         return a.size() == 5 && Reg::isCodeKey(a.at(2), a.at(4)) ? Reg::HelperCodeKey : Reg::HelperRefused;
     }
     error = Reg::refuseSystemPath(change->path);
     if (!error.isEmpty()) {
-        std::fprintf(stderr, "raye-regedit-helper: %s\n", qPrintable(error));
+        std::fprintf(stderr, "slate-regedit-helper: %s\n", qPrintable(error));
         return Reg::packageOf(change->path).isEmpty() ? Reg::HelperRefused : Reg::HelperPackageFile;
     }
-    const Reg::Outcome o = Reg::applyChange(*change, QStringLiteral("/var/backups/raye-regedit"));
+    const Reg::Outcome o = Reg::applyChange(*change, QStringLiteral("/var/backups/slate-regedit"));
     if (!o.ok) {
-        std::fprintf(stderr, "raye-regedit-helper: %s\n", qPrintable(o.error));
+        std::fprintf(stderr, "slate-regedit-helper: %s\n", qPrintable(o.error));
         return Reg::HelperFailed;
     }
     // what the window needs for its undo list

@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// raye-graphics, the graphics card panel. --performance and --fan open
+// slate-graphics, the graphics card panel. --performance and --fan open
 // that page.
 
-#include "raye-apps-version.h"
+#include "slate-apps-version.h"
 
 #include <KDBusService>
 #include <KLocalizedContext>
@@ -35,20 +35,20 @@ void deliver(QQmlApplicationEngine &engine, const QStringList &args)
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
-    QGuiApplication::setApplicationName(QStringLiteral("raye-graphics"));
-    QGuiApplication::setOrganizationName(QStringLiteral("raye"));
-    QGuiApplication::setOrganizationDomain(QStringLiteral("raye.org"));
-    QGuiApplication::setApplicationVersion(QStringLiteral(RAYE_APPS_VERSION));
+    QGuiApplication::setApplicationName(QStringLiteral("slate-graphics"));
+    QGuiApplication::setOrganizationName(QStringLiteral("slate"));
+    QGuiApplication::setOrganizationDomain(QStringLiteral("slate.org"));
+    QGuiApplication::setApplicationVersion(QStringLiteral(SLATE_APPS_VERSION));
     KLocalizedString::setApplicationDomain(QByteArrayLiteral(TRANSLATION_DOMAIN));
     QGuiApplication::setApplicationDisplayName(i18n("Graphics Card"));
-    QGuiApplication::setDesktopFileName(QStringLiteral("org.raye.graphics"));
-    QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("org.raye.graphics")));
+    QGuiApplication::setDesktopFileName(QStringLiteral("org.slate.graphics"));
+    QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("org.slate.graphics")));
 
     KDBusService service(KDBusService::Unique | KDBusService::NoExitOnFailure);
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
-    engine.loadFromModule("org.raye.graphics", "Main");
+    engine.loadFromModule("org.slate.graphics", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     deliver(engine, app.arguments());

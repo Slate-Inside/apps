@@ -1,4 +1,4 @@
-# Ukrainian for Raye (taskmanager).
+# Ukrainian for Slate (taskmanager).
 msgid ""
 msgstr ""
 "Project-Id-Version: taskmanager\n"
@@ -587,8 +587,8 @@ msgid "Run new task"
 msgstr "Запустити нове завдання"
 
 msgctxt "@info"
-msgid "Type the name of a program and Raye will open it for you."
-msgstr "Введіть назву програми, і Raye відкриє її для вас."
+msgid "Type the name of a program and Slate will open it for you."
+msgstr "Введіть назву програми, і Slate відкриє її для вас."
 
 msgctxt "@info"
 msgid "That program could not be found."

@@ -50,18 +50,18 @@ private Q_SLOTS:
         QVERIFY2(qEnvironmentVariable("XDG_CONFIG_HOME").contains("tmp"), "run me with a temporary XDG_CONFIG_HOME");
         DconfStore store;
         QString error;
-        QVERIFY(store.writable("/org/raye/test/flag"));
-        QVERIFY2(store.write("/org/raye/test/flag", {"b", "true"}, &error), qPrintable(error));
-        QVERIFY2(store.write("/org/raye/test/name", {"s", "'Raye'"}, &error), qPrintable(error));
-        QVERIFY(!store.write("/org/raye/test/bad", {"b", "'no'"}, &error));
+        QVERIFY(store.writable("/org/slate/test/flag"));
+        QVERIFY2(store.write("/org/slate/test/flag", {"b", "true"}, &error), qPrintable(error));
+        QVERIFY2(store.write("/org/slate/test/name", {"s", "'Slate'"}, &error), qPrintable(error));
+        QVERIFY(!store.write("/org/slate/test/bad", {"b", "'no'"}, &error));
         QVERIFY(!store.write("not/a/key", {"b", "true"}, &error));
-        QCOMPARE(store.read("/org/raye/test/flag")->type, QStringLiteral("b"));
-        QCOMPARE(store.read("/org/raye/test/name")->text, QStringLiteral("'Raye'"));
-        QCOMPARE(store.list("/org/raye/"), QStringList{"test/"});
-        QCOMPARE(store.list("/org/raye/test/"), (QStringList{"flag", "name"}));
-        QVERIFY(store.reset("/org/raye/test/flag", &error));
-        QVERIFY(!store.read("/org/raye/test/flag"));
-        QVERIFY(!store.read("/org/raye/test/bad"));
+        QCOMPARE(store.read("/org/slate/test/flag")->type, QStringLiteral("b"));
+        QCOMPARE(store.read("/org/slate/test/name")->text, QStringLiteral("'Slate'"));
+        QCOMPARE(store.list("/org/slate/"), QStringList{"test/"});
+        QCOMPARE(store.list("/org/slate/test/"), (QStringList{"flag", "name"}));
+        QVERIFY(store.reset("/org/slate/test/flag", &error));
+        QVERIFY(!store.read("/org/slate/test/flag"));
+        QVERIFY(!store.read("/org/slate/test/bad"));
     }
 };
 

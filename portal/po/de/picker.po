@@ -1,4 +1,4 @@
-# German for Raye (picker).
+# German for Slate (picker).
 msgid ""
 msgstr ""
 "Project-Id-Version: picker\n"

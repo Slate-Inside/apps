@@ -1,4 +1,4 @@
-# Brazilian Portuguese for Raye (clock).
+# Brazilian Portuguese for Slate (clock).
 msgid ""
 msgstr ""
 "Project-Id-Version: clock\n"

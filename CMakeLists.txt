@@ -3,11 +3,11 @@ cmake_minimum_required(VERSION 3.22)
 # The version every app shows in its About card is the package version,
 # read from debian/changelog. project() only takes digits and dots.
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake)
-include(RayeVersion)
-raye_version_from_changelog(${CMAKE_CURRENT_SOURCE_DIR}/debian/changelog RAYE_APPS_VERSION FALLBACK 0)
-raye_numeric_version("${RAYE_APPS_VERSION}" RAYE_APPS_NUMERIC_VERSION)
+include(SlateVersion)
+slate_version_from_changelog(${CMAKE_CURRENT_SOURCE_DIR}/debian/changelog SLATE_APPS_VERSION FALLBACK 0)
+slate_numeric_version("${SLATE_APPS_VERSION}" SLATE_APPS_NUMERIC_VERSION)
 
-project(raye-apps VERSION ${RAYE_APPS_NUMERIC_VERSION} LANGUAGES CXX)
+project(slate-apps VERSION ${SLATE_APPS_NUMERIC_VERSION} LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -35,18 +35,18 @@ if(Qt6Qml_FOUND)
     qt_policy(SET QTP0001 NEW)
 endif()
 
-include(RayeApps)
-include(RayeTranslations)
+include(SlateApps)
+include(SlateTranslations)
 
-# raye-apps-version.h: RAYE_APPS_VERSION, for the About cards
-configure_file(cmake/raye-apps-version.h.in ${CMAKE_CURRENT_BINARY_DIR}/include/raye-apps-version.h @ONLY)
-add_library(raye-apps-version INTERFACE)
-target_include_directories(raye-apps-version INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/include)
-add_library(Raye::Version ALIAS raye-apps-version)
+# slate-apps-version.h: SLATE_APPS_VERSION, for the About cards
+configure_file(cmake/slate-apps-version.h.in ${CMAKE_CURRENT_BINARY_DIR}/include/slate-apps-version.h @ONLY)
+add_library(slate-apps-version INTERFACE)
+target_include_directories(slate-apps-version INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/include)
+add_library(Slate::Version ALIAS slate-apps-version)
 
 # The window chrome is linked into every app, and so are its words: its
 # po/<lang>/*.po fragments go into every app's catalog.
-set(RAYE_SHARED_PO_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/chrome/po)
+set(SLATE_SHARED_PO_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/chrome/po)
 
 # One folder per app. PACKAGE is the Debian package its files go to;
 # REQUIRES the files that package cannot ship without (its maintainer
@@ -66,37 +66,37 @@ set(RAYE_SHARED_PO_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/chrome/po)
 # bb15e0c: 13 of these 15 folders did not exist, debian/control declared
 # all 13 packages anyway, and ELEVEN .deb shipped holding nothing but
 # /usr/share/doc -- 1792 bytes, Installed-Size 9 -- each still pulling in
-# its full Depends. raye-terminal pulled konsole-kpart and delivered no
+# its full Depends. slate-terminal pulled konsole-kpart and delivered no
 # terminal. The only trace was one STATUS line each in an 8 MB log, and
 # every build was green.
 #
 # So writing a folder is three things in the same commit: delete its
 # marker here, and add its stanza to debian/control. The build says so if
 # either is forgotten -- cmake/tests/test_control_ships_files.cmake holds
-# that red, and RayeDebianInstall.cmake holds it again in a real build.
-raye_add_app(chrome NOT_WRITTEN_YET)
-raye_add_app(terminal       PACKAGE raye-terminal       REQUIRES bin/raye-terminal NOT_WRITTEN_YET)
-raye_add_app(notepad        PACKAGE raye-notepad NOT_WRITTEN_YET)
-raye_add_app(taskmanager    PACKAGE raye-taskmanager)
-raye_add_app(calendar       PACKAGE raye-calendar)
-raye_add_app(clock          PACKAGE raye-clock)
-raye_add_app(scan           PACKAGE raye-scan)
-raye_add_app(graphics       PACKAGE raye-graphics)
-raye_add_app(snip           PACKAGE raye-snip NOT_WRITTEN_YET)
-raye_add_app(calculator     PACKAGE raye-calculator NOT_WRITTEN_YET)
-raye_add_app(camera         PACKAGE raye-camera NOT_WRITTEN_YET)
-raye_add_app(photos         PACKAGE raye-photos NOT_WRITTEN_YET)
-raye_add_app(devicemanager  PACKAGE raye-devicemanager NOT_WRITTEN_YET)
-raye_add_app(controlpanel   PACKAGE raye-controlpanel)
-raye_add_app(regedit        PACKAGE raye-regedit)
-raye_add_app(portal         PACKAGE xdg-desktop-portal-raye)
-raye_add_app(notes          PACKAGE raye-notes NOT_WRITTEN_YET)
-raye_add_app(gamebar        PACKAGE raye-gamebar NOT_WRITTEN_YET)
-raye_add_app(hung           PACKAGE raye-killer-helper  REQUIRES ${KDE_INSTALL_LIBEXECDIR}/kwin_killer_helper NOT_WRITTEN_YET)
+# that red, and SlateDebianInstall.cmake holds it again in a real build.
+slate_add_app(chrome NOT_WRITTEN_YET)
+slate_add_app(terminal       PACKAGE slate-terminal       REQUIRES bin/slate-terminal NOT_WRITTEN_YET)
+slate_add_app(notepad        PACKAGE slate-notepad NOT_WRITTEN_YET)
+slate_add_app(taskmanager    PACKAGE slate-taskmanager)
+slate_add_app(calendar       PACKAGE slate-calendar)
+slate_add_app(clock          PACKAGE slate-clock)
+slate_add_app(scan           PACKAGE slate-scan)
+slate_add_app(graphics       PACKAGE slate-graphics)
+slate_add_app(snip           PACKAGE slate-snip NOT_WRITTEN_YET)
+slate_add_app(calculator     PACKAGE slate-calculator NOT_WRITTEN_YET)
+slate_add_app(camera         PACKAGE slate-camera NOT_WRITTEN_YET)
+slate_add_app(photos         PACKAGE slate-photos NOT_WRITTEN_YET)
+slate_add_app(devicemanager  PACKAGE slate-devicemanager NOT_WRITTEN_YET)
+slate_add_app(controlpanel   PACKAGE slate-controlpanel)
+slate_add_app(regedit        PACKAGE slate-regedit)
+slate_add_app(portal         PACKAGE xdg-desktop-portal-slate)
+slate_add_app(notes          PACKAGE slate-notes NOT_WRITTEN_YET)
+slate_add_app(gamebar        PACKAGE slate-gamebar NOT_WRITTEN_YET)
+slate_add_app(hung           PACKAGE slate-killer-helper  REQUIRES ${KDE_INSTALL_LIBEXECDIR}/kwin_killer_helper NOT_WRITTEN_YET)
 # names and defaults of the stock apps: data and a generator, no C++
-raye_add_app(identity       PACKAGE raye-app-identity   REQUIRES libexec/raye-app-identity/raye-app-overrides)
-raye_add_app(defaults       PACKAGE raye-app-identity NOT_WRITTEN_YET)
-raye_write_package_list()
+slate_add_app(identity       PACKAGE slate-app-identity   REQUIRES libexec/slate-app-identity/slate-app-overrides)
+slate_add_app(defaults       PACKAGE slate-app-identity NOT_WRITTEN_YET)
+slate_write_package_list()
 
 if(BUILD_TESTING)
     add_subdirectory(tests)

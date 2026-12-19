@@ -16,8 +16,8 @@ SOURCE, BUILD, LIBEXEC, ACCESS = sys.argv[1:5]
 STOCK = sys.argv[5] if len(sys.argv) > 5 else ""
 SOURCE = pathlib.Path(SOURCE)
 BUILD = pathlib.Path(BUILD)
-BINARY = f"{LIBEXEC}/xdg-desktop-portal-raye"
-BUS_NAME = "org.freedesktop.impl.portal.desktop.raye"
+BINARY = f"{LIBEXEC}/xdg-desktop-portal-slate"
+BUS_NAME = "org.freedesktop.impl.portal.desktop.slate"
 IFACE = "org.freedesktop.impl.portal."
 
 
@@ -31,7 +31,7 @@ def ini(path):
 
 class PortalFiles(unittest.TestCase):
     def test_portal_file(self):
-        portal = ini(BUILD / "raye.portal")["portal"]
+        portal = ini(BUILD / "slate.portal")["portal"]
         self.assertEqual(portal["DBusName"], BUS_NAME)
         interfaces = portal["Interfaces"].split(";")
         expected = [IFACE + "ScreenCast", IFACE + "RemoteDesktop", IFACE + "Clipboard"]
@@ -47,7 +47,7 @@ class PortalFiles(unittest.TestCase):
         self.assertEqual(service["Name"], BUS_NAME)
         self.assertEqual(service["Exec"], BINARY)
         unit_name = service["SystemdService"]
-        self.assertEqual(unit_name, "xdg-desktop-portal-raye.service")
+        self.assertEqual(unit_name, "xdg-desktop-portal-slate.service")
         unit = ini(BUILD / unit_name)
         self.assertEqual(unit["Service"]["ExecStart"], BINARY)
         self.assertEqual(unit["Service"]["BusName"], BUS_NAME)
@@ -68,18 +68,18 @@ class PortalFiles(unittest.TestCase):
         preferred = ini(SOURCE / "config" / "kde-portals.conf")["preferred"]
         self.assertEqual(preferred["default"], "kde;gtk")
         for name, backends in {
-            "ScreenCast": "raye;kde",
-            "RemoteDesktop": "raye;kde",
-            "Clipboard": "raye;kde",
-            "Access": "raye;kde",
-            "FileChooser": "raye-files;kde",
-            "AppChooser": "raye-files;kde",
+            "ScreenCast": "slate;kde",
+            "RemoteDesktop": "slate;kde",
+            "Clipboard": "slate;kde",
+            "Access": "slate;kde",
+            "FileChooser": "slate-files;kde",
+            "AppChooser": "slate-files;kde",
         }.items():
             self.assertEqual(preferred[IFACE + name], backends, name)
-        # every Raye choice falls back to the desktop's backend
+        # every Slate choice falls back to the desktop's backend
         for key, value in preferred.items():
             choices = value.split(";")
-            if choices[0].startswith("raye"):
+            if choices[0].startswith("slate"):
                 self.assertEqual(choices[-1], "kde", key)
         # the clipboard works on the remote desktop session: same backend
         self.assertEqual(preferred[IFACE + "Clipboard"], preferred[IFACE + "RemoteDesktop"])
@@ -96,7 +96,7 @@ class PortalFiles(unittest.TestCase):
             self.assertIn(key, ours, f"{key} of the stock file is dropped")
 
     def test_notifications(self):
-        rc = ini(SOURCE / "data" / "xdg-desktop-portal-raye.notifyrc")
+        rc = ini(SOURCE / "data" / "xdg-desktop-portal-slate.notifyrc")
         used = set()
         for path in (SOURCE / "src").rglob("*.cpp"):
             used |= set(re.findall(r'new KNotification\(QStringLiteral\("([a-z]+)"\)', path.read_text(encoding="utf-8")))
@@ -110,7 +110,7 @@ class PortalFiles(unittest.TestCase):
 
     def test_no_desktop_name_in_visible_words(self):
         visible = []
-        rc = ini(SOURCE / "data" / "xdg-desktop-portal-raye.notifyrc")
+        rc = ini(SOURCE / "data" / "xdg-desktop-portal-slate.notifyrc")
         entry = ini(BUILD / f"{BUS_NAME}.desktop")
         for parser in (rc, entry):
             for section in parser.sections():

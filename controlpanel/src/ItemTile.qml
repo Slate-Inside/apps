@@ -8,7 +8,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.raye.ui
+import org.slate.ui
 
 QQC2.AbstractButton {
     id: tile

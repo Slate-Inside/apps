@@ -34,7 +34,7 @@
 
 #include <QString>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 // Nice value asked for alongside the idle class. It changes little on
@@ -78,4 +78,4 @@ EfficiencyOutcome setEfficiencyMode(int pid, bool on);
 // identity is checked first, as for a signal.
 EfficiencyOutcome setEfficiencyModeChecked(const ProcStat &asked, bool on, const QString &procRoot);
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

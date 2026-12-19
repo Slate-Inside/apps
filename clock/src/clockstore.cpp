@@ -12,8 +12,8 @@
 
 namespace
 {
-const QString kTimer = QStringLiteral("raye-clock-ring.timer");
-const QString kService = QStringLiteral("raye-clock-ring.service");
+const QString kTimer = QStringLiteral("slate-clock-ring.timer");
+const QString kService = QStringLiteral("slate-clock-ring.service");
 
 QString under(QStandardPaths::StandardLocation where, const QString &rest)
 {
@@ -23,32 +23,32 @@ QString under(QStandardPaths::StandardLocation where, const QString &rest)
 
 QString ClockStore::alarmsPath()
 {
-    return under(QStandardPaths::GenericDataLocation, QStringLiteral("raye-clock/alarms.json"));
+    return under(QStandardPaths::GenericDataLocation, QStringLiteral("slate-clock/alarms.json"));
 }
 
 QString ClockStore::timersPath()
 {
-    return under(QStandardPaths::GenericDataLocation, QStringLiteral("raye-clock/timers.json"));
+    return under(QStandardPaths::GenericDataLocation, QStringLiteral("slate-clock/timers.json"));
 }
 
 QString ClockStore::stopwatchPath()
 {
-    return under(QStandardPaths::GenericDataLocation, QStringLiteral("raye-clock/stopwatch.json"));
+    return under(QStandardPaths::GenericDataLocation, QStringLiteral("slate-clock/stopwatch.json"));
 }
 
 QString ClockStore::statePath()
 {
-    return under(QStandardPaths::GenericStateLocation, QStringLiteral("raye-clock/rings.json"));
+    return under(QStandardPaths::GenericStateLocation, QStringLiteral("slate-clock/rings.json"));
 }
 
 QString ClockStore::wakePath()
 {
-    return under(QStandardPaths::GenericStateLocation, QStringLiteral("raye-clock/wake"));
+    return under(QStandardPaths::GenericStateLocation, QStringLiteral("slate-clock/wake"));
 }
 
 QString ClockStore::settingsPath()
 {
-    return under(QStandardPaths::GenericConfigLocation, QStringLiteral("raye/raye-clock.conf"));
+    return under(QStandardPaths::GenericConfigLocation, QStringLiteral("slate/slate-clock.conf"));
 }
 
 QString ClockStore::timerPath()

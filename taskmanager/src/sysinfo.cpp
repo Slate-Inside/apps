@@ -7,7 +7,7 @@
 #include <QFile>
 #include <QSet>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 namespace
@@ -371,4 +371,4 @@ QList<GpuInfo> readGpus(const QString &sysRoot, const QByteArray &pciIds)
     return out;
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

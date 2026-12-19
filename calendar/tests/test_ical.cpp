@@ -106,7 +106,7 @@ private Q_SLOTS:
     void roundTrip()
     {
         CalEvent e;
-        e.uid = QStringLiteral("r@raye");
+        e.uid = QStringLiteral("r@slate");
         e.summary = QStringLiteral("Réunion, budget; été");
         e.start = QDateTime(QDate(2026, 11, 20), QTime(9, 30), QTimeZone("America/Toronto"));
         e.end = e.start.addSecs(3600);

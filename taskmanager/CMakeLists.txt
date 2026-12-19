@@ -1,4 +1,4 @@
-# raye-taskmanager: the Task Manager.
+# slate-taskmanager: the Task Manager.
 #
 # README.md holds the pages, which Linux mechanism fills each of them,
 # why App history is not one, and what is not written yet.

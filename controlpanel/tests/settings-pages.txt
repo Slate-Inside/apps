@@ -13,8 +13,8 @@ accessibility/visual-effects
 accounts
 accounts/email
 accounts/other-users
-accounts/raye-account
-accounts/raye-backup
+accounts/slate-account
+accounts/slate-backup
 accounts/sign-in
 accounts/windows-files
 accounts/your-devices
@@ -99,4 +99,4 @@ update/advanced
 update/drivers
 update/firmware
 update/history
-update/raye-update
+update/slate-update

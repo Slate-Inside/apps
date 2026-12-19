@@ -131,16 +131,16 @@ QByteArray Rings::timerUnit(const QDateTime &at)
     // UTC, so a change of hour moves nothing
     const QString when = at.toUTC().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss")) + QStringLiteral(" UTC");
     return QStringLiteral(
-               "# Written by Raye Clock for its next alarm or timer; rewritten each time.\n"
+               "# Written by Slate Clock for its next alarm or timer; rewritten each time.\n"
                "[Unit]\n"
-               "Description=Raye Clock, next alarm\n"
+               "Description=Slate Clock, next alarm\n"
                "\n"
                "[Timer]\n"
                "OnCalendar=%1\n"
                "AccuracySec=1s\n"
                // an alarm that came due while the computer was off is shown at sign-in
                "Persistent=true\n"
-               "Unit=raye-clock-ring.service\n"
+               "Unit=slate-clock-ring.service\n"
                "\n"
                "[Install]\n"
                "WantedBy=timers.target\n")

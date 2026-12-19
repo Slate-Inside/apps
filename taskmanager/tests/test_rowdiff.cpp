@@ -9,7 +9,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace Raye::TaskManager;
+using namespace Slate::TaskManager;
 
 namespace
 {

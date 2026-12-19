@@ -2,18 +2,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // Windows programs and the processes of the layer that runs them, read
-// from /proc/<pid>/exe and /proc/<pid>/cmdline as Raye's layer leaves them.
+// from /proc/<pid>/exe and /proc/<pid>/cmdline as Slate's layer leaves them.
 
 #include "appgroups.h"
 #include "windowsprocess.h"
 
 #include <QTest>
 
-using namespace Raye::TaskManager;
+using namespace Slate::TaskManager;
 
 namespace
 {
-const QString preloader = QStringLiteral("/opt/raye-wine/lib/wine/x86_64-unix/wine-preloader");
+const QString preloader = QStringLiteral("/opt/slate-wine/lib/wine/x86_64-unix/wine-preloader");
 
 QByteArray cmd(const char *text)
 {
@@ -56,7 +56,7 @@ private Q_SLOTS:
                                  "C:\\windows\\syswow64\\rundll32.exe", "D:\\windows\\system32\\plugplay.exe"}) {
             QCOMPARE(windowsProcess(preloader, cmd(line)).role, WindowsRole::Support);
         }
-        QCOMPARE(windowsProcess(QStringLiteral("/opt/raye-wine/bin/wineserver"), cmd("/opt/raye-wine/bin/wineserver")).role,
+        QCOMPARE(windowsProcess(QStringLiteral("/opt/slate-wine/bin/wineserver"), cmd("/opt/slate-wine/bin/wineserver")).role,
                  WindowsRole::Support);
         // a helper started by name, before it has its full path
         QCOMPARE(windowsProcess(preloader, cmd("start.exe")).role, WindowsRole::Support);
@@ -91,16 +91,16 @@ private Q_SLOTS:
     void genericLaunchers()
     {
         // opened with a double click: the scope names the opener, not the program
-        QVERIFY(isGenericWindowsLauncher(QStringLiteral("raye-run-windows")));
+        QVERIFY(isGenericWindowsLauncher(QStringLiteral("slate-run-windows")));
         QVERIFY(isGenericWindowsLauncher(QStringLiteral("wine")));
-        QVERIFY(isGenericWindowsLauncher(QStringLiteral("org.raye.windows.package")));
-        QVERIFY(!isGenericWindowsLauncher(QStringLiteral("raye-win-notepad-notepad")));
+        QVERIFY(isGenericWindowsLauncher(QStringLiteral("org.slate.windows.package")));
+        QVERIFY(!isGenericWindowsLauncher(QStringLiteral("slate-win-notepad-notepad")));
         QVERIFY(!isGenericWindowsLauncher(QStringLiteral("org.kde.dolphin")));
     }
 
     void startupClassInDesktopFiles()
     {
-        const DesktopEntry e = parseDesktopEntry("[Desktop Entry]\nName=Notepad++\nIcon=raye-win-npp\nStartupWMClass=notepad++.exe\n",
+        const DesktopEntry e = parseDesktopEntry("[Desktop Entry]\nName=Notepad++\nIcon=slate-win-npp\nStartupWMClass=notepad++.exe\n",
                                                  QStringLiteral("en"));
         QCOMPARE(e.startupWMClass, QStringLiteral("notepad++.exe"));
     }

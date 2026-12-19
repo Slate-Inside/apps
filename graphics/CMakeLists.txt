@@ -1,4 +1,4 @@
-# raye-graphics: the graphics card panel. Live readings of the card, and
+# slate-graphics: the graphics card panel. Live readings of the card, and
 # on AMD cards its performance mode, workload profile, power limit and
 # fan curve. NVIDIA cards get their readings and a way to their own
 # control panel.

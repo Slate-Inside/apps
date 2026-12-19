@@ -85,7 +85,7 @@ QString ScanDocument::suggestedName(const QString &format, const QDateTime &when
 bool ScanDocument::writePdf(const QString &path)
 {
     QPdfWriter writer(path);
-    writer.setCreator(QStringLiteral("Raye Scan"));
+    writer.setCreator(QStringLiteral("Slate Scan"));
     writer.setPdfVersion(QPagedPaintDevice::PdfVersion_1_6);
     QPainter painter;
     bool first = true;

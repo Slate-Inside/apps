@@ -24,7 +24,7 @@
 #include <QStringList>
 #include <QtGlobal>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 // How long the program is given to answer SIGTERM before the window
@@ -90,4 +90,4 @@ ProcIdentity readIdentity(int pid, const QString &procRoot);
 // Exits 3 when the process is no longer the one asked for.
 QStringList reniceAsRoot(const ProcIdentity &identity, int nice, const QString &renice = QStringLiteral("/usr/bin/renice"));
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

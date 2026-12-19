@@ -1,12 +1,12 @@
 # The merged-catalog check on files shaped like msgcat's output.
-#   cmake -DWORK=<dir> -DSCRIPT=<RayeCheckPo.cmake> -P test_po_check.cmake
+#   cmake -DWORK=<dir> -DSCRIPT=<SlateCheckPo.cmake> -P test_po_check.cmake
 
 file(MAKE_DIRECTORY ${WORK})
 
 function(run name content want_ok want_text)
     file(WRITE ${WORK}/${name}.po "${content}")
     execute_process(
-        COMMAND ${CMAKE_COMMAND} -DPO_FILE=${WORK}/${name}.po -DDOMAIN=raye-test -DLANG=fr -P ${SCRIPT}
+        COMMAND ${CMAKE_COMMAND} -DPO_FILE=${WORK}/${name}.po -DDOMAIN=slate-test -DLANG=fr -P ${SCRIPT}
         RESULT_VARIABLE rc ERROR_VARIABLE err OUTPUT_QUIET)
     set(ok FALSE)
     if(rc EQUAL 0)

@@ -2,7 +2,7 @@
 # the tests reach it without a display, without a session bus and
 # without the translation libraries. Nothing in it says a word to the
 # user: the words are in the QML, in this package's catalogue.
-add_library(raye-taskmanager-logic STATIC
+add_library(slate-taskmanager-logic STATIC
     proctable.cpp proctable.h
     efficiency.cpp efficiency.h
     endtask.cpp endtask.h
@@ -14,16 +14,16 @@ add_library(raye-taskmanager-logic STATIC
     runtask.cpp runtask.h
     windowsprocess.cpp windowsprocess.h
     rowdiff.h)
-target_include_directories(raye-taskmanager-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(raye-taskmanager-logic PUBLIC Qt6::Core)
+target_include_directories(slate-taskmanager-logic PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(slate-taskmanager-logic PUBLIC Qt6::Core)
 
-add_executable(raye-taskmanager)
+add_executable(slate-taskmanager)
 set_source_files_properties(Fmt.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 # SOURCES, not target_sources() afterwards: the type registrar of the
 # module only sees what the module was given, and ProcessModel is a
 # QML_ELEMENT the QML needs by name.
-qt_add_qml_module(raye-taskmanager
-    URI org.raye.taskmanager
+qt_add_qml_module(slate-taskmanager
+    URI org.slate.taskmanager
     VERSION 1.0
     SOURCES
         main.cpp
@@ -55,11 +55,11 @@ qt_add_qml_module(raye-taskmanager
         DetailsPage.qml
         ServicesPage.qml
         SettingsPage.qml)
-target_compile_definitions(raye-taskmanager PRIVATE
-    TRANSLATION_DOMAIN="${RAYE_APP_DOMAIN}")
-target_link_libraries(raye-taskmanager PRIVATE
+target_compile_definitions(slate-taskmanager PRIVATE
+    TRANSLATION_DOMAIN="${SLATE_APP_DOMAIN}")
+target_link_libraries(slate-taskmanager PRIVATE
     Qt6::Core Qt6::Gui Qt6::Qml Qt6::Quick Qt6::QuickControls2 Qt6::DBus Qt6::Network
-    KF6::I18n KF6::DBusAddons Raye::Version raye-taskmanager-logic)
+    KF6::I18n KF6::DBusAddons Slate::Version slate-taskmanager-logic)
 
-install(TARGETS raye-taskmanager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
-install(FILES org.raye.taskmanager.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+install(TARGETS slate-taskmanager ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
+install(FILES org.slate.taskmanager.desktop DESTINATION ${KDE_INSTALL_APPDIR})

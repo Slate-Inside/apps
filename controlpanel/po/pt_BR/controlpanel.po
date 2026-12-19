@@ -1,4 +1,4 @@
-# Brazilian Portuguese for Raye (controlpanel).
+# Brazilian Portuguese for Slate (controlpanel).
 msgid ""
 msgstr ""
 "Project-Id-Version: controlpanel\n"
@@ -273,12 +273,12 @@ msgid "Let another PC show and use this one"
 msgstr "Permita que outro PC mostre e use este"
 
 msgctxt "@title Control Panel item"
-msgid "Raye Update"
-msgstr "Raye Update"
+msgid "Slate Update"
+msgstr "Slate Update"
 
 msgctxt "@info"
-msgid "Updates for Raye and your apps"
-msgstr "Atualizações do Raye e dos seus aplicativos"
+msgid "Updates for Slate and your apps"
+msgstr "Atualizações do Slate e dos seus aplicativos"
 
 msgctxt "@title Control Panel item"
 msgid "Security and Maintenance"
@@ -786,20 +786,20 @@ msgid "remove, uninstall, apps, software"
 msgstr "remover, desinstalar, aplicativos, software, remove, uninstall, apps"
 
 msgctxt "@action:button"
-msgid "Turn Raye features on or off"
-msgstr "Ativar ou desativar recursos do Raye"
+msgid "Turn Slate features on or off"
+msgstr "Ativar ou desativar recursos do Slate"
 
 msgctxt "@action:button"
 msgid "View installed updates"
 msgstr "Exibir atualizações instaladas"
 
 msgctxt "@info"
-msgid "Repair Raye, reset it or make a recovery drive"
-msgstr "Repare o Raye, redefina-o ou crie uma unidade de recuperação"
+msgid "Repair Slate, reset it or make a recovery drive"
+msgstr "Repare o Slate, redefina-o ou crie uma unidade de recuperação"
 
 msgctxt "@action:button"
-msgid "Repair Raye"
-msgstr "Reparar o Raye"
+msgid "Repair Slate"
+msgstr "Reparar o Slate"
 
 msgctxt "@action:button"
 msgid "Create a recovery drive"
@@ -834,8 +834,8 @@ msgid "Check Secure Boot"
 msgstr "Verificar a Inicialização Segura"
 
 msgctxt "@info"
-msgid "How Raye keeps your PC safe"
-msgstr "Como o Raye protege seu PC"
+msgid "How Slate keeps your PC safe"
+msgstr "Como o Slate protege seu PC"
 
 msgctxt "@info:search words, comma separated"
 msgid "antivirus, malware, defender"

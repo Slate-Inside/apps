@@ -4,7 +4,7 @@
 // The line icons of the Registry Editor, on a 16 px grid, in the text colour.
 
 import QtQuick
-import org.raye.ui
+import org.slate.ui
 
 Canvas {
     id: glyph

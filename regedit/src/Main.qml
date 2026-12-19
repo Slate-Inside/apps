@@ -10,8 +10,8 @@ import QtQuick.Controls as QQC2
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Window
-import org.raye.ui
-import org.raye.regedit
+import org.slate.ui
+import org.slate.regedit
 
 MicaWindow {
     id: root
@@ -611,8 +611,8 @@ MicaWindow {
         id: exportDialog
         title: i18nc("@title:window", "Export registry file")
         fileMode: FileDialog.SaveFile
-        defaultSuffix: "rayereg"
-        nameFilters: [i18nc("@item file type", "Registry files (*.rayereg)")]
+        defaultSuffix: "slatereg"
+        nameFilters: [i18nc("@item file type", "Registry files (*.slatereg)")]
         currentFolder: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
         onAccepted: reg.exportTo(selectedFile, true)
     }
@@ -621,7 +621,7 @@ MicaWindow {
         id: importDialog
         title: i18nc("@title:window", "Import registry file")
         fileMode: FileDialog.OpenFile
-        nameFilters: [i18nc("@item file type", "Registry files (*.rayereg)")]
+        nameFilters: [i18nc("@item file type", "Registry files (*.slatereg)")]
         currentFolder: StandardPaths.writableLocation(StandardPaths.DocumentsLocation)
         onAccepted: root.askImport(selectedFile)
     }

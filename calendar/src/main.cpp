@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// raye-calendar. Started from Start, from the clock's calendar on the
-// taskbar ("raye-calendar:?new=2026-11-11" opens the editor on that day,
+// slate-calendar. Started from Start, from the clock's calendar on the
+// taskbar ("slate-calendar:?new=2026-11-11" opens the editor on that day,
 // "?day=" opens the day) and from a reminder. A .ics file given here is
 // imported.
 
-#include "raye-apps-version.h"
+#include "slate-apps-version.h"
 
 #include <KDBusService>
 #include <KLocalizedContext>
@@ -31,7 +31,7 @@ void deliver(QQmlApplicationEngine &engine, const QStringList &args, const QStri
         return;
     for (const QString &arg : args.mid(1)) {
         const QUrl url = QUrl::fromUserInput(arg, cwd, QUrl::AssumeLocalFile);
-        if (url.scheme() == QLatin1String("raye-calendar")) {
+        if (url.scheme() == QLatin1String("slate-calendar")) {
             const QUrlQuery q(url);
             const bool isNew = q.hasQueryItem(QStringLiteral("new"));
             const QString day = q.queryItemValue(isNew ? QStringLiteral("new") : QStringLiteral("day"));
@@ -46,21 +46,21 @@ void deliver(QQmlApplicationEngine &engine, const QStringList &args, const QStri
 int main(int argc, char **argv)
 {
     QGuiApplication app(argc, argv);
-    QGuiApplication::setApplicationName(QStringLiteral("raye-calendar"));
-    QGuiApplication::setOrganizationName(QStringLiteral("raye"));
-    QGuiApplication::setOrganizationDomain(QStringLiteral("raye.org"));
-    QGuiApplication::setApplicationVersion(QStringLiteral(RAYE_APPS_VERSION));
+    QGuiApplication::setApplicationName(QStringLiteral("slate-calendar"));
+    QGuiApplication::setOrganizationName(QStringLiteral("slate"));
+    QGuiApplication::setOrganizationDomain(QStringLiteral("slate.org"));
+    QGuiApplication::setApplicationVersion(QStringLiteral(SLATE_APPS_VERSION));
     KLocalizedString::setApplicationDomain(QByteArrayLiteral(TRANSLATION_DOMAIN));
     QGuiApplication::setApplicationDisplayName(i18n("Calendar"));
-    QGuiApplication::setDesktopFileName(QStringLiteral("org.raye.calendar"));
-    QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("org.raye.calendar")));
+    QGuiApplication::setDesktopFileName(QStringLiteral("org.slate.calendar"));
+    QGuiApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("org.slate.calendar")));
 
     // one window: a second start hands its arguments over here and exits
     KDBusService service(KDBusService::Unique | KDBusService::NoExitOnFailure);
 
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
-    engine.loadFromModule("org.raye.calendar", "Main");
+    engine.loadFromModule("org.slate.calendar", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
     deliver(engine, app.arguments(), QDir::currentPath());

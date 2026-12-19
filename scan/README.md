@@ -13,7 +13,7 @@ them as one PDF or as pictures.
 | a PDF | one page per scan, the page as big as the sheet was (pixels and resolution), written beside the file and renamed when complete |
 | settings | none kept: colour, resolution and format start as Color, 300 dpi and PDF |
 
-`raye-scan --device NAME` opens with that scanner chosen (Settings uses it).
+`slate-scan --device NAME` opens with that scanner chosen (Settings uses it).
 
 ## Tests
 
@@ -21,7 +21,7 @@ them as one PDF or as pictures.
 keeps and writes the pages; `src/scancontroller.*` runs `scanimage`. The tests put a
 stand-in `scanimage` first in `PATH`, so no scanner is needed:
 
-    ctest -R raye-scan
+    ctest -R slate-scan
 
 To try it for real without a scanner, enable SANE's `test` backend
 (`SANE_CONFIG_DIR` with a `dll.conf` that has the line `test`) and pick

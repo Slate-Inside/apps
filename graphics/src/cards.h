@@ -11,7 +11,7 @@
 #include <QList>
 #include <QString>
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 enum class Vendor { Amd, Nvidia, Intel, Other };
@@ -49,4 +49,4 @@ QString readLine(const QString &path);
 // a whole number, or fallback when the file is missing or not a number
 qint64 readNumber(const QString &path, qint64 fallback = -1);
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

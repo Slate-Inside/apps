@@ -1,4 +1,4 @@
-# raye-regedit: the Registry Editor, Raye edition.
+# slate-regedit: the Registry Editor, Slate edition.
 #
 # README.md says what the tree shows, which values are read only, and how
 # a change is written without breaking the file.

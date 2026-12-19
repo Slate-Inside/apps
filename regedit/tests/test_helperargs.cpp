@@ -93,11 +93,11 @@ private Q_SLOTS:
         QVERIFY(!set("/etc/default/grub", "-", "GRUB_CMDLINE_LINUX"));
         QVERIFY(!set("/etc/default/grub", "-", "GRUB_CMDLINE_LINUX_DEFAULT"));
         QVERIFY(!set("/etc/sddm.conf", "X11", "DisplayCommand"));
-        QVERIFY(!set("/etc/sddm.conf.d/10-raye.conf", "Wayland", "CompositorCommand"));
+        QVERIFY(!set("/etc/sddm.conf.d/10-slate.conf", "Wayland", "CompositorCommand"));
         QVERIFY(!set("/etc/sddm.conf", "X11", "ServerPath"));
         // LD_PRELOAD here runs in the greeter, which sees every login password
         QVERIFY(!set("/etc/sddm.conf", "General", "GreeterEnvironment"));
-        QVERIFY(!set("/etc/sddm.conf.d/10-raye.conf", "General", "GreeterEnvironment"));
+        QVERIFY(!set("/etc/sddm.conf.d/10-slate.conf", "General", "GreeterEnvironment"));
         QVERIFY(!set("/etc/snapper/configs/root", "-", "ALLOW_USERS"));
         QVERIFY(!parseHelperArguments({"remove", "/etc/default/grub", "-", "GRUB_CMDLINE_LINUX"}, {}, &error));
         // the everyday ones still go through
@@ -125,13 +125,13 @@ private Q_SLOTS:
             QVERIFY(f.open(QIODevice::WriteOnly));
             f.write("[General]\nx=1\n");
         }
-        QFile list(root + "/var/lib/dpkg/info/raye-theme.conffiles");
+        QFile list(root + "/var/lib/dpkg/info/slate-theme.conffiles");
         QVERIFY(list.open(QIODevice::WriteOnly));
         list.write("/etc/xdg/kdeglobals\n/etc/xdg/kwinrc\n");
         list.close();
-        QCOMPARE(packageOf("/etc/xdg/kwinrc", root), QStringLiteral("raye-theme"));
+        QCOMPARE(packageOf("/etc/xdg/kwinrc", root), QStringLiteral("slate-theme"));
         QCOMPARE(packageOf("/etc/xdg/mine", root), QString());
-        QVERIFY(refuseSystemPath("/etc/xdg/kwinrc", ::getuid(), root).contains("raye-theme"));
+        QVERIFY(refuseSystemPath("/etc/xdg/kwinrc", ::getuid(), root).contains("slate-theme"));
         QCOMPARE(refuseSystemPath("/etc/xdg/mine", ::getuid(), root), QString());
     }
 
@@ -140,7 +140,7 @@ private Q_SLOTS:
     {
         QVERIFY(!systemWritable("/etc/xdg/kwinrc.dpkg-dist"));
         QVERIFY(!systemWritable("/etc/xdg/kwinrc.dpkg-old"));
-        QVERIFY(!systemWritable("/etc/sddm.conf.d/10-raye.conf.ucf-dist"));
+        QVERIFY(!systemWritable("/etc/sddm.conf.d/10-slate.conf.ucf-dist"));
         QTemporaryDir tmp;
         const QString root = tmp.path();
         QDir().mkpath(root + "/etc/xdg");

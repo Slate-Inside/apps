@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 
 // The alarms, on cards. They ring with the window closed: the next one is
-// a systemd user timer, which starts raye-clock-tool at its time.
+// a systemd user timer, which starts slate-clock-tool at its time.
 
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.raye.ui
+import org.slate.ui
 
 Item {
     id: page

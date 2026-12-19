@@ -10,7 +10,7 @@ import QtQuick.Controls as QQC2
 import QtCore
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import org.raye.ui
+import org.slate.ui
 
 MicaWindow {
     id: root

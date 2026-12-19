@@ -11,7 +11,7 @@
 
 #include <QList>
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 // linear between two points, flat before the first and after the last
@@ -41,4 +41,4 @@ private:
     double m_setAt = 0; // the temperature that set m_speed
 };
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

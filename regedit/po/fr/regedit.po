@@ -1,9 +1,9 @@
 # French words of the Registry Editor.
 msgid ""
 msgstr ""
-"Project-Id-Version: raye-regedit\n"
+"Project-Id-Version: slate-regedit\n"
 "PO-Revision-Date: 2026-11-11 12:00+0000\n"
-"Last-Translator: Raye Linux\n"
+"Last-Translator: SlateOS\n"
 "Language-Team: French\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -323,8 +323,8 @@ msgid "Export registry file"
 msgstr "Exporter un fichier de Registre"
 
 msgctxt "@item file type"
-msgid "Registry files (*.rayereg)"
-msgstr "Fichiers de Registre (*.rayereg)"
+msgid "Registry files (*.slatereg)"
+msgstr "Fichiers de Registre (*.slatereg)"
 
 msgctxt "@title:window"
 msgid "Import registry file"

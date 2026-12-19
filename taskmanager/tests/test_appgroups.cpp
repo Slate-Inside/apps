@@ -7,7 +7,7 @@
 
 #include <QTest>
 
-using namespace Raye::TaskManager;
+using namespace Slate::TaskManager;
 
 namespace
 {
@@ -37,7 +37,7 @@ private Q_SLOTS:
                  QStringLiteral("flatpak-org.mozilla.firefox"));
         QCOMPARE(appUnitFromName(QStringLiteral("app-firefox@3a9e.service")).id, QStringLiteral("firefox"));
         // a dash inside the id comes escaped, and is not the random part
-        QCOMPARE(appUnitFromName(QStringLiteral("app-raye\\x2dsettings-77.scope")).id, QStringLiteral("raye-settings"));
+        QCOMPARE(appUnitFromName(QStringLiteral("app-slate\\x2dsettings-77.scope")).id, QStringLiteral("slate-settings"));
         const AppUnit auto_ = appUnitFromName(QStringLiteral("app-org.kde.kalendarac@autostart.service"));
         QCOMPARE(auto_.id, QStringLiteral("org.kde.kalendarac"));
         QVERIFY(auto_.autostart);

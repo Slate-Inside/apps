@@ -12,7 +12,7 @@
 #include <QByteArray>
 #include <QString>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 enum class WindowsRole { None, Program, Support };
@@ -26,7 +26,7 @@ struct WindowsProcess {
 WindowsProcess windowsProcess(const QString &exe, const QByteArray &cmdline);
 
 // the app the layer's helpers are grouped under
-inline constexpr char16_t WindowsSupportAppId[] = u"org.raye.windows.support";
+inline constexpr char16_t WindowsSupportAppId[] = u"org.slate.windows.support";
 
 // "windows:notepad++.exe", the app of a program its scope says nothing about;
 // the case is kept, it is the name shown when no Start entry knows the file
@@ -40,4 +40,4 @@ QString windowsProgramName(const QString &file);
 // .exe), not by the program's own Start entry
 bool isGenericWindowsLauncher(const QString &appId);
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

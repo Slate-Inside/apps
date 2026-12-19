@@ -6,7 +6,7 @@
 
 import QtQuick
 import QtQuick.Shapes
-import org.raye.ui
+import org.slate.ui
 
 Item {
     id: ring

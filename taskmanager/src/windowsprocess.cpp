@@ -5,7 +5,7 @@
 
 #include <QSet>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 namespace
@@ -87,8 +87,8 @@ QString windowsProgramName(const QString &file)
 
 bool isGenericWindowsLauncher(const QString &appId)
 {
-    return appId == QLatin1String("raye-run-windows") || appId == QLatin1String("wine")
-        || appId == QLatin1String("org.raye.windows.package");
+    return appId == QLatin1String("slate-run-windows") || appId == QLatin1String("wine")
+        || appId == QLatin1String("org.slate.windows.package");
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

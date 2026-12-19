@@ -11,22 +11,22 @@ import unittest
 import xml.etree.ElementTree as ET
 
 SRC = pathlib.Path(__file__).resolve().parent.parent / "src"
-HELPER = "/usr/libexec/raye-graphics-helper"
+HELPER = "/usr/libexec/slate-graphics-helper"
 
 
 class Files(unittest.TestCase):
     def test_policy_names_the_helper(self):
-        root = ET.parse(SRC / "org.raye.graphics.policy").getroot()
+        root = ET.parse(SRC / "org.slate.graphics.policy").getroot()
         actions = list(root.iter("action"))
-        self.assertEqual([a.get("id") for a in actions], ["org.raye.graphics.apply"])
+        self.assertEqual([a.get("id") for a in actions], ["org.slate.graphics.apply"])
         paths = [(n.text or "").strip() for n in actions[0].iter("annotate")
                  if n.get("key") == "org.freedesktop.policykit.exec.path"]
         self.assertEqual(paths, [HELPER])
         self.assertEqual(actions[0].find("defaults").findtext("allow_any").strip(), "no")
 
     def test_services_run_the_helper(self):
-        boot = (SRC / "raye-graphics.service").read_text()
-        fan = (SRC / "raye-graphics-fan.service").read_text()
+        boot = (SRC / "slate-graphics.service").read_text()
+        fan = (SRC / "slate-graphics-fan.service").read_text()
         self.assertIn(f"ExecStart={HELPER} boot\n", boot)
         self.assertIn(f"ExecStart={HELPER} fan\n", fan)
         # the fan goes back to the card whatever way the loop ends
@@ -34,12 +34,12 @@ class Files(unittest.TestCase):
 
     def test_install_path_is_the_one_named(self):
         cmake = (SRC / "CMakeLists.txt").read_text()
-        self.assertIn("install(TARGETS raye-graphics-helper DESTINATION libexec)", cmake)
+        self.assertIn("install(TARGETS slate-graphics-helper DESTINATION libexec)", cmake)
 
     def test_start_entry_pages_exist(self):
-        desktop = (SRC / "org.raye.graphics.desktop").read_text()
+        desktop = (SRC / "org.slate.graphics.desktop").read_text()
         main = (SRC / "main.cpp").read_text()
-        args = re.findall(r"^Exec=raye-graphics (--\S+)$", desktop, re.M)
+        args = re.findall(r"^Exec=slate-graphics (--\S+)$", desktop, re.M)
         self.assertEqual(sorted(args), ["--fan", "--performance"])
         for arg in args:
             self.assertIn(f'QStringLiteral("{arg}")', main)

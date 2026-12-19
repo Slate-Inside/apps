@@ -1,24 +1,24 @@
-# A folder named by raye_add_app() either exists, or is on the ledger of
+# A folder named by slate_add_app() either exists, or is on the ledger of
 # folders not written yet. Nothing in between, and nothing silent.
-#   cmake -DWORK=<dir> -DRAYE_CMAKE_DIR=<cmake/> -DGENERATOR=<gen> -DSRC=<repo root>
+#   cmake -DWORK=<dir> -DSLATE_CMAKE_DIR=<cmake/> -DGENERATOR=<gen> -DSRC=<repo root>
 #         -P test_app_ledger.cmake
 #
 # Why this exists. Measured on 2026-11-06: of the 15 folders named by
-# raye_add_app(), THIRTEEN did not exist, and raye_add_app() skipped each
+# slate_add_app(), THIRTEEN did not exist, and slate_add_app() skipped each
 # one with one STATUS line in an 8 MB build log. Eleven Debian packages
 # were therefore built with nothing in them but /usr/share/doc --
 # changelog.gz and copyright, 1.8 kB -- while each still declared its
-# full Depends. raye-taskmanager had been in that state since the repo
+# full Depends. slate-taskmanager had been in that state since the repo
 # began, and the plan of record said it was "to finish" when its folder
 # had never existed at all. The build was green every time.
 #
 # The silence is the defect, not the absence: declaring an app before
 # writing it is a legitimate way to work. So an unwritten folder must be
-# NAMED on its raye_add_app() line, and the two reds below keep that
+# NAMED on its slate_add_app() line, and the two reds below keep that
 # ledger honest in both directions -- it can only shrink.
 cmake_minimum_required(VERSION 3.22)
 
-foreach(var WORK RAYE_CMAKE_DIR SRC)
+foreach(var WORK SLATE_CMAKE_DIR SRC)
     if(NOT ${var})
         message(FATAL_ERROR "test_app_ledger: ${var} is not set")
     endif()
@@ -77,25 +77,25 @@ function(write_tree root variant)
     elseif(variant STREQUAL "stale-ledger-shared")
         set(shared_mark " NOT_WRITTEN_YET")
     elseif(variant STREQUAL "ships-nothing")
-        set(gamma_line "raye_add_app(gamma PACKAGE raye-gamma)")
-        set(gamma_stanza "\nPackage: raye-gamma\nArchitecture: any\n")
+        set(gamma_line "slate_add_app(gamma PACKAGE slate-gamma)")
+        set(gamma_stanza "\nPackage: slate-gamma\nArchitecture: any\n")
     endif()
 
     file(WRITE ${root}/CMakeLists.txt "
 cmake_minimum_required(VERSION 3.22)
 project(fixture LANGUAGES NONE)
-list(APPEND CMAKE_MODULE_PATH ${RAYE_CMAKE_DIR})
-include(RayeApps)
-raye_add_app(shared${shared_mark})
-raye_add_app(alpha PACKAGE raye-alpha REQUIRES bin/raye-alpha${alpha_mark})
-raye_add_app(beta PACKAGE raye-beta${beta_mark})
+list(APPEND CMAKE_MODULE_PATH ${SLATE_CMAKE_DIR})
+include(SlateApps)
+slate_add_app(shared${shared_mark})
+slate_add_app(alpha PACKAGE slate-alpha REQUIRES bin/slate-alpha${alpha_mark})
+slate_add_app(beta PACKAGE slate-beta${beta_mark})
 ${gamma_line}
-raye_write_package_list()
+slate_write_package_list()
 ")
     # shared code: installs nothing, and has no package to install into
     file(WRITE ${root}/shared/CMakeLists.txt "# linked into every app\n")
-    file(WRITE ${root}/alpha/CMakeLists.txt "install(PROGRAMS raye-alpha DESTINATION bin)\n")
-    file(WRITE ${root}/alpha/raye-alpha "#!/bin/sh\necho alpha\n")
+    file(WRITE ${root}/alpha/CMakeLists.txt "install(PROGRAMS slate-alpha DESTINATION bin)\n")
+    file(WRITE ${root}/alpha/slate-alpha "#!/bin/sh\necho alpha\n")
     # beta has no CMakeLists.txt: the folder on the ledger
     file(WRITE ${root}/beta/README "later\n")
     # gamma is written but installs nothing: a package built empty while
@@ -107,13 +107,13 @@ raye_write_package_list()
         file(REMOVE_RECURSE ${root}/shared)
         if(variant STREQUAL "marked-absent-shared")
             file(READ ${root}/CMakeLists.txt t)
-            string(REPLACE "raye_add_app(shared)" "raye_add_app(shared NOT_WRITTEN_YET)" t "${t}")
+            string(REPLACE "slate_add_app(shared)" "slate_add_app(shared NOT_WRITTEN_YET)" t "${t}")
             file(WRITE ${root}/CMakeLists.txt "${t}")
         endif()
     endif()
 
     file(WRITE ${root}/debian/control
-         "Source: fixture\nBuild-Depends: cmake\n\nPackage: raye-alpha\nArchitecture: any\n${gamma_stanza}")
+         "Source: fixture\nBuild-Depends: cmake\n\nPackage: slate-alpha\nArchitecture: any\n${gamma_stanza}")
 endfunction()
 
 function(configure root build out_ok out_log)
@@ -134,7 +134,7 @@ function(debian_install build debian control out_ok out_log)
     file(REMOVE_RECURSE ${debian})
     execute_process(
         COMMAND ${CMAKE_COMMAND} -DBUILD_DIR=${build} -DDEBIAN_DIR=${debian}
-                -DCONTROL=${control} -P ${RAYE_CMAKE_DIR}/RayeDebianInstall.cmake
+                -DCONTROL=${control} -P ${SLATE_CMAKE_DIR}/SlateDebianInstall.cmake
         RESULT_VARIABLE rc OUTPUT_VARIABLE out ERROR_VARIABLE err)
     if(rc EQUAL 0)
         set(${out_ok} TRUE PARENT_SCOPE)
@@ -157,15 +157,15 @@ endif()
 # reader of the log has to be able to list the reserved package names
 # without cross-reading debian/control.
 says("${log}" "beta/ is not written yet" "ledger entry")
-says("${log}" "raye-beta is not built" "ledger entry")
-if(EXISTS ${build}/raye-packages.list)
-    file(READ ${build}/raye-packages.list list)
-    set(want "package raye-alpha present\npackage raye-beta absent\nrequire raye-alpha /usr/bin/raye-alpha\n")
+says("${log}" "slate-beta is not built" "ledger entry")
+if(EXISTS ${build}/slate-packages.list)
+    file(READ ${build}/slate-packages.list list)
+    set(want "package slate-alpha present\npackage slate-beta absent\nrequire slate-alpha /usr/bin/slate-alpha\n")
     if(NOT list STREQUAL want)
         fail("package list of the good tree:\n${list}\nwanted:\n${want}")
     endif()
 else()
-    fail("the good tree wrote no raye-packages.list")
+    fail("the good tree wrote no slate-packages.list")
 endif()
 
 # a packageless folder on the ledger is allowed too, and says so without
@@ -184,7 +184,7 @@ endif()
 foreach(case unmarked-absent unmarked-absent-shared)
     if(case STREQUAL "unmarked-absent")
         set(folder "beta")
-        set(extra "nothing would fill raye-beta")
+        set(extra "nothing would fill slate-beta")
     else()
         set(folder "shared")
         set(extra "")
@@ -237,9 +237,9 @@ if(NOT ok)
 else()
     debian_install(${build} ${WORK}/ships-nothing-debian ${root}/debian/control ok log)
     if(ok)
-        fail("ships-nothing: raye-gamma ships no file at all, so the Debian install should have stopped")
+        fail("ships-nothing: slate-gamma ships no file at all, so the Debian install should have stopped")
     else()
-        says("${log}" "raye-gamma" "ships-nothing")
+        says("${log}" "slate-gamma" "ships-nothing")
         says("${log}" "installs nothing" "ships-nothing")
     endif()
 endif()
@@ -255,11 +255,11 @@ set(top "${SRC}/CMakeLists.txt")
 if(NOT EXISTS "${top}")
     fail("${top} does not exist")
 else()
-    file(STRINGS "${top}" top_lines REGEX "^[ \t]*raye_add_app\\(")
+    file(STRINGS "${top}" top_lines REGEX "^[ \t]*slate_add_app\\(")
     set(declared 0)
     set(on_ledger 0)
     foreach(line IN LISTS top_lines)
-        if(NOT line MATCHES "raye_add_app\\([ \t]*([A-Za-z0-9_-]+)")
+        if(NOT line MATCHES "slate_add_app\\([ \t]*([A-Za-z0-9_-]+)")
             fail("cannot read the folder name out of: ${line}")
             continue()
         endif()
@@ -275,14 +275,14 @@ else()
             set(exists TRUE)
         endif()
         if(exists AND marked)
-            fail("CMakeLists.txt: ${folder}/ exists, so drop NOT_WRITTEN_YET from its raye_add_app() line")
+            fail("CMakeLists.txt: ${folder}/ exists, so drop NOT_WRITTEN_YET from its slate_add_app() line")
         elseif(NOT exists AND NOT marked)
-            fail("CMakeLists.txt: ${folder}/CMakeLists.txt does not exist, so nothing would fill its package and a stanza in debian/control would ship it empty, with nothing said; put NOT_WRITTEN_YET on its raye_add_app() line, or write the folder")
+            fail("CMakeLists.txt: ${folder}/CMakeLists.txt does not exist, so nothing would fill its package and a stanza in debian/control would ship it empty, with nothing said; put NOT_WRITTEN_YET on its slate_add_app() line, or write the folder")
         endif()
     endforeach()
     # A floor, so the whole list vanishing is not a clean run.
     if(declared LESS 10)
-        fail("only ${declared} raye_add_app() lines were read from ${top}; the list has gone")
+        fail("only ${declared} slate_add_app() lines were read from ${top}; the list has gone")
     endif()
     message(STATUS "app ledger: ${declared} folders declared, ${on_ledger} not written yet")
 endif()

@@ -11,7 +11,7 @@
 class QObject;
 
 // What "Run new task" does with what was typed. The names Windows users
-// type open Raye's own app, as they do in Win+R (theme, shell/run): keep
+// type open Slate's own app, as they do in Win+R (theme, shell/run): keep
 // the two tables in step.
 namespace RunTask
 {

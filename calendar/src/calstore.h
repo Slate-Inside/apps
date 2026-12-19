@@ -5,10 +5,10 @@
 // through a temporary file and a rename, so a crash or a full disk leaves
 // the old calendar, never half of a new one.
 //
-//   ~/.local/share/raye-calendar/calendar.ics     the events
-//   ~/.local/state/raye-calendar/reminders.json   which reminders were shown
-//   ~/.config/raye/raye-calendar.conf             the window's choices
-//   ~/.config/systemd/user/raye-calendar-reminder.timer   the next reminder
+//   ~/.local/share/slate-calendar/calendar.ics     the events
+//   ~/.local/state/slate-calendar/reminders.json   which reminders were shown
+//   ~/.config/slate/slate-calendar.conf             the window's choices
+//   ~/.config/systemd/user/slate-calendar-reminder.timer   the next reminder
 
 #pragma once
 

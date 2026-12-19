@@ -1,4 +1,4 @@
-# Ukrainian for Raye (scan).
+# Ukrainian for Slate (scan).
 msgid ""
 msgstr ""
 "Project-Id-Version: scan\n"

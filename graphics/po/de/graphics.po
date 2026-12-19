@@ -1,4 +1,4 @@
-# German for Raye (graphics).
+# German for Slate (graphics).
 msgid ""
 msgstr ""
 "Project-Id-Version: graphics\n"
@@ -200,8 +200,8 @@ msgid "Change this card's settings: performance, displays, color and more."
 msgstr "Einstellungen dieser Karte ändern: Leistung, Bildschirme, Farbe und mehr."
 
 msgctxt "@info"
-msgid "It comes with the NVIDIA driver, which Raye installs when the PC is online. Check Settings > Raye Update > Optional updates."
-msgstr "Es ist Teil des NVIDIA-Treibers, den Raye installiert, wenn der PC online ist. Siehe „Einstellungen > Raye Update > Optionale Updates“."
+msgid "It comes with the NVIDIA driver, which Slate installs when the PC is online. Check Settings > Slate Update > Optional updates."
+msgstr "Es ist Teil des NVIDIA-Treibers, den Slate installiert, wenn der PC online ist. Siehe „Einstellungen > Slate Update > Optionale Updates“."
 
 msgctxt "@action:button"
 msgid "Open"

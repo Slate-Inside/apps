@@ -1,4 +1,4 @@
-# German for Raye (calendar).
+# German for Slate (calendar).
 msgid ""
 msgstr ""
 "Project-Id-Version: calendar\n"

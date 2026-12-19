@@ -30,7 +30,7 @@
 #include <QScreen>
 #include <QTimer>
 
-Q_IMPORT_QML_PLUGIN(org_raye_portal_pickerPlugin)
+Q_IMPORT_QML_PLUGIN(org_slate_portal_pickerPlugin)
 
 using namespace Qt::StringLiterals;
 
@@ -67,7 +67,7 @@ int main(int argc, char **argv)
     const QCommandLineOption out(u"out"_s, u"PNG to write"_s, u"file"_s);
     const QCommandLineOption delay(u"delay"_s, u"Wait before the shot"_s, u"ms"_s, u"800"_s);
     const QCommandLineOption icons(u"icons"_s, u"Icon theme (no desktop session under Xvfb)"_s, u"name"_s);
-    const QCommandLineOption mo(u"mo"_s, u"Compiled catalog"_s, u"file"_s, QStringLiteral(RAYE_PICKER_MO));
+    const QCommandLineOption mo(u"mo"_s, u"Compiled catalog"_s, u"file"_s, QStringLiteral(SLATE_PICKER_MO));
     parser.addOptions({screens, windows, types, lang, multiple, cursor, persist, tab, select, keyboard, appName, unknown, out, delay, icons, mo});
     parser.process(app);
     if (parser.isSet(icons)) {
@@ -79,12 +79,12 @@ int main(int argc, char **argv)
     }
 
     QQmlApplicationEngine engine;
-    const QString rayeUi = PickerLoader::findRayeUi(engine);
-    if (rayeUi.isEmpty()) {
-        qCritical("org.raye.ui not found: install raye-style or set RAYE_UI_QML_DIR");
+    const QString slateUi = PickerLoader::findSlateUi(engine);
+    if (slateUi.isEmpty()) {
+        qCritical("org.slate.ui not found: install slate-style or set SLATE_UI_QML_DIR");
         return 2;
     }
-    qInfo().noquote() << "org.raye.ui:" << rayeUi;
+    qInfo().noquote() << "org.slate.ui:" << slateUi;
 
     const uint sourceTypes = parser.value(types).toUInt();
     FakeOutputs *outputs = nullptr;

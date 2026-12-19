@@ -14,17 +14,17 @@
 #include "screencast.h"
 #include "waylandintegration.h"
 
-#if RAYE_PORTAL_ACCESS
-#include "access/rayeaccessportal.h"
+#if SLATE_PORTAL_ACCESS
+#include "access/slateaccessportal.h"
 #endif
 
 DesktopPortal::DesktopPortal(QObject *parent)
     : QObject(parent)
 {
-    // Raye: the Access prompt (permission questions) is added when its
-    // folder is in the tree; raye.portal lists it only then.
-#if RAYE_PORTAL_ACCESS
-    new RayeAccessPortal(this);
+    // Slate: the Access prompt (permission questions) is added when its
+    // folder is in the tree; slate.portal lists it only then.
+#if SLATE_PORTAL_ACCESS
+    new SlateAccessPortal(this);
 #endif
 
     const QByteArray xdgCurrentDesktop = qgetenv("XDG_CURRENT_DESKTOP");

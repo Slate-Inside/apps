@@ -593,7 +593,7 @@ void Registry::refresh()
 
 QString Registry::backupRoot() const
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/raye-regedit/backups");
+    return QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + QStringLiteral("/slate-regedit/backups");
 }
 
 QString Registry::checkValue(const QString &name, const QString &text) const
@@ -758,7 +758,7 @@ void Registry::runQueue()
             const Reg::Outcome o = Reg::applyChange(c, backupRoot());
             // the reason is in English and for the log; the window says it plainly
             if (!o.ok)
-                qWarning("raye-regedit: %s", qPrintable(o.error));
+                qWarning("slate-regedit: %s", qPrintable(o.error));
             finishEdit(e, o.ok, o.hadValue, o.oldText, QString(),
                        o.ok ? QString() : i18n("%1 could not be changed.", QFileInfo(c.path).fileName()));
             if (then)
@@ -771,7 +771,7 @@ void Registry::runQueue()
         Q_EMIT busyChanged();
         m_helper = new QProcess(this);
         m_helper->setProgram(QStringLiteral("pkexec"));
-        m_helper->setArguments(QStringList{QStringLiteral(RAYE_REGEDIT_HELPER)} + Reg::helperArguments(c));
+        m_helper->setArguments(QStringList{QStringLiteral(SLATE_REGEDIT_HELPER)} + Reg::helperArguments(c));
         connect(m_helper, &QProcess::finished, this, [this, e, then](int code, QProcess::ExitStatus status) {
             const QByteArray out = m_helper->readAllStandardOutput();
             const QString err = QString::fromUtf8(m_helper->readAllStandardError()).trimmed();
@@ -789,7 +789,7 @@ void Registry::runQueue()
             else if (code == Reg::HelperRefused)
                 error = i18n("This file can't be changed in Registry Editor.");
             if (!ok)
-                qWarning("raye-regedit-helper: %s", qPrintable(err));
+                qWarning("slate-regedit-helper: %s", qPrintable(err));
             finishEdit(e, ok, had, QString::fromUtf8(out.mid(6)), QString(), error);
             m_busy = false;
             Q_EMIT busyChanged();
@@ -1007,7 +1007,7 @@ void Registry::applyImport()
 
 void Registry::loadFavourites()
 {
-    QSettings s(QStringLiteral("raye"), QStringLiteral("raye-regedit"));
+    QSettings s(QStringLiteral("slate"), QStringLiteral("slate-regedit"));
     m_favNames = s.value(QStringLiteral("Favourites/names")).toStringList();
     m_favPaths = s.value(QStringLiteral("Favourites/paths")).toStringList();
     while (m_favPaths.size() < m_favNames.size())
@@ -1016,7 +1016,7 @@ void Registry::loadFavourites()
 
 void Registry::saveFavourites()
 {
-    QSettings s(QStringLiteral("raye"), QStringLiteral("raye-regedit"));
+    QSettings s(QStringLiteral("slate"), QStringLiteral("slate-regedit"));
     s.setValue(QStringLiteral("Favourites/names"), m_favNames);
     s.setValue(QStringLiteral("Favourites/paths"), m_favPaths);
     Q_EMIT favouritesChanged();

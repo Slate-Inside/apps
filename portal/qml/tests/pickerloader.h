@@ -15,11 +15,11 @@ class QQuickWindow;
 
 namespace PickerLoader
 {
-// Makes org.raye.ui importable: as installed, from RAYE_UI_QML_DIR, or
+// Makes org.slate.ui importable: as installed, from SLATE_UI_QML_DIR, or
 // from the theme's source tree with a stand-in for its C++ part.
 // Returns where it came from ("installed", "env", "theme source"), or
 // an empty string when it is nowhere.
-QString findRayeUi(QQmlApplicationEngine &engine);
+QString findSlateUi(QQmlApplicationEngine &engine);
 
 // The French (or other) catalog compiled by this build, for languages
 // other than English: copies <mo> into a locale tree and points KI18n at

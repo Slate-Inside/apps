@@ -10,7 +10,7 @@ import QtQuick
 import QtQuick.Templates as T
 import org.kde.kirigami as Kirigami
 import org.kde.kitemmodels as KItemModels
-import org.raye.ui
+import org.slate.ui
 
 import "PickerLogic.js" as Logic
 
@@ -211,7 +211,7 @@ MicaWindow {
         Accessible.name: headline.plainText
         Accessible.description: root.mainText
 
-        // opens with the 167 ms scale-in of Raye dialogs
+        // opens with the 167 ms scale-in of Slate dialogs
         ParallelAnimation {
             id: intro
             NumberAnimation { target: stage; property: "scale"; from: 0.96; to: 1; duration: Tokens.durationFast; easing.type: Tokens.easingFast }

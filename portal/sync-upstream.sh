@@ -53,7 +53,7 @@ fi
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT INT TERM
-cache=${XDG_CACHE_HOME:-$HOME/.cache}/raye-portal-sync
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/slate-portal-sync
 
 sha() {
     sha256sum "$1" | cut -d' ' -f1

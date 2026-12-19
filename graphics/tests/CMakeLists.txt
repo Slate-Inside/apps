@@ -6,14 +6,14 @@
 # plain "text" literals read better in tests than QStringLiteral everywhere
 remove_definitions(-DQT_NO_CAST_FROM_ASCII -DQT_NO_CAST_TO_ASCII -DQT_NO_CAST_FROM_BYTEARRAY)
 
-raye_add_qtest(cards SOURCES test_cards.cpp fakecards.h LIBRARIES raye-graphics-logic)
-raye_add_qtest(amdgpu SOURCES test_amdgpu.cpp fakecards.h LIBRARIES raye-graphics-logic)
-raye_add_qtest(tuning SOURCES test_tuning.cpp fakecards.h LIBRARIES raye-graphics-logic)
-raye_add_qtest(fancurve SOURCES test_fancurve.cpp LIBRARIES raye-graphics-logic)
-raye_add_qtest(nvidiasmi SOURCES test_nvidiasmi.cpp LIBRARIES raye-graphics-logic)
+slate_add_qtest(cards SOURCES test_cards.cpp fakecards.h LIBRARIES slate-graphics-logic)
+slate_add_qtest(amdgpu SOURCES test_amdgpu.cpp fakecards.h LIBRARIES slate-graphics-logic)
+slate_add_qtest(tuning SOURCES test_tuning.cpp fakecards.h LIBRARIES slate-graphics-logic)
+slate_add_qtest(fancurve SOURCES test_fancurve.cpp LIBRARIES slate-graphics-logic)
+slate_add_qtest(nvidiasmi SOURCES test_nvidiasmi.cpp LIBRARIES slate-graphics-logic)
 
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
-add_test(NAME raye-graphics/files
+add_test(NAME slate-graphics/files
          COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/test_files.py)
-add_test(NAME raye-graphics/french
+add_test(NAME slate-graphics/french
          COMMAND ${Python3_EXECUTABLE} -B ${CMAKE_CURRENT_SOURCE_DIR}/test_french.py)

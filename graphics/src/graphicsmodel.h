@@ -76,22 +76,22 @@ private:
     void readLimits();
     void readNvidia();
     void stopNvidia();
-    void showNvidia(const Raye::Graphics::NvidiaReading &r);
+    void showNvidia(const Slate::Graphics::NvidiaReading &r);
     void push(const char *key, double value);
     void runHelper(const QStringList &args, const QByteArray &input, bool reset);
-    const Raye::Graphics::Card *currentCard() const;
+    const Slate::Graphics::Card *currentCard() const;
 
     QString m_sysRoot;
     QString m_configDir;
     QString m_nvidiaSmi;
-    QList<Raye::Graphics::Card> m_cards;
+    QList<Slate::Graphics::Card> m_cards;
     int m_current = 0;
     bool m_active = false;
     QTimer m_timer;
     QVariantMap m_now;
     QHash<QString, QVariantList> m_history;
-    Raye::Graphics::Limits m_limits;
-    Raye::Graphics::Config m_saved;
+    Slate::Graphics::Limits m_limits;
+    Slate::Graphics::Config m_saved;
     QPointer<QProcess> m_helper;
     QPointer<QProcess> m_smi;
     bool m_nvidiaSeen = false;

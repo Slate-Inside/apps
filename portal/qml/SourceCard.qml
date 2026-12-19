@@ -7,7 +7,7 @@
 // picker decides what clicks and keys do; the card only draws.
 import QtQuick
 import org.kde.kirigami as Kirigami
-import org.raye.ui
+import org.slate.ui
 
 Item {
     id: card

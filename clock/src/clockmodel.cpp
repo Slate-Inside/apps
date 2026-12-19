@@ -312,7 +312,7 @@ QVariantList ClockModel::sounds() const
 QUrl ClockModel::soundUrl(const QString &id) const
 {
     const QString path = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
-                                                QStringLiteral("raye-clock/sounds/%1.wav").arg(id));
+                                                QStringLiteral("slate-clock/sounds/%1.wav").arg(id));
     return path.isEmpty() ? QUrl() : QUrl::fromLocalFile(path);
 }
 
@@ -388,7 +388,7 @@ void ClockModel::writeStopwatch()
 
 void ClockModel::schedule()
 {
-    QProcess::startDetached(QStringLiteral(RAYE_CLOCK_TOOL), {QStringLiteral("schedule")});
+    QProcess::startDetached(QStringLiteral(SLATE_CLOCK_TOOL), {QStringLiteral("schedule")});
 }
 
 QString ClockModel::saveAlarm(const QString &key, const QVariantMap &fields)

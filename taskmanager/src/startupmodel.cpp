@@ -10,7 +10,7 @@
 
 #include <unistd.h>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 StartupModel::StartupModel(QObject *parent)
@@ -112,4 +112,4 @@ bool StartupModel::setEnabled(int row, bool enabled)
     return true;
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

@@ -48,13 +48,13 @@ private Q_SLOTS:
         const QString file = tmp.filePath("kdeglobals");
         put(file, "# mine\n[General]\nColorScheme=BreezeDark\n");
         QFile::setPermissions(file, QFileDevice::ReadOwner | QFileDevice::WriteOwner);
-        const Change c{Change::Set, file, Format::KConfig, {"General"}, "ColorScheme", "RayeNight"};
+        const Change c{Change::Set, file, Format::KConfig, {"General"}, "ColorScheme", "SlateNight"};
         const Outcome o = applyChange(c, tmp.filePath("backups"));
         QVERIFY2(o.ok, qPrintable(o.error));
         QVERIFY(o.changed);
         QVERIFY(o.hadValue);
         QCOMPARE(o.oldText, QStringLiteral("BreezeDark"));
-        QCOMPARE(get(file), QByteArray("# mine\n[General]\nColorScheme=RayeNight\n"));
+        QCOMPARE(get(file), QByteArray("# mine\n[General]\nColorScheme=SlateNight\n"));
         QCOMPARE(get(o.backup), QByteArray("# mine\n[General]\nColorScheme=BreezeDark\n"));
         const auto others = QFileDevice::ReadGroup | QFileDevice::WriteGroup | QFileDevice::ReadOther | QFileDevice::WriteOther;
         QCOMPARE(QFile::permissions(file) & others, QFileDevice::Permissions());

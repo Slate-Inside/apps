@@ -1,4 +1,4 @@
-# raye-calendar: a calendar of dates, with reminders.
+# slate-calendar: a calendar of dates, with reminders.
 #
 # README.md says where the events live and how a reminder reaches the
 # screen without anything running in between.

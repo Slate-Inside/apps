@@ -1,13 +1,13 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// raye-graphics-helper: the part of the graphics panel that runs as root.
+// slate-graphics-helper: the part of the graphics panel that runs as root.
 //
-//   apply <slot>   settings on stdin, through pkexec (org.raye.graphics.apply)
+//   apply <slot>   settings on stdin, through pkexec (org.slate.graphics.apply)
 //   reset <slot>   the card's own settings back, through pkexec
-//   boot           the saved settings of every card, at start (raye-graphics.service)
+//   boot           the saved settings of every card, at start (slate-graphics.service)
 //   fan            follows the fan curves the cards cannot follow themselves
-//                  (raye-graphics-fan.service)
+//                  (slate-graphics-fan.service)
 //   fan-auto       gives those fans back to the card
 //
 // It reads the card's limits again and checks every value before writing,
@@ -30,13 +30,13 @@
 #include <cstdio>
 #include <unistd.h>
 
-using namespace Raye::Graphics;
+using namespace Slate::Graphics;
 
 namespace
 {
 const QString sysRoot = QStringLiteral("/sys");
-const QString configDir = QStringLiteral("/etc/raye/graphics");
-const QString stateDir = QStringLiteral("/var/lib/raye/graphics");
+const QString configDir = QStringLiteral("/etc/slate/graphics");
+const QString stateDir = QStringLiteral("/var/lib/slate/graphics");
 
 enum Exit { Ok = 0, Usage = 2, NoCard = 3, Refused = 4, WriteFailed = 5 };
 
@@ -48,7 +48,7 @@ void onSignal(int)
 
 void say(const QString &text)
 {
-    std::fprintf(stderr, "raye-graphics-helper: %s\n", qPrintable(text));
+    std::fprintf(stderr, "slate-graphics-helper: %s\n", qPrintable(text));
 }
 
 QString configFile(const QString &slot)
@@ -95,7 +95,7 @@ bool saveFile(const QString &path, const QByteArray &text)
     return f.commit();
 }
 
-// the power limit before Raye first changed it, for cards that do not say
+// the power limit before Slate first changed it, for cards that do not say
 // what their default is
 int savedCap(const QString &slot)
 {
@@ -115,7 +115,7 @@ void keepOriginal(const QString &slot, const Limits &l)
 
 void restartFanService()
 {
-    QProcess::execute(QStringLiteral("systemctl"), {QStringLiteral("restart"), QStringLiteral("raye-graphics-fan.service")});
+    QProcess::execute(QStringLiteral("systemctl"), {QStringLiteral("restart"), QStringLiteral("slate-graphics-fan.service")});
 }
 
 Card tunableCard(const QString &slot)

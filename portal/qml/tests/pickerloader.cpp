@@ -28,22 +28,22 @@ static bool canImport(const QStringList &extraPaths)
         probe.addImportPath(path);
     }
     QQmlComponent component(&probe);
-    component.setData("import QtQuick\nimport org.raye.ui\nimport org.raye.ui.effects\nQtObject {}\n", QUrl(u"probe.qml"_s));
+    component.setData("import QtQuick\nimport org.slate.ui\nimport org.slate.ui.effects\nQtObject {}\n", QUrl(u"probe.qml"_s));
     return component.status() == QQmlComponent::Ready;
 }
 
-QString findRayeUi(QQmlApplicationEngine &engine)
+QString findSlateUi(QQmlApplicationEngine &engine)
 {
     if (canImport({})) {
         return u"installed"_s;
     }
-    const QString fromEnv = qEnvironmentVariable("RAYE_UI_QML_DIR");
+    const QString fromEnv = qEnvironmentVariable("SLATE_UI_QML_DIR");
     if (!fromEnv.isEmpty() && canImport({fromEnv})) {
         engine.addImportPath(fromEnv);
         return u"env"_s;
     }
-    const QStringList themeSource = {QStringLiteral(RAYE_THEME_QML_DIR), QStringLiteral(RAYE_UI_STUB_DIR)};
-    if (QFile::exists(QStringLiteral(RAYE_THEME_QML_DIR "/org/raye/ui/qmldir")) && canImport(themeSource)) {
+    const QStringList themeSource = {QStringLiteral(SLATE_THEME_QML_DIR), QStringLiteral(SLATE_UI_STUB_DIR)};
+    if (QFile::exists(QStringLiteral(SLATE_THEME_QML_DIR "/org/slate/ui/qmldir")) && canImport(themeSource)) {
         for (const QString &path : themeSource) {
             engine.addImportPath(path);
         }
@@ -85,10 +85,10 @@ bool useCatalog(const QString &language, const QString &moFile)
     const QString root = locales.path();
     const QString dir = root + u'/' + language + u"/LC_MESSAGES"_s;
     QDir().mkpath(dir);
-    const QString target = dir + u"/xdg-desktop-portal-raye.mo"_s;
+    const QString target = dir + u"/xdg-desktop-portal-slate.mo"_s;
     QFile::remove(target);
     QFile::copy(moFile, target);
-    KLocalizedString::addDomainLocaleDir("xdg-desktop-portal-raye", root);
+    KLocalizedString::addDomainLocaleDir("xdg-desktop-portal-slate", root);
     KLocalizedString::setLanguages({language});
     return true;
 }
@@ -96,7 +96,7 @@ bool useCatalog(const QString &language, const QString &moFile)
 QQuickWindow *load(QQmlApplicationEngine &engine, const QVariantMap &properties, QString *error)
 {
     auto context = new KLocalizedContext(&engine);
-    context->setTranslationDomain(u"xdg-desktop-portal-raye"_s);
+    context->setTranslationDomain(u"xdg-desktop-portal-slate"_s);
     engine.rootContext()->setContextObject(context);
 
     QStringList warnings;
@@ -106,7 +106,7 @@ QQuickWindow *load(QQmlApplicationEngine &engine, const QVariantMap &properties,
         }
     });
     engine.setInitialProperties(properties);
-    engine.loadFromModule("org.raye.portal.picker", "SharePicker");
+    engine.loadFromModule("org.slate.portal.picker", "SharePicker");
     QObject::disconnect(collect);
     const QList<QObject *> roots = engine.rootObjects();
     auto window = roots.isEmpty() ? nullptr : qobject_cast<QQuickWindow *>(roots.constLast());
@@ -118,7 +118,7 @@ QQuickWindow *load(QQmlApplicationEngine &engine, const QVariantMap &properties,
 
 QObject *fakePreview(QQmlApplicationEngine &engine)
 {
-    auto component = new QQmlComponent(&engine, QUrl::fromLocalFile(QStringLiteral(RAYE_PICKER_TESTS_DIR "/FakePreview.qml")), &engine);
+    auto component = new QQmlComponent(&engine, QUrl::fromLocalFile(QStringLiteral(SLATE_PICKER_TESTS_DIR "/FakePreview.qml")), &engine);
     if (component->isError()) {
         qWarning() << component->errors();
         return nullptr;

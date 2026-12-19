@@ -150,16 +150,16 @@ QByteArray Reminders::timerUnit(const QDateTime &at)
     // UTC, so a change of time zone or of hour moves nothing
     const QString when = at.toUTC().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss")) + QStringLiteral(" UTC");
     return QStringLiteral(
-               "# Written by Raye Calendar for its next reminder; rewritten each time.\n"
+               "# Written by Slate Calendar for its next reminder; rewritten each time.\n"
                "[Unit]\n"
-               "Description=Raye Calendar, next reminder\n"
+               "Description=Slate Calendar, next reminder\n"
                "\n"
                "[Timer]\n"
                "OnCalendar=%1\n"
                "AccuracySec=1s\n"
                // a reminder that came due while the computer was off shows at sign-in
                "Persistent=true\n"
-               "Unit=raye-calendar-reminder.service\n"
+               "Unit=slate-calendar-reminder.service\n"
                "\n"
                "[Install]\n"
                "WantedBy=timers.target\n")

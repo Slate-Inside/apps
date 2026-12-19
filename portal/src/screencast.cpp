@@ -18,8 +18,8 @@
 #include "utils.h"
 #include "waylandintegration.h"
 #include "remotedesktop.h"
-#include "raye/pickerchoice.h"
-#include "raye/sharehook.h"
+#include "slate/pickerchoice.h"
+#include "slate/sharehook.h"
 
 #include <KConfigGroup>
 #include <KLocalizedString>
@@ -201,8 +201,8 @@ uint ScreenCastPortal::SelectSources(const QDBusObjectPath &handle,
     return PortalResponse::Success;
 }
 
-// Raye: the kind of an output, as the sharing indicator names it
-static QString rayeOutputKind(const Output &output)
+// Slate: the kind of an output, as the sharing indicator names it
+static QString slateOutputKind(const Output &output)
 {
     switch (output.outputType()) {
     case Output::Region:
@@ -225,7 +225,7 @@ std::pair<PortalResponse::Response, QVariantMap> continueStartAfterDialog(Screen
     QVariantList outputs;
     QList<WindowRestoreInfo> windows;
     WaylandIntegration::Streams streams;
-    QList<Raye::ShareTarget> shareTargets; // Raye: named for the sharing indicator
+    QList<Slate::ShareTarget> shareTargets; // Slate: named for the sharing indicator
     QPointer<ScreenCastSession> guardedSession(session);
     Screencasting::CursorMode cursorMode = Screencasting::CursorMode(session->cursorMode());
     for (const auto &output : std::as_const(selectedOutputs)) {
@@ -258,7 +258,7 @@ std::pair<PortalResponse::Response, QVariantMap> continueStartAfterDialog(Screen
             outputs += output.uniqueId();
         }
         streams << stream;
-        shareTargets << Raye::ShareTarget{.kind = rayeOutputKind(output), .name = output.display(), .id = output.uniqueId(), .appId = {}};
+        shareTargets << Slate::ShareTarget{.kind = slateOutputKind(output), .name = output.display(), .id = output.uniqueId(), .appId = {}};
     }
     for (const auto win : std::as_const(selectedWindows)) {
         WaylandIntegration::Stream stream = WaylandIntegration::startStreamingWindow(win, cursorMode);
@@ -271,7 +271,7 @@ std::pair<PortalResponse::Response, QVariantMap> continueStartAfterDialog(Screen
             windows += WindowRestoreInfo{.appId = win->appId(), .title = win->title()};
         }
         streams << stream;
-        shareTargets << Raye::ShareTarget{.kind = u"window"_s, .name = win->title(), .id = QString::fromUtf8(win->uuid()), .appId = win->appId()};
+        shareTargets << Slate::ShareTarget{.kind = u"window"_s, .name = win->title(), .id = QString::fromUtf8(win->uuid()), .appId = win->appId()};
     }
 
     if (streams.isEmpty()) {
@@ -395,7 +395,7 @@ void ScreenCastPortal::Start(const QDBusObjectPath &handle,
             return {PortalResponse::fromDialogResult(result), QVariantMap{}};
         }
         if (session) {
-            session->setCursorMode(ScreenCastPortal::CursorModes(Raye::effectiveCursorMode(session->cursorMode(), screenDialog->showPointer())));
+            session->setCursorMode(ScreenCastPortal::CursorModes(Slate::effectiveCursorMode(session->cursorMode(), screenDialog->showPointer())));
         }
         auto [response, results] = continueStartAfterDialog(session,
                                                             screenDialog->selectedOutputs(),
@@ -489,12 +489,12 @@ void ScreenCastSession::setStreams(const WaylandIntegration::Streams &streams)
             streamClosed();
         });
     }
-#ifndef RAYE_PORTAL_OWN_INDICATOR
+#ifndef SLATE_PORTAL_OWN_INDICATOR
     m_item->setStatus(KStatusNotifierItem::Active);
 #endif
 
-    // Raye: list it for the sharing indicator
-    Raye::publishShare(this);
+    // Slate: list it for the sharing indicator
+    Slate::publishShare(this);
 }
 
 void ScreenCastSession::setDescription(const QString &description)

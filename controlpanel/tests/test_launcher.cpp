@@ -60,7 +60,7 @@ private Q_SLOTS:
         QVERIFY(!Launcher::probe(r, "bluetooth"));
         QVERIFY(!Launcher::probe(r, "touchpad"));
         QVERIFY(!Launcher::probe(r, "firewall"));
-        QVERIFY(!Launcher::probe(r, "raye-account"));
+        QVERIFY(!Launcher::probe(r, "slate-account"));
 
         write(r + "/sys/class/net/eth0/address");
         QVERIFY(!Launcher::probe(r, "wifi"));
@@ -85,27 +85,27 @@ private Q_SLOTS:
         // anything else is for Settings to decide
         QVERIFY(Launcher::probe(r, "something-new"));
         QVERIFY(Launcher::probe(r, "wifi|bluetooth"));
-        QVERIFY(!Launcher::probe(r, "tablet|raye-account"));
+        QVERIFY(!Launcher::probe(r, "tablet|slate-account"));
     }
 
     void hidesPagesSettingsDoesNotHave()
     {
-        qputenv("RAYE_SETTINGS_LAYOUT", QFINDTESTDATA("layout-sample.json").toUtf8());
+        qputenv("SLATE_SETTINGS_LAYOUT", QFINDTESTDATA("layout-sample.json").toUtf8());
         Launcher l;
         QVERIFY(l.hasPage("system/display"));
         QVERIFY(!l.hasPage("system/nope"));
-        qputenv("RAYE_SETTINGS_LAYOUT", "/nonexistent/layout.json");
+        qputenv("SLATE_SETTINGS_LAYOUT", "/nonexistent/layout.json");
         Launcher unknown;
         QVERIFY(unknown.hasPage("system/nope"));
         QVERIFY(unknown.hasProgram("sh"));
-        QVERIFY(!unknown.hasProgram("raye-no-such-program"));
+        QVERIFY(!unknown.hasProgram("slate-no-such-program"));
     }
 
     void hidesPagesThisPcCannotUse()
     {
         QTemporaryDir root;
-        qputenv("RAYE_SYSTEM_ROOT", root.path().toUtf8());
-        qputenv("RAYE_SETTINGS_LAYOUT", QFINDTESTDATA("layout-sample.json").toUtf8());
+        qputenv("SLATE_SYSTEM_ROOT", root.path().toUtf8());
+        qputenv("SLATE_SETTINGS_LAYOUT", QFINDTESTDATA("layout-sample.json").toUtf8());
         Launcher wired;
         QVERIFY(wired.hasPage("network/ethernet"));
         QVERIFY(!wired.hasPage("network/wifi"));
@@ -113,7 +113,7 @@ private Q_SLOTS:
         write(root.path() + "/sys/class/net/wlan0/wireless/x");
         Launcher wireless;
         QVERIFY(wireless.hasPage("network/wifi"));
-        qunsetenv("RAYE_SYSTEM_ROOT");
+        qunsetenv("SLATE_SYSTEM_ROOT");
     }
 
     // The views ask the same questions for every item, again at each key
@@ -122,12 +122,12 @@ private Q_SLOTS:
     {
         QTemporaryDir root;
         write(root.path() + "/sys/class/input/input7/name", "SynPS/2 Synaptics TouchPad\n");
-        qputenv("RAYE_SYSTEM_ROOT", root.path().toUtf8());
+        qputenv("SLATE_SYSTEM_ROOT", root.path().toUtf8());
         Launcher l;
         QVERIFY(l.has("touchpad"));
         QVERIFY(QDir(root.path() + "/sys").removeRecursively());
         QVERIFY(l.has("touchpad"));
-        qunsetenv("RAYE_SYSTEM_ROOT");
+        qunsetenv("SLATE_SYSTEM_ROOT");
     }
 
     // A click starts the program and comes back at once; the pointer is
@@ -136,8 +136,8 @@ private Q_SLOTS:
     {
         QTemporaryDir bin;
         const QString said = bin.path() + "/said";
-        write(bin.path() + "/raye-settings", "#!/bin/sh\necho \"$@\" > '" + said.toUtf8() + "'\nsleep 3\n");
-        QFile::setPermissions(bin.path() + "/raye-settings", QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
+        write(bin.path() + "/slate-settings", "#!/bin/sh\necho \"$@\" > '" + said.toUtf8() + "'\nsleep 3\n");
+        QFile::setPermissions(bin.path() + "/slate-settings", QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner);
         const QByteArray path = qgetenv("PATH");
         qputenv("PATH", QByteArray(bin.path().toUtf8() + ":" + path));
 
@@ -165,8 +165,8 @@ private Q_SLOTS:
     void picksTheFirstProgramThatIsThere()
     {
         Launcher l;
-        QCOMPARE(l.firstProgram({"raye-no-such-program", "sh", "true"}), QString("sh"));
-        QCOMPARE(l.firstProgram({"raye-no-such-program"}), QString());
+        QCOMPARE(l.firstProgram({"slate-no-such-program", "sh", "true"}), QString("sh"));
+        QCOMPARE(l.firstProgram({"slate-no-such-program"}), QString());
         QCOMPARE(l.firstProgram({}), QString());
     }
 };

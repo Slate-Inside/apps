@@ -1,7 +1,7 @@
 # End to end on a small tree shaped like the apps repo: folders skipped
 # while absent, components, catalogs merged from fragments, QtTest
 # helper, and the Debian install with its checks.
-#   cmake -DWORK=<dir> -DRAYE_CMAKE_DIR=<cmake/> -DGENERATOR=<gen> [-DWITH_QT=ON] -P test_packaging.cmake
+#   cmake -DWORK=<dir> -DSLATE_CMAKE_DIR=<cmake/> -DGENERATOR=<gen> [-DWITH_QT=ON] -P test_packaging.cmake
 
 find_program(MSGUNFMT msgunfmt REQUIRED)
 
@@ -19,42 +19,42 @@ function(write_tree root variant)
     if(WITH_QT AND variant STREQUAL "good")
         set(qt "find_package(Qt6 REQUIRED COMPONENTS Core Test)")
     endif()
-    set(alpha_requires "bin/raye-alpha")
+    set(alpha_requires "bin/slate-alpha")
     if(variant STREQUAL "missing-required")
-        set(alpha_requires "bin/raye-alpha libexec/raye-alpha-helper")
+        set(alpha_requires "bin/slate-alpha libexec/slate-alpha-helper")
     endif()
     file(WRITE ${root}/CMakeLists.txt "
 cmake_minimum_required(VERSION 3.22)
 project(fixture LANGUAGES CXX)
-list(APPEND CMAKE_MODULE_PATH ${RAYE_CMAKE_DIR})
-include(RayeApps)
-include(RayeTranslations)
+list(APPEND CMAKE_MODULE_PATH ${SLATE_CMAKE_DIR})
+include(SlateApps)
+include(SlateTranslations)
 enable_testing()
 ${qt}
-set(RAYE_SHARED_PO_DIRS \${CMAKE_CURRENT_SOURCE_DIR}/shared/po)
-raye_add_app(shared)
-raye_add_app(alpha PACKAGE raye-alpha REQUIRES ${alpha_requires})
-raye_add_app(beta PACKAGE raye-beta REQUIRES bin/raye-beta NOT_WRITTEN_YET)
-raye_add_app(gamma PACKAGE raye-alpha)
-raye_write_package_list()
+set(SLATE_SHARED_PO_DIRS \${CMAKE_CURRENT_SOURCE_DIR}/shared/po)
+slate_add_app(shared)
+slate_add_app(alpha PACKAGE slate-alpha REQUIRES ${alpha_requires})
+slate_add_app(beta PACKAGE slate-beta REQUIRES bin/slate-beta NOT_WRITTEN_YET)
+slate_add_app(gamma PACKAGE slate-alpha)
+slate_write_package_list()
 ")
     # shared code: only translations, installs nothing
     file(WRITE ${root}/shared/CMakeLists.txt "
-if(DEFINED RAYE_APP_PACKAGE)
+if(DEFINED SLATE_APP_PACKAGE)
     message(FATAL_ERROR \"shared sees a package\")
 endif()
 ")
     file(WRITE ${root}/shared/po/fr/chrome.po "msgid \"\"\nmsgstr \"Content-Type: text/plain; charset=UTF-8\\n\"\n\nmsgid \"Minimise\"\nmsgstr \"Réduire\"\n")
 
     set(alpha "
-if(NOT RAYE_APP_DOMAIN STREQUAL \"raye-alpha\")
-    message(FATAL_ERROR \"wrong domain \${RAYE_APP_DOMAIN}\")
+if(NOT SLATE_APP_DOMAIN STREQUAL \"slate-alpha\")
+    message(FATAL_ERROR \"wrong domain \${SLATE_APP_DOMAIN}\")
 endif()
-install(PROGRAMS raye-alpha DESTINATION bin)
-raye_app_translations()
+install(PROGRAMS slate-alpha DESTINATION bin)
+slate_app_translations()
 ")
     if(WITH_QT AND variant STREQUAL "good")
-        string(APPEND alpha "raye_add_qtest(smoke SOURCES test_smoke.cpp)\n")
+        string(APPEND alpha "slate_add_qtest(smoke SOURCES test_smoke.cpp)\n")
         file(WRITE ${root}/alpha/test_smoke.cpp "
 #include <QTest>
 class Smoke : public QObject
@@ -69,7 +69,7 @@ QTEST_GUILESS_MAIN(Smoke)
         string(PREPEND alpha "set(CMAKE_AUTOMOC ON)\n")
     endif()
     file(WRITE ${root}/alpha/CMakeLists.txt "${alpha}")
-    file(WRITE ${root}/alpha/raye-alpha "#!/bin/sh\necho alpha\n")
+    file(WRITE ${root}/alpha/slate-alpha "#!/bin/sh\necho alpha\n")
     file(WRITE ${root}/alpha/po/fr/core.po "msgid \"\"\nmsgstr \"Content-Type: text/plain; charset=UTF-8\\nPO-Revision-Date: 2026-10-01\\n\"\n\nmsgid \"New tab\"\nmsgstr \"Nouvel onglet\"\n\nmsgid \"Close\"\nmsgstr \"Fermer\"\n")
     set(second "msgid \"Close\"\nmsgstr \"Fermer\"\n")
     if(variant STREQUAL "conflict")
@@ -79,9 +79,9 @@ QTEST_GUILESS_MAIN(Smoke)
 
     set(component "")
     if(variant STREQUAL "stray")
-        set(component "COMPONENT raye-alhpa")
+        set(component "COMPONENT slate-alhpa")
     endif()
-    file(WRITE ${root}/gamma/CMakeLists.txt "install(FILES data.txt DESTINATION share/raye-alpha ${component})\n")
+    file(WRITE ${root}/gamma/CMakeLists.txt "install(FILES data.txt DESTINATION share/slate-alpha ${component})\n")
     file(WRITE ${root}/gamma/data.txt "data\n")
     # beta has no CMakeLists.txt: an app folder still being written, and
     # so marked NOT_WRITTEN_YET above. cmake/tests/test_app_ledger.cmake
@@ -89,17 +89,17 @@ QTEST_GUILESS_MAIN(Smoke)
     file(WRITE ${root}/beta/README "later\n")
 
     # the packages debian/control knows, as dpkg reads them
-    # raye-beta's folder is not written, so it has NO stanza. The stanza is
+    # slate-beta's folder is not written, so it has NO stanza. The stanza is
     # what makes dpkg build a .deb, and that .deb would hold nothing but
-    # /usr/share/doc with raye-beta's full Depends still pulled in.
-    set(stanzas "Package: raye-alpha\nArchitecture: any\n")
+    # /usr/share/doc with slate-beta's full Depends still pulled in.
+    set(stanzas "Package: slate-alpha\nArchitecture: any\n")
     if(variant STREQUAL "control-missing")
         set(stanzas "")
     elseif(variant STREQUAL "control-extra")
-        string(APPEND stanzas "\nPackage: raye-delta\nArchitecture: any\n")
+        string(APPEND stanzas "\nPackage: slate-delta\nArchitecture: any\n")
     elseif(variant STREQUAL "control-empty")
         # exactly the shape this repository shipped until 2026-11-06
-        string(APPEND stanzas "\nPackage: raye-beta\nArchitecture: all\n")
+        string(APPEND stanzas "\nPackage: slate-beta\nArchitecture: all\n")
     endif()
     file(WRITE ${root}/debian/control "Source: fixture\nBuild-Depends: cmake,\n               gettext\n\n${stanzas}")
 endfunction()
@@ -128,7 +128,7 @@ function(debian_install build debian control out_ok out_log)
     execute_process(
         COMMAND ${CMAKE_COMMAND} -DBUILD_DIR=${build} -DDEBIAN_DIR=${debian}
                 -DCONTROL=${control}
-                -P ${RAYE_CMAKE_DIR}/RayeDebianInstall.cmake
+                -P ${SLATE_CMAKE_DIR}/SlateDebianInstall.cmake
         RESULT_VARIABLE rc OUTPUT_VARIABLE out ERROR_VARIABLE err)
     if(rc EQUAL 0)
         set(${out_ok} TRUE PARENT_SCOPE)
@@ -148,13 +148,13 @@ configure_and_build(${root} ${build} ok log)
 if(NOT ok)
     message(FATAL_ERROR "good tree does not build:\n${log}")
 endif()
-string(FIND "${log}" "raye-beta is not built" at)
+string(FIND "${log}" "slate-beta is not built" at)
 if(at EQUAL -1)
     fail("a folder on the NOT_WRITTEN_YET ledger is not reported with the package name it reserves")
 endif()
 
-file(READ ${build}/raye-packages.list list)
-set(want "package raye-alpha present\npackage raye-beta absent\nrequire raye-alpha /usr/bin/raye-alpha\n")
+file(READ ${build}/slate-packages.list list)
+set(want "package slate-alpha present\npackage slate-beta absent\nrequire slate-alpha /usr/bin/slate-alpha\n")
 if(NOT list STREQUAL want)
     fail("package list:\n${list}\nwanted:\n${want}")
 endif()
@@ -163,20 +163,20 @@ debian_install(${build} ${debian} ${root}/debian/control ok log)
 if(NOT ok)
     fail("Debian install of the good tree failed:\n${log}")
 endif()
-foreach(f bin/raye-alpha share/raye-alpha/data.txt share/locale/fr/LC_MESSAGES/raye-alpha.mo)
-    if(NOT EXISTS ${debian}/raye-alpha/usr/${f})
-        fail("raye-alpha lacks /usr/${f}")
+foreach(f bin/slate-alpha share/slate-alpha/data.txt share/locale/fr/LC_MESSAGES/slate-alpha.mo)
+    if(NOT EXISTS ${debian}/slate-alpha/usr/${f})
+        fail("slate-alpha lacks /usr/${f}")
     endif()
 endforeach()
-if(EXISTS ${debian}/raye-beta)
-    file(GLOB_RECURSE beta_files ${debian}/raye-beta/*)
+if(EXISTS ${debian}/slate-beta)
+    file(GLOB_RECURSE beta_files ${debian}/slate-beta/*)
     if(beta_files)
-        fail("raye-beta should be empty: ${beta_files}")
+        fail("slate-beta should be empty: ${beta_files}")
     endif()
 endif()
 
 # the catalog holds the app's two fragments and the shared one
-execute_process(COMMAND ${MSGUNFMT} ${debian}/raye-alpha/usr/share/locale/fr/LC_MESSAGES/raye-alpha.mo
+execute_process(COMMAND ${MSGUNFMT} ${debian}/slate-alpha/usr/share/locale/fr/LC_MESSAGES/slate-alpha.mo
     OUTPUT_VARIABLE catalog RESULT_VARIABLE rc)
 foreach(msg "Nouvel onglet" "Fermer" "Paramètres" "Réduire")
     string(FIND "${catalog}" "${msg}" at)
@@ -188,9 +188,9 @@ endforeach()
 if(WITH_QT)
     execute_process(COMMAND ${CMAKE_CTEST_COMMAND} --test-dir ${build} --output-on-failure
         RESULT_VARIABLE rc OUTPUT_VARIABLE out ERROR_VARIABLE err)
-    string(FIND "${out}" "raye-alpha/smoke" at)
+    string(FIND "${out}" "slate-alpha/smoke" at)
     if(NOT rc EQUAL 0 OR at EQUAL -1)
-        fail("raye_add_qtest test did not run or failed:\n${out}\n${err}")
+        fail("slate_add_qtest test did not run or failed:\n${out}\n${err}")
     endif()
 endif()
 
@@ -218,15 +218,15 @@ foreach(case stray missing-required conflict control-missing control-extra contr
             continue()
         endif()
         if(case STREQUAL "stray")
-            set(want_text "/usr/share/raye-alpha/data.txt is installed but in no package")
+            set(want_text "/usr/share/slate-alpha/data.txt is installed but in no package")
         elseif(case STREQUAL "control-missing")
-            set(want_text "raye-alpha is named by a folder that IS in the tree and has no stanza in debian/control")
+            set(want_text "slate-alpha is named by a folder that IS in the tree and has no stanza in debian/control")
         elseif(case STREQUAL "control-extra")
-            set(want_text "debian/control has raye-delta, which no app folder in CMakeLists.txt names")
+            set(want_text "debian/control has slate-delta, which no app folder in CMakeLists.txt names")
         elseif(case STREQUAL "control-empty")
-            set(want_text "debian/control declares raye-beta while its folder is not written")
+            set(want_text "debian/control declares slate-beta while its folder is not written")
         else()
-            set(want_text "raye-alpha must ship /usr/libexec/raye-alpha-helper")
+            set(want_text "slate-alpha must ship /usr/libexec/slate-alpha-helper")
         endif()
     endif()
     string(FIND "${log}" "${want_text}" at)

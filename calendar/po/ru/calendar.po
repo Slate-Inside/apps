@@ -1,4 +1,4 @@
-# Russian for Raye (calendar).
+# Russian for Slate (calendar).
 msgid ""
 msgstr ""
 "Project-Id-Version: calendar\n"

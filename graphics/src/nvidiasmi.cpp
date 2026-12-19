@@ -3,7 +3,7 @@
 
 #include "nvidiasmi.h"
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 namespace
@@ -82,4 +82,4 @@ QList<NvidiaReading> parseNvidiaSmi(const QByteArray &csv)
     return out;
 }
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

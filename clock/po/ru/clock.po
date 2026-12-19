@@ -1,4 +1,4 @@
-# Russian for Raye (clock).
+# Russian for Slate (clock).
 msgid ""
 msgstr ""
 "Project-Id-Version: clock\n"

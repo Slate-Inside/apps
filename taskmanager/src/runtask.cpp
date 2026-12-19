@@ -23,15 +23,15 @@ struct Alias {
 };
 
 const Alias s_aliases[] = {
-    {"cmd powershell pwsh wt terminal", "org.raye.terminal org.kde.konsole"},
-    {"notepad wordpad write", "org.raye.notepad org.kde.kwrite org.kde.kate"},
-    {"calc", "org.raye.calculator org.kde.kcalc"},
-    {"control", "org.raye.controlpanel org.raye.settings"},
-    {"regedit regedt32", "org.raye.regedit"},
+    {"cmd powershell pwsh wt terminal", "org.slate.terminal org.kde.konsole"},
+    {"notepad wordpad write", "org.slate.notepad org.kde.kwrite org.kde.kate"},
+    {"calc", "org.slate.calculator org.kde.kcalc"},
+    {"control", "org.slate.controlpanel org.slate.settings"},
+    {"regedit regedt32", "org.slate.regedit"},
     {"explorer", "org.kde.dolphin"},
-    {"taskmgr resmon perfmon", "org.raye.taskmanager org.kde.plasma-systemmonitor"},
+    {"taskmgr resmon perfmon", "org.slate.taskmanager org.kde.plasma-systemmonitor"},
     {"mspaint", "org.kde.kolourpaint"},
-    {"snippingtool", "org.raye.snip org.kde.spectacle"},
+    {"snippingtool", "org.slate.snip org.kde.spectacle"},
     {"charmap", "org.kde.kcharselect"},
     {"msedge iexplore", "firefox org.kde.falkon"},
 };
@@ -83,7 +83,7 @@ Plan plan(const QString &command, bool asRoot, const Environment &env)
 
     const QString app = env.installedApp(windowsAlias(first));
     QString program = env.findExecutable(first, asRoot);
-    // "regedit" is Raye's Registry Editor, not the Windows layer's launcher
+    // "regedit" is Slate's Registry Editor, not the Windows layer's launcher
     if (!app.isEmpty() && (program.isEmpty() || env.isWindowsShim(program))) {
         p.kind = asRoot ? NeedsWindow : App;
         p.desktopId = app;
@@ -154,15 +154,15 @@ QString start(const Plan &plan, QObject *owner, const std::function<void(int, co
     case NeedsWindow:
         return QStringLiteral("window");
     case App: {
-        if (RayeStdio::startDetached(QStringLiteral("kstart"), {QStringLiteral("--application"), plan.desktopId}))
+        if (SlateStdio::startDetached(QStringLiteral("kstart"), {QStringLiteral("--application"), plan.desktopId}))
             return QStringLiteral("started");
         const QString file = QStandardPaths::locate(QStandardPaths::ApplicationsLocation, plan.desktopId + QStringLiteral(".desktop"));
-        return !file.isEmpty() && RayeStdio::startDetached(QStringLiteral("gio"), {QStringLiteral("launch"), file})
+        return !file.isEmpty() && SlateStdio::startDetached(QStringLiteral("gio"), {QStringLiteral("launch"), file})
             ? QStringLiteral("started")
             : QStringLiteral("notfound");
     }
     case Program:
-        return RayeStdio::startDetached(plan.program, plan.args, QDir::homePath()) ? QStringLiteral("started")
+        return SlateStdio::startDetached(plan.program, plan.args, QDir::homePath()) ? QStringLiteral("started")
                                                                                  : QStringLiteral("notfound");
     case AsRoot:
         break;

@@ -1,0 +1,18 @@
+[Unit]
+Description=Follow the graphics card fan curve chosen in Slate
+ConditionDirectoryNotEmpty=/etc/slate/graphics
+After=slate-graphics.service
+
+[Service]
+ExecStart=/usr/libexec/slate-graphics-helper fan
+# the card takes its fan back whatever way the loop ends
+ExecStopPost=/usr/libexec/slate-graphics-helper fan-auto
+Restart=on-failure
+RestartSec=5
+Nice=-5
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -46,7 +46,7 @@ bool anInputIsNamed(const QString &sys, const QString &words)
 
 Launcher::Launcher(QObject *parent)
     : QObject(parent)
-    , m_root(qEnvironmentVariable("RAYE_SYSTEM_ROOT"))
+    , m_root(qEnvironmentVariable("SLATE_SYSTEM_ROOT"))
 {
     m_busyTimer.setSingleShot(true);
     m_busyTimer.setInterval(5000);
@@ -58,9 +58,9 @@ Launcher::Launcher(QObject *parent)
                 setBusy(false);
         });
     }
-    QString path = qEnvironmentVariable("RAYE_SETTINGS_LAYOUT");
+    QString path = qEnvironmentVariable("SLATE_SETTINGS_LAYOUT");
     if (path.isEmpty())
-        path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("raye-settings/layout.json"));
+        path = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("slate-settings/layout.json"));
     QFile f(path);
     if (!path.isEmpty() && f.open(QIODevice::ReadOnly)) {
         const QByteArray layout = f.readAll();
@@ -133,9 +133,9 @@ bool Launcher::probe(const QString &root, const QString &requirement)
                     .entryList({QStringLiteral("*.provider")}, QDir::Files)
                     .isEmpty();
     // the account pages are a preview, behind a switch
-    if (requirement == QLatin1String("raye-account"))
-        return qEnvironmentVariable("RAYE_ACCOUNT_PREVIEW") == QLatin1String("1")
-            || QFileInfo::exists(root + QStringLiteral("/etc/raye/account-preview"));
+    if (requirement == QLatin1String("slate-account"))
+        return qEnvironmentVariable("SLATE_ACCOUNT_PREVIEW") == QLatin1String("1")
+            || QFileInfo::exists(root + QStringLiteral("/etc/slate/account-preview"));
     // what Settings' Device security page looks for
     if (requirement == QLatin1String("firewall"))
         return QFileInfo::exists(root + QStringLiteral("/etc/ufw/ufw.conf"));
@@ -161,7 +161,7 @@ bool Launcher::hasPage(const QString &page) const
 
 void Launcher::openPage(const QString &page)
 {
-    start(QStringLiteral("raye-settings"), settingsArguments(page), QStringLiteral("org.raye.settings"));
+    start(QStringLiteral("slate-settings"), settingsArguments(page), QStringLiteral("org.slate.settings"));
 }
 
 bool Launcher::hasProgram(const QString &program) const
@@ -199,7 +199,7 @@ QString Launcher::desktopNameFor(const QString &program)
 }
 
 // Through KIO, as Plasma starts programs: detached, and with the startup
-// feedback KWin shows (the busy pointer, Raye's ring) until the window comes.
+// feedback KWin shows (the busy pointer, Slate's ring) until the window comes.
 void Launcher::start(const QString &program, const QStringList &arguments, const QString &desktopName)
 {
     auto *job = new KIO::CommandLauncherJob(program, arguments, this);

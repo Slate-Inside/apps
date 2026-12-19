@@ -14,8 +14,8 @@
 
 namespace
 {
-const QString kTimer = QStringLiteral("raye-calendar-reminder.timer");
-const QString kService = QStringLiteral("raye-calendar-reminder.service");
+const QString kTimer = QStringLiteral("slate-calendar-reminder.timer");
+const QString kService = QStringLiteral("slate-calendar-reminder.service");
 
 QString under(QStandardPaths::StandardLocation where, const QString &rest)
 {
@@ -25,17 +25,17 @@ QString under(QStandardPaths::StandardLocation where, const QString &rest)
 
 QString CalStore::calendarPath()
 {
-    return under(QStandardPaths::GenericDataLocation, QStringLiteral("raye-calendar/calendar.ics"));
+    return under(QStandardPaths::GenericDataLocation, QStringLiteral("slate-calendar/calendar.ics"));
 }
 
 QString CalStore::statePath()
 {
-    return under(QStandardPaths::GenericStateLocation, QStringLiteral("raye-calendar/reminders.json"));
+    return under(QStandardPaths::GenericStateLocation, QStringLiteral("slate-calendar/reminders.json"));
 }
 
 QString CalStore::settingsPath()
 {
-    return under(QStandardPaths::GenericConfigLocation, QStringLiteral("raye/raye-calendar.conf"));
+    return under(QStandardPaths::GenericConfigLocation, QStringLiteral("slate/slate-calendar.conf"));
 }
 
 QString CalStore::timerPath()

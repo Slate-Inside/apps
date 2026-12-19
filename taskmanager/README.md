@@ -1,13 +1,13 @@
-# raye-taskmanager
+# slate-taskmanager
 
 The Task Manager: what is using the machine, and the two things a user
 comes here to do -- end a program that has stopped answering, and hold
 one back so the rest of the machine keeps up.
 
-Started as `raye-taskmanager`; its desktop file is
-`org.raye.taskmanager.desktop`, which is the name the Raye shell asks
+Started as `slate-taskmanager`; its desktop file is
+`org.slate.taskmanager.desktop`, which is the name the Slate shell asks
 for (taskbar menu, clock menu, desktop menu, and the Run box, where
-`taskmgr`, `resmon` and `perfmon` all map to `org.raye.taskmanager` --
+`taskmgr`, `resmon` and `perfmon` all map to `org.slate.taskmanager` --
 see `theme/shell/run/src/runparser.cpp`).
 
 ## The pages
@@ -24,7 +24,7 @@ pages:
 | **Users** | the processes of each account with a uid of 1000 or more, rolled up |
 | **Details** | every process, kernel threads included, with its number, owner, threads and priority; end task, end process tree, set priority, efficiency mode |
 | **Services** | systemd over D-Bus (`ListUnits`, `ListUnitFiles`); start, stop and restart go through polkit |
-| Settings | the start page and the update speed, in `~/.config/raye/raye-taskmanager.conf` |
+| Settings | the start page and the update speed, in `~/.config/slate/slate-taskmanager.conf` |
 
 **App history is not a page.** Linux keeps no per-app total across
 sessions: cgroup v2 gives `cpu.stat` and `memory.current` for a unit, and
@@ -186,7 +186,7 @@ right-click menu are the window's own (`ChoiceButton`, `CheckRow`,
 session sets.
 
 Every colour, radius, spacing, type size and duration comes from
-`Tokens` (`import org.raye.ui`), so the window follows the user's accent
+`Tokens` (`import org.slate.ui`), so the window follows the user's accent
 and the Night/Day scheme with no colour of its own, like the share
 picker in `portal/`. The type tokens are **fonts**, not sizes:
 `font: Tokens.body`, never `font.pixelSize: Tokens.body` --
@@ -194,11 +194,11 @@ picker in `portal/`. The type tokens are **fonts**, not sizes:
 
 ## Build and test
 
-Part of `raye-apps`; see the repository README. The logic is a library
+Part of `slate-apps`; see the repository README. The logic is a library
 of its own that links `Qt::Core` alone, so its tests need no display, no
 session bus and no translation library:
 
-    ctest --test-dir build -R 'raye-taskmanager/'
+    ctest --test-dir build -R 'slate-taskmanager/'
 
 Test programs: `proctable`, `endtask`, `efficiency`, `sysinfo`,
 `appgroups`, `autostart`, `services`, `rowdiff`; and two scripts,

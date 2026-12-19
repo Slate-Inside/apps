@@ -9,7 +9,7 @@
 #include <algorithm>
 #include <climits>
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 QList<DpmLevel> parseDpm(const QByteArray &text)
@@ -238,4 +238,4 @@ double curveTemperature(const Reading &r)
     return std::isnan(r.junction) ? r.edge : r.junction;
 }
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

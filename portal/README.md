@@ -1,4 +1,4 @@
-# xdg-desktop-portal-raye
+# xdg-desktop-portal-slate
 
 The screen-sharing backend of the desktop portal. When an app (a browser,
 Discord, OBS...) asks to share the screen, xdg-desktop-portal calls this
@@ -16,9 +16,9 @@ this backend does not offer still works.
 
 `src/` carries files of xdg-desktop-portal-kde (LGPL-2.0-or-later and
 LGPL-2.1/3.0, see `LICENSES/`), listed in `UPSTREAM` with the checksum of
-the release they come from. Files marked `edited` carry Raye changes,
-each marked `Raye:`; the others are byte for byte the release. Raye's own
-code is in `src/raye/`. On each Plasma release:
+the release they come from. Files marked `edited` carry Slate changes,
+each marked `Slate:`; the others are byte for byte the release. Slate's own
+code is in `src/slate/`. On each Plasma release:
 
     ./sync-upstream.sh --check          # as-is files are still as released
     ./sync-upstream.sh 6.6.7            # what the new release changes
@@ -29,16 +29,16 @@ the `KDE` tag of the desktop's backend, so apps that saved a choice with it
 (OBS) keep it here.
 
 The upstream words keep the `xdg-desktop-portal-kde` catalog (installed by
-that package, which this one depends on). Raye's words are in
+that package, which this one depends on). Slate's words are in
 `po/<lang>/*.po`.
 
 ## For the share picker (`qml/`)
 
 A folder `qml/` with a `CMakeLists.txt` is built in: it must make a static
-QML module, target `raye-portal-picker`, URI `org.raye.portal.picker`,
+QML module, target `slate-portal-picker`, URI `org.slate.portal.picker`,
 with a root component `SharePicker` that is a `Window`. It is shown instead
 of the desktop's chooser (the user can go back with `Style=kde` in group
-`[Picker]` of `~/.config/xdg-desktop-portal-rayerc`). If it does not load,
+`[Picker]` of `~/.config/xdg-desktop-portal-slaterc`). If it does not load,
 the desktop's chooser is shown.
 
 Properties set when it is created:
@@ -61,25 +61,25 @@ What it gives back: signals `accept()` and `reject()`, a function or slot
 accept: `outputsModel`, `windowsModel` (selection is the `checked` role,
 `Qt.Checked`), `allowRestore` (bool, "Remember this choice") and, when
 `cursorMode` is not 1, `showPointer` (bool, "Share the pointer"; off sends
-no pointer). Its words use the `xdg-desktop-portal-raye` catalog.
+no pointer). Its words use the `xdg-desktop-portal-slate` catalog.
 
 ## For the sharing indicator (`indicator/`)
 
 The list of what is shared is on the session bus: name
-`org.raye.ScreenShare`, object `/org/raye/ScreenShare`, interface
-`org.raye.ScreenShare` (`src/raye/sharesessions.h` has the fields):
+`org.slate.ScreenShare`, object `/org/slate/ScreenShare`, interface
+`org.slate.ScreenShare` (`src/slate/sharesessions.h` has the fields):
 property `Sessions` (`aa{sv}`), signal `SessionsChanged`, methods
 `Stop(handle)` and `StopAll()`. Each session also has the desktop's own
 tray item; an `indicator/` that draws its own defines
-`RAYE_PORTAL_OWN_INDICATOR` on the `xdg-desktop-portal-raye` target to
+`SLATE_PORTAL_OWN_INDICATOR` on the `xdg-desktop-portal-slate` target to
 hide it.
 
 ## For the permission prompts (`access/`)
 
 A folder `access/` with a `CMakeLists.txt` adds its sources to the
-`xdg-desktop-portal-raye` target and provides `access/rayeaccessportal.h`
-with `class RayeAccessPortal : public QDBusAbstractAdaptor`, constructed
-with the portal object as parent. `raye.portal` then lists
+`xdg-desktop-portal-slate` target and provides `access/slateaccessportal.h`
+with `class SlateAccessPortal : public QDBusAbstractAdaptor`, constructed
+with the portal object as parent. `slate.portal` then lists
 `org.freedesktop.impl.portal.Access`.
 
 ## Tests

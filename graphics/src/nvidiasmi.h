@@ -14,7 +14,7 @@
 
 #include <cmath>
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 struct NvidiaReading {
@@ -37,4 +37,4 @@ struct NvidiaReading {
 QStringList nvidiaSmiArguments();
 QList<NvidiaReading> parseNvidiaSmi(const QByteArray &csv);
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

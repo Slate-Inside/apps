@@ -5,7 +5,7 @@
 // control, the chosen segment raised with a short accent pill under its
 // text. The whole control is one Tab stop; Left and Right change the tab.
 import QtQuick
-import org.raye.ui
+import org.slate.ui
 
 import "PickerLogic.js" as Logic
 

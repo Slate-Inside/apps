@@ -4,7 +4,7 @@
 // The clock's line icons, drawn on a 16 px grid with one stroke.
 
 import QtQuick
-import org.raye.ui
+import org.slate.ui
 
 Canvas {
     id: glyph

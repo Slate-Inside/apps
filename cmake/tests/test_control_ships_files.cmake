@@ -5,7 +5,7 @@
 # THIRTEEN packages while only two app folders existed, so ELEVEN .deb were
 # built holding nothing but /usr/share/doc -- changelog.gz and copyright,
 # 1792 bytes, Installed-Size 9 -- each still declaring its full Depends.
-# raye-terminal pulled in konsole-kpart and delivered no terminal. That is
+# slate-terminal pulled in konsole-kpart and delivered no terminal. That is
 # the defect this repository pays everywhere else: a command that succeeds
 # without doing the work. Every one of those builds was green.
 #
@@ -53,16 +53,16 @@ endforeach()
 # The folders are read from the file, never written here: a list of names
 # in this file would go stale the day an app is added, and the sweep below
 # would then pass by looking at nothing.
-# Anchored: an unanchored pattern reads "# raye_add_app(foo PACKAGE ...)"
+# Anchored: an unanchored pattern reads "# slate_add_app(foo PACKAGE ...)"
 # as a real declaration, so a line someone commented out would still back
 # a stanza here while the configure ignores it -- the test and the build
 # would disagree, and the test would be the one saying yes.
-file(STRINGS "${lists}" app_lines REGEX "^[ \t]*raye_add_app\\(")
+file(STRINGS "${lists}" app_lines REGEX "^[ \t]*slate_add_app\\(")
 set(folders "")
 set(folder_packages "")
 foreach(line IN LISTS app_lines)
-    if(NOT line MATCHES "^[ \t]*raye_add_app\\([ \t]*([A-Za-z0-9_.+-]+)([^)]*)\\)")
-        bad("CMakeLists.txt: cannot read this raye_add_app() line, so the package it declares is not checked by anything: ${line}")
+    if(NOT line MATCHES "^[ \t]*slate_add_app\\([ \t]*([A-Za-z0-9_.+-]+)([^)]*)\\)")
+        bad("CMakeLists.txt: cannot read this slate_add_app() line, so the package it declares is not checked by anything: ${line}")
         continue()
     endif()
     set(folder "${CMAKE_MATCH_1}")
@@ -79,7 +79,7 @@ endforeach()
 # An empty sweep is a GREEN sweep: `foreach` over an empty list runs no
 # body and asserts nothing, exactly as pytest reports an empty set of
 # parameters as a SKIP and unittest reports an empty discovery as a pass.
-# A regex that stops matching -- debian/control reformatted, raye_add_app
+# A regex that stops matching -- debian/control reformatted, slate_add_app
 # renamed -- would leave every list below empty, and without these three
 # lines this test would say "all backed" having examined nothing.
 list(LENGTH packages package_count)
@@ -96,7 +96,7 @@ if(package_count EQUAL 0)
     bad("no Package: stanza was read from debian/control: the file is empty or the parse is broken, and every check below would pass by examining nothing")
 endif()
 if(app_line_count EQUAL 0)
-    bad("no raye_add_app() line was read from CMakeLists.txt: the parse is broken, and no package below can be backed by a folder")
+    bad("no slate_add_app() line was read from CMakeLists.txt: the parse is broken, and no package below can be backed by a folder")
 endif()
 
 # ---- which declared folders are really in the tree
@@ -120,7 +120,7 @@ endforeach()
 
 list(LENGTH present_folders present_count)
 if(present_count EQUAL 0)
-    bad("not one folder named by raye_add_app() is in the tree: either the tree is empty or the folders are read wrongly, and nothing below is being checked")
+    bad("not one folder named by slate_add_app() is in the tree: either the tree is empty or the folders are read wrongly, and nothing below is being checked")
 endif()
 
 # ---- 1. every stanza must be backed by a folder that exists AND installs
@@ -153,11 +153,11 @@ foreach(package IN LISTS packages)
         # test that cries wolf gets switched off. The case this file alone
         # can catch without a build is the stanza whose folder is NOT in
         # the tree; "present but installs nothing" is caught for real, by
-        # counting staged files, in RayeDebianInstall.cmake.
+        # counting staged files, in SlateDebianInstall.cmake.
         #
         # What this cannot see either: whether the install() carries the
         # right COMPONENT. A file installed under the wrong component goes
-        # to no package, and only RayeDebianInstall.cmake notices -- it
+        # to no package, and only SlateDebianInstall.cmake notices -- it
         # walks every component and names what is left over.
         file(GLOB_RECURSE folder_lists "${SRC}/${folder}/CMakeLists.txt"
                                        "${SRC}/${folder}/*/CMakeLists.txt")
@@ -180,7 +180,7 @@ foreach(package IN LISTS packages)
             # A quoted string holding the word stays a residual false
             # green. It is left: this sub-check only has to avoid crying
             # wolf, and "present but installs nothing" is caught for real
-            # by counting staged files in RayeDebianInstall.cmake.
+            # by counting staged files in SlateDebianInstall.cmake.
             string(REGEX REPLACE "#[^\n]*" "" probe "${probe}")
             if(probe MATCHES "[^A-Za-z0-9_][A-Za-z0-9_]*install[A-Za-z0-9_]*[ \t]*\\(")
                 set(backed TRUE)
@@ -195,7 +195,7 @@ foreach(package IN LISTS packages)
         continue()
     endif()
     if(NOT backers)
-        bad("debian/control declares ${package}, which no raye_add_app() line names: dpkg builds a .deb for every stanza, so this one ships as an empty package -- /usr/share/doc and nothing else -- with its full Depends still pulled in.")
+        bad("debian/control declares ${package}, which no slate_add_app() line names: dpkg builds a .deb for every stanza, so this one ships as an empty package -- /usr/share/doc and nothing else -- with its full Depends still pulled in.")
     else()
         list(JOIN backers ", " where)
         bad("debian/control declares ${package}, but no folder that would fill it installs anything (${where}): dpkg builds a .deb for every stanza, so this one ships /usr/share/doc and nothing else while still pulling in its Depends. Write the folder, or take the stanza out of debian/control until it is written -- naming it NOT_WRITTEN_YET in CMakeLists.txt does not stop the .deb from being built.")
@@ -213,4 +213,4 @@ if(failures)
     message(FATAL_ERROR "control-ships-files: some checks failed")
 endif()
 message(STATUS "control-ships-files: ${package_count} package(s) in debian/control, "
-               "${app_line_count} raye_add_app() line(s), ${present_count} folder(s) in the tree, every stanza backed")
+               "${app_line_count} slate_add_app() line(s), ${present_count} folder(s) in the tree, every stanza backed")

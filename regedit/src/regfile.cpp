@@ -81,7 +81,7 @@ std::optional<QList<RegSection>> readRegFile(const QString &text, QString *error
     };
     const QStringList lines = text.split(QLatin1Char('\n'));
     if (lines.isEmpty() || lines.constFirst().trimmed() != RegHeader)
-        return fail(1, QStringLiteral("not a Raye registry file"));
+        return fail(1, QStringLiteral("not a Slate registry file"));
     QList<RegSection> out;
     for (int n = 1; n < lines.size(); ++n) {
         QString line = lines.at(n);

@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 int speedAt(const QList<CurvePoint> &curve, double temp)
@@ -53,4 +53,4 @@ int FanController::step(double temp)
     return m_speed;
 }
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

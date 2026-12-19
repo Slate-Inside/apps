@@ -1,4 +1,4 @@
-# Brazilian Portuguese for Raye (graphics).
+# Brazilian Portuguese for Slate (graphics).
 msgid ""
 msgstr ""
 "Project-Id-Version: graphics\n"
@@ -200,8 +200,8 @@ msgid "Change this card's settings: performance, displays, color and more."
 msgstr "Altere as configurações desta placa: desempenho, telas, cor e mais."
 
 msgctxt "@info"
-msgid "It comes with the NVIDIA driver, which Raye installs when the PC is online. Check Settings > Raye Update > Optional updates."
-msgstr "Ele vem com o driver da NVIDIA, que o Raye instala quando o PC está online. Confira Configurações > Raye Update > Atualizações opcionais."
+msgid "It comes with the NVIDIA driver, which Slate installs when the PC is online. Check Settings > Slate Update > Optional updates."
+msgstr "Ele vem com o driver da NVIDIA, que o Slate instala quando o PC está online. Confira Configurações > Slate Update > Atualizações opcionais."
 
 msgctxt "@action:button"
 msgid "Open"

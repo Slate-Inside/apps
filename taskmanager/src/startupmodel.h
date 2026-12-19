@@ -10,7 +10,7 @@
 #include <QAbstractListModel>
 #include <QQmlEngine>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 class StartupModel : public QAbstractListModel
@@ -48,4 +48,4 @@ private:
     QString m_userDir;
 };
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

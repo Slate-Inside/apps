@@ -148,7 +148,7 @@ private Q_SLOTS:
         const QByteArray unit = Reminders::timerUnit(QDateTime(QDate(2026, 11, 11), QTime(9, 45), QTimeZone("America/Toronto")));
         QVERIFY(unit.contains("OnCalendar=2026-11-11 14:45:00 UTC\n"));
         QVERIFY(unit.contains("Persistent=true\n"));
-        QVERIFY(unit.contains("Unit=raye-calendar-reminder.service\n"));
+        QVERIFY(unit.contains("Unit=slate-calendar-reminder.service\n"));
     }
 };
 

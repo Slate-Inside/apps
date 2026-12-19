@@ -1,7 +1,7 @@
-Source: raye-apps
+Source: slate-apps
 Section: kde
 Priority: optional
-Maintainer: techoraye <190692880+techoraye@users.noreply.github.com>
+Maintainer: SlateOS Team <bonjour@slateos.invalid>
 Build-Depends: debhelper-compat (= 13), cmake, extra-cmake-modules, pkgconf,
                gettext,
                qt6-base-dev, qt6-base-private-dev, qt6-declarative-dev,
@@ -21,16 +21,16 @@ Build-Depends: debhelper-compat (= 13), cmake, extra-cmake-modules, pkgconf,
                python3
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/Raye-Linux/apps.git
+Vcs-Git: https://github.com/Slate-Inside/apps.git
 
-Package: raye-taskmanager
+Package: slate-taskmanager
 Architecture: any
-Depends: raye-style, qml6-module-qtquick, qml6-module-qtquick-controls,
+Depends: slate-style, qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-window,
          qml6-module-qtcore, qml6-module-org-kde-kirigami,
          ${shlibs:Depends}, ${misc:Depends}
 Recommends: pkexec, pci.ids, kde-cli-tools
-Description: Raye Linux Task Manager
+Description: SlateOS Task Manager
  See what the machine is doing and take a hand in it: the apps and
  background processes with their processor, memory and disk use, live
  graphs of the processor, memory, disks, network and graphics card, the
@@ -38,27 +38,27 @@ Description: Raye Linux Task Manager
  priority, and the system's services. End a program that has stopped
  answering, or hold one back so the rest of the machine keeps up.
 
-Package: raye-calendar
+Package: slate-calendar
 Architecture: any
-Depends: raye-style, qml6-module-qtquick, qml6-module-qtquick-controls,
+Depends: slate-style, qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-window,
          qml6-module-qtquick-templates, qml6-module-qtquick-dialogs,
          qml6-module-qtcore, systemd, ${shlibs:Depends}, ${misc:Depends}
-Description: Raye Linux Calendar
+Description: SlateOS Calendar
  Note the dates that matter, birthdays, appointments and trips, and get a
  reminder on time, with Later and Dismiss. Day, week, month and agenda
  views, simple repeats, colours, public holidays if wanted, and .ics
  import and export. The events stay in one file on this computer, and
  nothing runs in the background between two reminders.
 
-Package: raye-clock
+Package: slate-clock
 Architecture: any
-Depends: raye-style, qml6-module-qtquick, qml6-module-qtquick-controls,
+Depends: slate-style, qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-window,
          qml6-module-qtquick-templates, qml6-module-qtquick-shapes,
          qml6-module-qtmultimedia, qml6-module-qtcore, systemd, pkexec, polkitd,
          ${shlibs:Depends}, ${misc:Depends}
-Description: Raye Linux Clock
+Description: SlateOS Clock
  Alarms that ring at the time you set, once or on chosen days, with a
  name, a sound and Snooze, even when the window is closed. Timers, as
  many as you like, side by side; a stopwatch with laps; and the time in
@@ -66,31 +66,31 @@ Description: Raye Linux Clock
  when its clock can do it. Nothing runs in the background between two
  alarms.
 
-Package: raye-scan
+Package: slate-scan
 Architecture: any
-Depends: raye-style, qml6-module-qtquick, qml6-module-qtquick-controls,
+Depends: slate-style, qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-window,
          qml6-module-qtquick-templates, qml6-module-qtquick-dialogs,
          qml6-module-qtcore, qml6-module-org-kde-kirigami,
          sane-utils, ${shlibs:Depends}, ${misc:Depends}
 Recommends: sane-airscan, ipp-usb
-Description: Raye Linux Scan
+Description: SlateOS Scan
  Scan a page, or a whole stack of pages, from a scanner on a USB port
  or on the network. Preview first, choose colour or grey and the
  resolution, add page after page, and save them all in one PDF or as
  pictures. Network scanners that speak eSCL or WSD (most recent
  printers with a scanner) show up by themselves.
 
-Package: raye-graphics
+Package: slate-graphics
 Architecture: any
-Depends: raye-style, pkexec, polkitd, systemd,
+Depends: slate-style, pkexec, polkitd, systemd,
          qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-window,
          qml6-module-qtquick-templates, qml6-module-qtcore,
          qml6-module-org-kde-kirigami,
          ${shlibs:Depends}, ${misc:Depends}
 Recommends: pci.ids
-Description: Raye Linux graphics card panel
+Description: SlateOS graphics card panel
  Watch the graphics card live: how busy it is, its clock speed, video
  memory, temperature, power and fan. On an AMD Radeon card, choose its
  performance mode and workload profile, its power limit and a fan
@@ -98,52 +98,52 @@ Description: Raye Linux graphics card panel
  at each start, and Restore defaults hands the card back its own. An
  NVIDIA card shows its readings and opens the NVIDIA Control Panel.
 
-Package: xdg-desktop-portal-raye
+Package: xdg-desktop-portal-slate
 Architecture: any
-Depends: raye-style, xdg-desktop-portal, xdg-desktop-portal-kde,
+Depends: slate-style, xdg-desktop-portal, xdg-desktop-portal-kde,
          qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-window,
          ${shlibs:Depends}, ${misc:Depends}
 Recommends: pipewire
-Description: Raye Linux screen sharing
+Description: SlateOS screen sharing
  Lets apps share your screen or a window, after you choose what to
  share, and shows while something is shared so you can stop it. Other
  requests of apps keep the desktop's usual handling.
 
-Package: raye-app-identity
+Package: slate-app-identity
 Architecture: all
 Depends: python3, ${misc:Depends}
-Description: Raye Linux names and icons for the stock apps
- Gives the apps that come with Raye plain names and matching icons in
+Description: SlateOS names and icons for the stock apps
+ Gives the apps that come with Slate plain names and matching icons in
  Start, search and Open with: Terminal, Calculator, Photos, Music. It
  also keeps technical tools out of Start. Package updates cannot undo
  this, and removing the package brings the usual names back.
 
-Package: raye-controlpanel
+Package: slate-controlpanel
 Architecture: any
-Depends: raye-settings, raye-style,
+Depends: slate-settings, slate-style,
          qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-window,
          qml6-module-qtcore, qml6-module-org-kde-kirigami,
          ${shlibs:Depends}, ${misc:Depends}
-Recommends: raye-taskmanager, raye-regedit
-Description: Raye Linux Control Panel
+Recommends: slate-taskmanager, slate-regedit
+Description: SlateOS Control Panel
  Every setting of the PC by category, or as one list of large or small
  icons, the way the classic Control Panel shows them: Programs and
  Features, User Accounts, Network and Sharing Centre, Sound, Power
  Options, Devices and Printers, Fonts and the rest. Each one opens its
- page in Raye Settings. System Tools gathers the Task Manager, the
+ page in Slate Settings. System Tools gathers the Task Manager, the
  Registry Editor and the other tools for people who look after the PC.
 
-Package: raye-regedit
+Package: slate-regedit
 Architecture: any
-Depends: raye-style, dconf-service, pkexec,
+Depends: slate-style, dconf-service, pkexec,
          qml6-module-qtquick, qml6-module-qtquick-controls,
          qml6-module-qtquick-layouts, qml6-module-qtquick-window,
          qml6-module-qtquick-dialogs, qml6-module-qtqml-models,
          qml6-module-qtcore,
          ${shlibs:Depends}, ${misc:Depends}
-Description: Raye Linux Registry Editor
+Description: SlateOS Registry Editor
  Shows the settings files of the apps and of the system as one tree of
  keys and values, as the Registry Editor does: the user's files in
  ~/.config, the desktop database (dconf), the defaults in /etc/xdg and

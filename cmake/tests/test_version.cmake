@@ -1,7 +1,7 @@
 # Version read from debian/changelog: plain, with an epoch, broken file,
 # missing file; and the digits-only form project() takes.
 #   cmake -DWORK=<dir> -P test_version.cmake
-include(${CMAKE_CURRENT_LIST_DIR}/../RayeVersion.cmake)
+include(${CMAKE_CURRENT_LIST_DIR}/../SlateVersion.cmake)
 
 set(failures 0)
 macro(expect what got want)
@@ -13,37 +13,37 @@ endmacro()
 
 file(MAKE_DIRECTORY ${WORK})
 
-file(WRITE ${WORK}/plain "raye-apps (0.1~dev1) resolute; urgency=medium\n\n  * First.\n")
-raye_version_from_changelog(${WORK}/plain v FALLBACK 9.9)
+file(WRITE ${WORK}/plain "slate-apps (0.1~dev1) resolute; urgency=medium\n\n  * First.\n")
+slate_version_from_changelog(${WORK}/plain v FALLBACK 9.9)
 expect("plain" "${v}" "0.1~dev1")
 
-file(WRITE ${WORK}/epoch "raye-apps (2:1.4.2-3) resolute; urgency=low\n")
-raye_version_from_changelog(${WORK}/epoch v FALLBACK 9.9)
+file(WRITE ${WORK}/epoch "slate-apps (2:1.4.2-3) resolute; urgency=low\n")
+slate_version_from_changelog(${WORK}/epoch v FALLBACK 9.9)
 expect("epoch" "${v}" "2:1.4.2-3")
 
 # only the first entry counts
-file(WRITE ${WORK}/two "raye-apps (0.3) resolute; urgency=medium\n\n -- x\n\nraye-apps (0.2) resolute; urgency=medium\n")
-raye_version_from_changelog(${WORK}/two v FALLBACK 9.9)
+file(WRITE ${WORK}/two "slate-apps (0.3) resolute; urgency=medium\n\n -- x\n\nslate-apps (0.2) resolute; urgency=medium\n")
+slate_version_from_changelog(${WORK}/two v FALLBACK 9.9)
 expect("first entry" "${v}" "0.3")
 
 file(WRITE ${WORK}/broken "this is not a changelog\n")
-raye_version_from_changelog(${WORK}/broken v FALLBACK 9.9)
+slate_version_from_changelog(${WORK}/broken v FALLBACK 9.9)
 expect("broken" "${v}" "9.9")
 
-raye_version_from_changelog(${WORK}/does-not-exist v FALLBACK 9.9)
+slate_version_from_changelog(${WORK}/does-not-exist v FALLBACK 9.9)
 expect("missing" "${v}" "9.9")
 
-raye_numeric_version("0.1~dev1" n)
+slate_numeric_version("0.1~dev1" n)
 expect("numeric tilde" "${n}" "0.1")
-raye_numeric_version("2:1.4.2-3" n)
+slate_numeric_version("2:1.4.2-3" n)
 expect("numeric epoch" "${n}" "1.4.2")
-raye_numeric_version("1.2.3.4.5" n)
+slate_numeric_version("1.2.3.4.5" n)
 expect("numeric four parts at most" "${n}" "1.2.3.4")
-raye_numeric_version("7" n)
+slate_numeric_version("7" n)
 expect("numeric one part" "${n}" "7")
-raye_numeric_version("dev" n)
+slate_numeric_version("dev" n)
 expect("numeric none" "${n}" "0")
-raye_numeric_version("" n)
+slate_numeric_version("" n)
 expect("numeric empty" "${n}" "0")
 
 if(failures)

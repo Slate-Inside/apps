@@ -29,7 +29,7 @@ tar -C v2 -cJf fake-1.1.tar.xz fake-1.1
 # what we carry: a and c as-is, b edited
 mkdir -p carry/src
 cp v1/fake-1.0/src/a.cpp v1/fake-1.0/src/c.cpp carry/src/
-printf 'two, Raye\n' > carry/src/b.cpp
+printf 'two, Slate\n' > carry/src/b.cpp
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 cat > carry/UPSTREAM <<EOT
 upstream fake

@@ -10,7 +10,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace Raye::TaskManager;
+using namespace Slate::TaskManager;
 
 namespace
 {
@@ -89,7 +89,7 @@ private Q_SLOTS:
     {
         QTemporaryDir root;
         const QString sys = root.path();
-        write(sys + QStringLiteral("/block/nvme0n1/device/model"), "Raye SSD 512\n");
+        write(sys + QStringLiteral("/block/nvme0n1/device/model"), "Slate SSD 512\n");
         write(sys + QStringLiteral("/block/nvme0n1/size"), "1000\n");
         write(sys + QStringLiteral("/block/nvme0n1/queue/rotational"), "0\n");
         write(sys + QStringLiteral("/block/sda/device/model"), "Big disk\n");
@@ -103,7 +103,7 @@ private Q_SLOTS:
         QCOMPARE(physicalDisks(sys), (QStringList{QStringLiteral("nvme0n1"), QStringLiteral("sda")}));
 
         const DiskInfo info = readDiskInfo(QStringLiteral("nvme0n1"), sys);
-        QCOMPARE(info.model, QStringLiteral("Raye SSD 512"));
+        QCOMPARE(info.model, QStringLiteral("Slate SSD 512"));
         QCOMPARE(info.sizeBytes, 512000ull);
         QVERIFY(!info.rotational);
         QVERIFY(readDiskInfo(QStringLiteral("sda"), sys).rotational);
@@ -169,11 +169,11 @@ private Q_SLOTS:
         }
         QByteArray cpuinfo;
         for (int cpu = 0; cpu < 4; ++cpu) {
-            cpuinfo += "processor\t: " + QByteArray::number(cpu) + "\nmodel name\t: Raye Test CPU\nphysical id\t: 0\n"
+            cpuinfo += "processor\t: " + QByteArray::number(cpu) + "\nmodel name\t: Slate Test CPU\nphysical id\t: 0\n"
                        "core id\t\t: " + QByteArray::number(cpu / 2) + "\nflags\t\t: fpu hypervisor\n\n";
         }
         const CpuInfo info = readCpuInfo(cpuinfo, sys);
-        QCOMPARE(info.model, QStringLiteral("Raye Test CPU"));
+        QCOMPARE(info.model, QStringLiteral("Slate Test CPU"));
         QCOMPARE(info.sockets, 1);
         QCOMPARE(info.cores, 2);
         QCOMPARE(info.logical, 4);

@@ -12,7 +12,7 @@
 #include <sys/syscall.h>
 #include <unistd.h>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 namespace
@@ -134,4 +134,4 @@ EfficiencyOutcome setEfficiencyModeChecked(const ProcStat &asked, bool on, const
     return setEfficiencyMode(asked.pid, on);
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

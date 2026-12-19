@@ -13,8 +13,8 @@ import QtQuick.Controls as QQC2
 import QtQuick.Dialogs
 import QtQuick.Layouts
 import QtQuick.Window
-import org.raye.ui
-import org.raye.calendar
+import org.slate.ui
+import org.slate.calendar
 import "datelogic.js" as D
 
 MicaWindow {
@@ -43,7 +43,7 @@ MicaWindow {
     readonly property int view: Math.max(0, Math.min(prefs.view, 3))
     readonly property date weekFirst: D.weekStart(focusDay, Qt.locale().firstDayOfWeek)
 
-    // called by main.cpp for raye-calendar:?day= and ?new=
+    // called by main.cpp for slate-calendar:?day= and ?new=
     function showDay(iso, isNew) {
         const d = D.fromIsoDay(iso) || new Date()
         focusDay = d

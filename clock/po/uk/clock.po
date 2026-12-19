@@ -1,4 +1,4 @@
-# Ukrainian for Raye (clock).
+# Ukrainian for Slate (clock).
 msgid ""
 msgstr ""
 "Project-Id-Version: clock\n"

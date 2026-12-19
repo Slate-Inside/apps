@@ -24,7 +24,7 @@
 #include <QTimer>
 #include <QVariantList>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 class ProcessModel : public DiffableListModel
@@ -211,4 +211,4 @@ private:
     AppLabel windowsLabel(const QString &file);
 };
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

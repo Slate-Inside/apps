@@ -14,7 +14,7 @@
 // What the admin helper accepts, kept apart from its main() so the tests
 // can hold it to its word.
 //
-//   raye-regedit-helper set|remove <path> <group> <key>     (value on stdin)
+//   slate-regedit-helper set|remove <path> <group> <key>     (value on stdin)
 //
 // <group> is the group path joined with U+001F, or "-" for the top of the file.
 namespace Reg

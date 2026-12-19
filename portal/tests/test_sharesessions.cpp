@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
-#include "raye/sharesessions.h"
+#include "slate/sharesessions.h"
 
 #include <QDBusArgument>
 #include <QDBusConnectionInterface>
@@ -12,7 +12,7 @@
 #include <QSignalSpy>
 #include <QTest>
 
-using namespace Raye;
+using namespace Slate;
 using namespace Qt::StringLiterals;
 
 static ShareInfo discordWindow()
@@ -22,7 +22,7 @@ static ShareInfo discordWindow()
     info.appId = u"com.discordapp.Discord"_s;
     info.appName = u"Discord"_s;
     info.appIcon = u"com.discordapp.Discord"_s;
-    info.targets = {{u"window"_s, u"notes.txt - Notepad"_s, u"uuid-1"_s, u"org.raye.notepad"_s, 51}};
+    info.targets = {{u"window"_s, u"notes.txt - Notepad"_s, u"uuid-1"_s, u"org.slate.notepad"_s, 51}};
     info.started = 1000;
     return info;
 }
@@ -61,7 +61,7 @@ public Q_SLOTS:
     }
     void changed(const QDBusMessage &message)
     {
-        if (message.arguments().value(0).toString() == u"org.raye.ScreenShare"_s) {
+        if (message.arguments().value(0).toString() == u"org.slate.ScreenShare"_s) {
             ++propertiesChanged;
         }
     }
@@ -94,7 +94,7 @@ private Q_SLOTS:
         const QList<QVariantMap> targets = map.value(u"targets"_s).value<QList<QVariantMap>>();
         QCOMPARE(targets.size(), 1);
         QCOMPARE(targets.first().value(u"id"_s).toString(), u"uuid-1"_s);
-        QCOMPARE(targets.first().value(u"app_id"_s).toString(), u"org.raye.notepad"_s);
+        QCOMPARE(targets.first().value(u"app_id"_s).toString(), u"org.slate.notepad"_s);
         QCOMPARE(targets.first().value(u"node"_s).toUInt(), 51u);
     }
 
@@ -189,7 +189,7 @@ private Q_SLOTS:
                                                           QString::fromLatin1(shareObjectPath),
                                                           u"org.freedesktop.DBus.Properties"_s,
                                                           u"Get"_s);
-        get << u"org.raye.ScreenShare"_s << u"Sessions"_s;
+        get << u"org.slate.ScreenShare"_s << u"Sessions"_s;
         QDBusPendingReply<QDBusVariant> reply = watcher.asyncCall(get);
         QTRY_VERIFY(reply.isFinished());
         QVERIFY2(reply.isValid(), qPrintable(reply.error().message()));
@@ -202,7 +202,7 @@ private Q_SLOTS:
         Catcher catcher;
         QList<QVariantMap> &announced = catcher.announced;
         int &propertiesChanged = catcher.propertiesChanged;
-        QVERIFY(watcher.connect(QString(), QString::fromLatin1(shareObjectPath), u"org.raye.ScreenShare"_s, u"SessionsChanged"_s,
+        QVERIFY(watcher.connect(QString(), QString::fromLatin1(shareObjectPath), u"org.slate.ScreenShare"_s, u"SessionsChanged"_s,
                                 &catcher, SLOT(sessionsChanged(QDBusMessage))));
         QVERIFY(watcher.connect(QString(), QString::fromLatin1(shareObjectPath), u"org.freedesktop.DBus.Properties"_s, u"PropertiesChanged"_s,
                                 &catcher, SLOT(changed(QDBusMessage))));
@@ -213,7 +213,7 @@ private Q_SLOTS:
         // Stop from the watcher ends the session
         QDBusMessage stop = QDBusMessage::createMethodCall(QString::fromLatin1(shareServiceName),
                                                            QString::fromLatin1(shareObjectPath),
-                                                           u"org.raye.ScreenShare"_s,
+                                                           u"org.slate.ScreenShare"_s,
                                                            u"Stop"_s);
         stop << discordWindow().handle;
         QDBusPendingReply<bool> stopped = watcher.asyncCall(stop);

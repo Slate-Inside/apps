@@ -1,4 +1,4 @@
-# Russian for Raye (controlpanel).
+# Russian for Slate (controlpanel).
 msgid ""
 msgstr ""
 "Project-Id-Version: controlpanel\n"
@@ -273,12 +273,12 @@ msgid "Let another PC show and use this one"
 msgstr "Разрешить другому ПК просмотр и управление этим компьютером"
 
 msgctxt "@title Control Panel item"
-msgid "Raye Update"
-msgstr "Центр обновления Raye"
+msgid "Slate Update"
+msgstr "Центр обновления Slate"
 
 msgctxt "@info"
-msgid "Updates for Raye and your apps"
-msgstr "Обновления для Raye и ваших приложений"
+msgid "Updates for Slate and your apps"
+msgstr "Обновления для Slate и ваших приложений"
 
 msgctxt "@title Control Panel item"
 msgid "Security and Maintenance"
@@ -786,20 +786,20 @@ msgid "remove, uninstall, apps, software"
 msgstr "удалить, деинсталлировать, приложения, программы, remove, uninstall"
 
 msgctxt "@action:button"
-msgid "Turn Raye features on or off"
-msgstr "Включить или отключить компоненты Raye"
+msgid "Turn Slate features on or off"
+msgstr "Включить или отключить компоненты Slate"
 
 msgctxt "@action:button"
 msgid "View installed updates"
 msgstr "Просмотр установленных обновлений"
 
 msgctxt "@info"
-msgid "Repair Raye, reset it or make a recovery drive"
-msgstr "Восстановить Raye, сбросить настройки или создать диск восстановления"
+msgid "Repair Slate, reset it or make a recovery drive"
+msgstr "Восстановить Slate, сбросить настройки или создать диск восстановления"
 
 msgctxt "@action:button"
-msgid "Repair Raye"
-msgstr "Восстановить Raye"
+msgid "Repair Slate"
+msgstr "Восстановить Slate"
 
 msgctxt "@action:button"
 msgid "Create a recovery drive"
@@ -834,8 +834,8 @@ msgid "Check Secure Boot"
 msgstr "Проверить безопасную загрузку"
 
 msgctxt "@info"
-msgid "How Raye keeps your PC safe"
-msgstr "Как Raye защищает ваш ПК"
+msgid "How Slate keeps your PC safe"
+msgstr "Как Slate защищает ваш ПК"
 
 msgctxt "@info:search words, comma separated"
 msgid "antivirus, malware, defender"

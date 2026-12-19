@@ -11,7 +11,7 @@
 
 #include <cmath>
 
-using namespace Raye::Graphics;
+using namespace Slate::Graphics;
 
 namespace
 {
@@ -68,9 +68,9 @@ Config toConfig(const QVariantMap &m)
 
 GraphicsModel::GraphicsModel(QObject *parent)
     : QObject(parent)
-    , m_sysRoot(env("RAYE_GRAPHICS_SYSFS", QStringLiteral("/sys")))
-    , m_configDir(env("RAYE_GRAPHICS_CONFIG", QStringLiteral("/etc/raye/graphics")))
-    , m_nvidiaSmi(env("RAYE_GRAPHICS_NVIDIA_SMI", QStringLiteral("nvidia-smi")))
+    , m_sysRoot(env("SLATE_GRAPHICS_SYSFS", QStringLiteral("/sys")))
+    , m_configDir(env("SLATE_GRAPHICS_CONFIG", QStringLiteral("/etc/slate/graphics")))
+    , m_nvidiaSmi(env("SLATE_GRAPHICS_NVIDIA_SMI", QStringLiteral("nvidia-smi")))
 {
     m_cards = findCards(m_sysRoot, readFile(QStringLiteral("/usr/share/misc/pci.ids"), 64 * 1024 * 1024));
     m_timer.setInterval(1000);
@@ -273,7 +273,7 @@ void GraphicsModel::showNvidia(const NvidiaReading &r)
 void GraphicsModel::readLimits()
 {
     const Card *c = currentCard();
-    m_limits = (c && c->tunable()) ? Raye::Graphics::readLimits(*c) : Limits();
+    m_limits = (c && c->tunable()) ? Slate::Graphics::readLimits(*c) : Limits();
     m_saved = Config();
     if (c) {
         const auto saved = parseConfig(readFile(m_configDir + QLatin1Char('/') + c->slot + QStringLiteral(".conf"),
@@ -333,7 +333,7 @@ bool GraphicsModel::acceptable(const QVariantMap &settings) const
 int GraphicsModel::speedAt(const QVariantList &curve, double temp) const
 {
     QVariantMap m{{QStringLiteral("curve"), curve}};
-    return Raye::Graphics::speedAt(toConfig(m).curve, temp);
+    return Slate::Graphics::speedAt(toConfig(m).curve, temp);
 }
 
 bool GraphicsModel::nvidiaPanel() const
@@ -408,7 +408,7 @@ void GraphicsModel::runHelper(const QStringList &args, const QByteArray &input, 
         Q_EMIT busyChanged();
         Q_EMIT finished(false, i18nc("@info", "Root access is needed to change the card, and it can't be asked for here."));
     });
-    m_helper->start(QStringLiteral("pkexec"), QStringList{QStringLiteral(RAYE_GRAPHICS_HELPER)} + args);
+    m_helper->start(QStringLiteral("pkexec"), QStringList{QStringLiteral(SLATE_GRAPHICS_HELPER)} + args);
     m_helper->write(input);
     m_helper->closeWriteChannel();
     Q_EMIT busyChanged();

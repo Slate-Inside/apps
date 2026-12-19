@@ -1,4 +1,4 @@
-# raye-scan: scan a page or a whole document to a PDF or a picture.
+# slate-scan: scan a page or a whole document to a PDF or a picture.
 #
 # src/      the window, and the logic it and the tests share
 # tests/    QtTests of that logic, with a stand-in scanimage (no scanner)

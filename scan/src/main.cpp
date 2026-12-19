@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// raye-scan. `--device NAME` starts with that scanner chosen.
+// slate-scan. `--device NAME` starts with that scanner chosen.
 
-#include "raye-apps-version.h"
+#include "slate-apps-version.h"
 #include "scancontroller.h"
 
 #include <KDBusService>
@@ -21,14 +21,14 @@ int main(int argc, char **argv)
 {
     // widgets, for the file dialog of the desktop that fits
     QApplication app(argc, argv);
-    QApplication::setApplicationName(QStringLiteral("raye-scan"));
-    QApplication::setOrganizationName(QStringLiteral("raye"));
-    QApplication::setOrganizationDomain(QStringLiteral("raye.org"));
-    QApplication::setApplicationVersion(QStringLiteral(RAYE_APPS_VERSION));
+    QApplication::setApplicationName(QStringLiteral("slate-scan"));
+    QApplication::setOrganizationName(QStringLiteral("slate"));
+    QApplication::setOrganizationDomain(QStringLiteral("slate.org"));
+    QApplication::setApplicationVersion(QStringLiteral(SLATE_APPS_VERSION));
     KLocalizedString::setApplicationDomain(QByteArrayLiteral(TRANSLATION_DOMAIN));
     QApplication::setApplicationDisplayName(i18n("Scan"));
-    QApplication::setDesktopFileName(QStringLiteral("org.raye.scan"));
-    QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("org.raye.scan")));
+    QApplication::setDesktopFileName(QStringLiteral("org.slate.scan"));
+    QApplication::setWindowIcon(QIcon::fromTheme(QStringLiteral("org.slate.scan")));
 
     QCommandLineParser parser;
     parser.addHelpOption();
@@ -45,7 +45,7 @@ int main(int argc, char **argv)
     QQmlApplicationEngine engine;
     engine.rootContext()->setContextObject(new KLocalizedContext(&engine));
     engine.rootContext()->setContextProperty(QStringLiteral("scan"), &controller);
-    engine.loadFromModule("org.raye.scan", "Main");
+    engine.loadFromModule("org.slate.scan", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
 

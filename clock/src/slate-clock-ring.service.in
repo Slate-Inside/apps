@@ -1,0 +1,9 @@
+# Started by slate-clock-ring.timer, which Slate Clock writes in
+# ~/.config/systemd/user for the next alarm or timer. It rings what is
+# due and ends when the last ring on screen is answered.
+[Unit]
+Description=Slate Clock alarms and timers
+
+[Service]
+Type=simple
+ExecStart=@SLATE_CLOCK_TOOL_PATH@ ring

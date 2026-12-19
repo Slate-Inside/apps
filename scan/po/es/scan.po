@@ -1,4 +1,4 @@
-# Spanish for Raye (scan).
+# Spanish for Slate (scan).
 msgid ""
 msgstr ""
 "Project-Id-Version: scan\n"

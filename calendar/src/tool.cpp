@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// raye-calendar-tool: the calendar's part that runs without its window.
+// slate-calendar-tool: the calendar's part that runs without its window.
 //
 //   schedule          arms the user timer for the next reminder (or starts
 //                     the reminder service when one is already due)
@@ -117,13 +117,13 @@ public Q_SLOTS:
                 QStringLiteral("dismiss"), i18nc("@action:button", "Dismiss"),
             };
             const QVariantMap hints{
-                {QStringLiteral("desktop-entry"), QStringLiteral("org.raye.calendar")},
-                {QStringLiteral("category"), QStringLiteral("x-raye.calendar.reminder")},
+                {QStringLiteral("desktop-entry"), QStringLiteral("org.slate.calendar")},
+                {QStringLiteral("category"), QStringLiteral("x-slate.calendar.reminder")},
             };
             const QString title = ev.summary.isEmpty() ? i18nc("@info", "Event") : ev.summary;
             // 0: on screen until answered, like a reminder should
             const QDBusReply<uint> id = n.call(QStringLiteral("Notify"), i18nc("@title", "Calendar"), 0u,
-                                               QStringLiteral("org.raye.calendar"), title, body, actions, hints, 0);
+                                               QStringLiteral("org.slate.calendar"), title, body, actions, hints, 0);
             if (!id.isValid())
                 continue;
             m_shown.insert(id.value(), {r.key, r.occurrence.start, ev.uid});
@@ -159,8 +159,8 @@ public Q_SLOTS:
             // a unit of its own, so the window outlives this process
             QProcess::startDetached(QStringLiteral("systemd-run"),
                                     {QStringLiteral("--user"), QStringLiteral("--quiet"), QStringLiteral("--collect"),
-                                     QStringLiteral(RAYE_CALENDAR_APP),
-                                     QStringLiteral("raye-calendar:?day=") + shown.start.toLocalTime().date().toString(Qt::ISODate)});
+                                     QStringLiteral(SLATE_CALENDAR_APP),
+                                     QStringLiteral("slate-calendar:?day=") + shown.start.toLocalTime().date().toString(Qt::ISODate)});
         }
         QDBusInterface(kService, kPath, kService).call(QStringLiteral("CloseNotification"), id);
     }
@@ -265,7 +265,7 @@ int agenda(const QString &fromText, const QString &toText)
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
-    QCoreApplication::setApplicationName(QStringLiteral("raye-calendar"));
+    QCoreApplication::setApplicationName(QStringLiteral("slate-calendar"));
     KLocalizedString::setApplicationDomain(QByteArrayLiteral(TRANSLATION_DOMAIN));
     const QStringList args = app.arguments().mid(1);
     const QString command = args.value(0);
@@ -278,7 +278,7 @@ int main(int argc, char **argv)
         fire.start();
         return QCoreApplication::exec();
     }
-    std::fprintf(stderr, "usage: raye-calendar-tool schedule | fire | agenda FROM TO\n");
+    std::fprintf(stderr, "usage: slate-calendar-tool schedule | fire | agenda FROM TO\n");
     return 2;
 }
 

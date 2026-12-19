@@ -10,7 +10,7 @@
 #include <QTemporaryDir>
 #include <QTest>
 
-using namespace Raye::Graphics;
+using namespace Slate::Graphics;
 
 namespace
 {

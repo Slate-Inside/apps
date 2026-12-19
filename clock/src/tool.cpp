@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: GPL-3.0-or-later
 
-// raye-clock-tool: the clock's part that runs without its window.
+// slate-clock-tool: the clock's part that runs without its window.
 //
 //   schedule   arms the user timer for the next alarm or timer (or starts
 //              the ring service when one is already due)
@@ -72,7 +72,7 @@ QString soundFile(const QString &name)
 {
     for (const QString &n : {name, QStringLiteral("glow")}) {
         const QString path = QStandardPaths::locate(QStandardPaths::GenericDataLocation,
-                                                    QStringLiteral("raye-clock/sounds/%1.wav").arg(n));
+                                                    QStringLiteral("slate-clock/sounds/%1.wav").arg(n));
         if (!path.isEmpty())
             return path;
     }
@@ -245,7 +245,7 @@ public Q_SLOTS:
             // a unit of its own, so the window outlives this process
             QProcess::startDetached(QStringLiteral("systemd-run"),
                                     {QStringLiteral("--user"), QStringLiteral("--quiet"), QStringLiteral("--collect"),
-                                     QStringLiteral(RAYE_CLOCK_APP),
+                                     QStringLiteral(SLATE_CLOCK_APP),
                                      ring.kind == Ring::Timer ? QStringLiteral("--timers") : QStringLiteral("--alarms")});
         }
         QDBusInterface(kService, kPath, kService).call(QStringLiteral("CloseNotification"), id);
@@ -283,8 +283,8 @@ private:
         QStringList all{QStringLiteral("default"), i18nc("@action:button", "Open")};
         all += actions;
         QVariantMap hints{
-            {QStringLiteral("desktop-entry"), QStringLiteral("org.raye.clock")},
-            {QStringLiteral("category"), QStringLiteral("x-raye.clock.alarm")},
+            {QStringLiteral("desktop-entry"), QStringLiteral("org.slate.clock")},
+            {QStringLiteral("category"), QStringLiteral("x-slate.clock.alarm")},
             // the clock plays its own sound, in a loop
             {QStringLiteral("suppress-sound"), true},
         };
@@ -292,7 +292,7 @@ private:
             hints.insert(QStringLiteral("urgency"), QVariant::fromValue(uchar(2)));
         QDBusInterface n(kService, kPath, kService);
         // 0: on screen until answered
-        const QDBusReply<uint> id = n.call(QStringLiteral("Notify"), i18nc("@title", "Clock"), 0u, QStringLiteral("org.raye.clock"),
+        const QDBusReply<uint> id = n.call(QStringLiteral("Notify"), i18nc("@title", "Clock"), 0u, QStringLiteral("org.slate.clock"),
                                            title, body, all, hints, urgent ? 0 : -1);
         return id.isValid() ? id.value() : 0;
     }
@@ -408,7 +408,7 @@ int schedule()
 int main(int argc, char **argv)
 {
     QCoreApplication app(argc, argv);
-    QCoreApplication::setApplicationName(QStringLiteral("raye-clock"));
+    QCoreApplication::setApplicationName(QStringLiteral("slate-clock"));
     KLocalizedString::setApplicationDomain(QByteArrayLiteral(TRANSLATION_DOMAIN));
     const QStringList args = app.arguments().mid(1);
     const QString command = args.value(0);
@@ -419,7 +419,7 @@ int main(int argc, char **argv)
         ringer.start();
         return QCoreApplication::exec();
     }
-    std::fprintf(stderr, "usage: raye-clock-tool schedule | ring\n");
+    std::fprintf(stderr, "usage: slate-clock-tool schedule | ring\n");
     return 2;
 }
 

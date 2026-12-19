@@ -27,7 +27,7 @@ class ScreenChooserDialog : public QuickDialog
 {
     Q_OBJECT
 public:
-    // Raye: cursorMode and persistRequested are for the Raye picker
+    // Slate: cursorMode and persistRequested are for the Slate picker
     ScreenChooserDialog(const QString &appName, bool multiple, ScreenCastPortal::SourceTypes types, uint cursorMode = 0, bool persistRequested = false);
     ~ScreenChooserDialog() override;
 
@@ -35,7 +35,7 @@ public:
     QList<KWayland::Client::PlasmaWindow *> selectedWindows() const;
     bool allowRestore() const;
     QRect selectedRegion() const;
-    // Raye: "Share the pointer" of the Raye picker; invalid without it
+    // Slate: "Share the pointer" of the Slate picker; invalid without it
     QVariant showPointer() const;
 
 public Q_SLOTS:

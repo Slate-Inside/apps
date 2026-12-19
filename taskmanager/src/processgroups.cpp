@@ -3,7 +3,7 @@
 
 #include "processgroups.h"
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 ProcessGroupsModel::ProcessGroupsModel(QObject *parent)
@@ -207,4 +207,4 @@ void ProcessGroupsModel::rebuild()
     Q_EMIT rowsRebuilt();
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

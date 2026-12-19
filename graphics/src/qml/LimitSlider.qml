@@ -6,7 +6,7 @@
 
 import QtQuick
 import QtQuick.Templates as T
-import org.raye.ui
+import org.slate.ui
 
 T.Slider {
     id: control

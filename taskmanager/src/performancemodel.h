@@ -16,7 +16,7 @@
 #include <QTimer>
 #include <QVariantList>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 class PerformanceModel : public QObject
@@ -122,4 +122,4 @@ private:
     double m_netBits = 0.0;
 };
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

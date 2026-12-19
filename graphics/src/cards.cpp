@@ -10,7 +10,7 @@
 
 #include <algorithm>
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 QByteArray readFile(const QString &path, qint64 max)
@@ -150,4 +150,4 @@ Card cardAt(const QString &sysRoot, const QString &slot)
     return {};
 }
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

@@ -1,4 +1,4 @@
-# Spanish for Raye (calendar).
+# Spanish for Slate (calendar).
 msgid ""
 msgstr ""
 "Project-Id-Version: calendar\n"

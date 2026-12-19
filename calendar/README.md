@@ -7,21 +7,21 @@ accounts, no server.
 
 | What | Where |
 |---|---|
-| events | `~/.local/share/raye-calendar/calendar.ics` (iCalendar, 0600) |
-| reminders already shown | `~/.local/state/raye-calendar/reminders.json` |
-| holidays, window choices | `~/.config/raye/raye-calendar.conf` |
-| next reminder | `~/.config/systemd/user/raye-calendar-reminder.timer` |
+| events | `~/.local/share/slate-calendar/calendar.ics` (iCalendar, 0600) |
+| reminders already shown | `~/.local/state/slate-calendar/reminders.json` |
+| holidays, window choices | `~/.config/slate/slate-calendar.conf` |
+| next reminder | `~/.config/systemd/user/slate-calendar-reminder.timer` |
 
 The file is written whole, through a temporary file and a rename
 (`CalStore::writeAtomic`): a full disk or a crash leaves the old file.
 
 ## Reminders, with nothing running in between
 
-1. Each save runs `raye-calendar-tool schedule`. It works out the next
+1. Each save runs `slate-calendar-tool schedule`. It works out the next
    reminder and writes one timer for that minute (in UTC), or removes the
    timer when there is none.
-2. At that minute systemd starts `raye-calendar-reminder.service`, which
-   runs `raye-calendar-tool fire`: a notification with Open, Later and
+2. At that minute systemd starts `slate-calendar-reminder.service`, which
+   runs `slate-calendar-tool fire`: a notification with Open, Later and
    Dismiss. Later comes back in five minutes, or five minutes before the
    start when that is further away.
 3. It writes the timer for the next one and ends when the last reminder
@@ -32,10 +32,10 @@ computer was off shows at sign-in, if its event is not over yet.
 
 ## The clock on the taskbar
 
-The clock applet (theme, `org.raye.clock`) runs `raye-calendar-tool
+The clock applet (theme, `org.slate.clock`) runs `slate-calendar-tool
 agenda FROM TO` when its calendar opens or changes month, marks the days
 with events and lists the chosen day's, with "Add an event"
-(`raye-calendar:?new=YYYY-MM-DD`).
+(`slate-calendar:?new=YYYY-MM-DD`).
 
 ## What is not done
 

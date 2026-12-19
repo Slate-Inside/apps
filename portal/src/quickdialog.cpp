@@ -18,7 +18,7 @@
 
 using namespace Qt::StringLiterals;
 
-// Raye: the backend lives as long as the session; the heap would keep the
+// Slate: the backend lives as long as the session; the heap would keep the
 // size of the last dialog's QML engine otherwise
 static int s_dialogs = 0;
 
@@ -48,7 +48,7 @@ void QuickDialog::create(const QString &componentName, const QVariantMap &props)
     create(u"org.kde.xdgdesktopportal"_s, componentName, props, QStringLiteral(TRANSLATION_DOMAIN));
 }
 
-// Raye: any module, so the Raye picker can take the place of the chooser
+// Slate: any module, so the Slate picker can take the place of the chooser
 void QuickDialog::create(const QString &module, const QString &componentName, const QVariantMap &props, const QString &domain)
 {
     auto engine = new QQmlApplicationEngine(this);

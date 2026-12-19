@@ -1,4 +1,4 @@
-# raye-controlpanel: the Control Panel. Its items open the pages of Raye
+# slate-controlpanel: the Control Panel. Its items open the pages of Slate
 # Settings; System Tools is a page of its own.
 #
 # src/      the window, the list of items (Catalogue.qml), the launcher

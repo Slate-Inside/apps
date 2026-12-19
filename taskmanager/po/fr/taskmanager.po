@@ -1,9 +1,9 @@
 # French words of the Task Manager.
 msgid ""
 msgstr ""
-"Project-Id-Version: raye-taskmanager\n"
+"Project-Id-Version: slate-taskmanager\n"
 "PO-Revision-Date: 2026-11-11 12:00+0000\n"
-"Last-Translator: Raye Linux\n"
+"Last-Translator: SlateOS\n"
 "Language-Team: French\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -589,8 +589,8 @@ msgid "Run new task"
 msgstr "Exécuter une nouvelle tâche"
 
 msgctxt "@info"
-msgid "Type the name of a program and Raye will open it for you."
-msgstr "Tapez le nom d’un programme et Raye l’ouvrira pour vous."
+msgid "Type the name of a program and Slate will open it for you."
+msgstr "Tapez le nom d’un programme et Slate l’ouvrira pour vous."
 
 
 msgctxt "@info"

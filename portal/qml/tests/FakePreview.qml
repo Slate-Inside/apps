@@ -37,26 +37,26 @@ Item {
             width: parent.width * 0.5
             height: width
             radius: width / 2
-            color: "#c040ff"
+            color: "#7c828e"
             opacity: 0.18
         }
         // two windows
         Rectangle {
             x: parent.width * 0.12; y: parent.height * 0.18
             width: parent.width * 0.46; height: parent.height * 0.5
-            radius: 2; color: "#221b33"; border.color: "#33ffffff"
-            Rectangle { width: parent.width; height: 5; radius: 2; color: "#2d2541" }
+            radius: 2; color: "#1e1f21"; border.color: "#33ffffff"
+            Rectangle { width: parent.width; height: 5; radius: 2; color: "#292929" }
         }
         Rectangle {
             x: parent.width * 0.44; y: parent.height * 0.32
             width: parent.width * 0.42; height: parent.height * 0.44
-            radius: 2; color: "#f6f3fb"; opacity: 0.92
-            Rectangle { width: parent.width; height: 5; radius: 2; color: "#e7e3ec" }
+            radius: 2; color: "#f4f4f4"; opacity: 0.92
+            Rectangle { width: parent.width; height: 5; radius: 2; color: "#e4e5e5" }
             Column {
                 x: 6; y: 10; spacing: 4
                 Repeater {
                     model: 4
-                    Rectangle { width: (index % 2 ? 0.5 : 0.7) * 60; height: 2; color: "#b4afbc" }
+                    Rectangle { width: (index % 2 ? 0.5 : 0.7) * 60; height: 2; color: "#b1b1b2" }
                 }
             }
         }
@@ -64,13 +64,13 @@ Item {
         Rectangle {
             anchors.bottom: parent.bottom
             width: parent.width; height: 8
-            color: "#d9140f20"
+            color: "#d9111213"
             Row {
                 anchors.centerIn: parent
                 spacing: 3
                 Repeater {
                     model: 5
-                    Rectangle { width: 4; height: 4; radius: 1; color: index === 0 ? "#7b3cff" : "#b9a8d6" }
+                    Rectangle { width: 4; height: 4; radius: 1; color: index === 0 ? "#666b77" : "#aeb0b5" }
                 }
             }
         }
@@ -83,11 +83,11 @@ Item {
         height: parent.height * 0.92
         visible: preview.kind === "window"
         radius: 3
-        color: preview.seed > 0.5 ? "#f6f3fb" : "#1b1529"
+        color: preview.seed > 0.5 ? "#f4f4f4" : "#181818"
         border.color: "#33ffffff"
         Rectangle {
             width: parent.width; height: 10; radius: 3
-            color: preview.seed > 0.5 ? "#e7e3ec" : "#2a2338"
+            color: preview.seed > 0.5 ? "#e4e5e5" : "#262628"
         }
         Column {
             x: 10; y: 18; spacing: 6
@@ -97,7 +97,7 @@ Item {
                     width: (0.4 + ((index * 13 + preview.number * 7) % 10) / 20) * 150
                     height: 3
                     radius: 1.5
-                    color: index === 0 ? "#7b3cff" : (preview.seed > 0.5 ? "#c9c2d6" : "#4a405f")
+                    color: index === 0 ? "#666b77" : (preview.seed > 0.5 ? "#c4c5c7" : "#444547")
                 }
             }
         }

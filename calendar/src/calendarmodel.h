@@ -4,7 +4,7 @@
 // What the window's QML reads and writes: the occurrences of a range of
 // days, one event to edit, and saving, deleting, import and export.
 // Every save rewrites the whole file (CalStore) and asks
-// raye-calendar-tool to arm the timer of the next reminder.
+// slate-calendar-tool to arm the timer of the next reminder.
 
 #pragma once
 

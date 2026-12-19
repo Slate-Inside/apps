@@ -5,7 +5,7 @@
 
 #include <QTest>
 
-using namespace Raye::Graphics;
+using namespace Slate::Graphics;
 
 class TestNvidiaSmi : public QObject
 {

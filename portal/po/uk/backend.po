@@ -1,4 +1,4 @@
-# Ukrainian for Raye (backend).
+# Ukrainian for Slate (backend).
 msgid ""
 msgstr ""
 "Project-Id-Version: backend\n"

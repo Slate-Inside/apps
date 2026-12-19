@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <climits>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 namespace
@@ -387,4 +387,4 @@ int niceForPriority(Priority priority)
     return 0;
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

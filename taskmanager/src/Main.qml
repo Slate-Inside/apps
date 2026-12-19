@@ -17,8 +17,8 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import QtQuick.Window
-import org.raye.ui
-import org.raye.taskmanager
+import org.slate.ui
+import org.slate.taskmanager
 
 MicaWindow {
     id: root

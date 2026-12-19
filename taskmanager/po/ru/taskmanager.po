@@ -1,4 +1,4 @@
-# Russian for Raye (taskmanager).
+# Russian for Slate (taskmanager).
 msgid ""
 msgstr ""
 "Project-Id-Version: taskmanager\n"
@@ -587,8 +587,8 @@ msgid "Run new task"
 msgstr "Создать задачу"
 
 msgctxt "@info"
-msgid "Type the name of a program and Raye will open it for you."
-msgstr "Введите имя программы, и Raye откроет её."
+msgid "Type the name of a program and Slate will open it for you."
+msgstr "Введите имя программы, и Slate откроет её."
 
 msgctxt "@info"
 msgid "That program could not be found."

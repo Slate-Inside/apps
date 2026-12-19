@@ -13,7 +13,7 @@
 #include <QHash>
 #include <QList>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 // The protected parts of QAbstractListModel this needs, opened up.
@@ -76,4 +76,4 @@ protected:
     }
 };
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

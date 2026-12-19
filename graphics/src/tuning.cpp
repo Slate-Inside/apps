@@ -8,7 +8,7 @@
 #include <algorithm>
 #include <cmath>
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 namespace
@@ -93,7 +93,7 @@ std::optional<Config> parseConfig(const QByteArray &text, QString *error)
 
 QByteArray writeConfig(const Config &c)
 {
-    QByteArray out = "# Graphics card settings, written by Raye's Graphics Card panel\n";
+    QByteArray out = "# Graphics card settings, written by Slate's Graphics Card panel\n";
     out += "performance=" + c.performance.toLatin1() + '\n';
     out += "profile=" + QByteArray::number(c.profile) + '\n';
     out += "power-cap=" + QByteArray::number(c.powerCapW) + '\n';
@@ -265,4 +265,4 @@ bool needsFanService(const Limits &l, const Config &c)
     return c.fanCurve && !l.odCurve.valid && l.pwmControl;
 }
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

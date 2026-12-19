@@ -3,7 +3,7 @@
 
 // What the window's QML reads and writes: the alarms, the timers, the
 // stopwatch and the world clocks. Every change is written at once
-// (ClockStore) and, for alarms and timers, raye-clock-tool is asked to arm
+// (ClockStore) and, for alarms and timers, slate-clock-tool is asked to arm
 // the next ring. The files are watched, so what the ring tool changes
 // (a one-time alarm switched off, a timer that rang) shows here too.
 

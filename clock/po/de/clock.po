@@ -1,4 +1,4 @@
-# German for Raye (clock).
+# German for Slate (clock).
 msgid ""
 msgstr ""
 "Project-Id-Version: clock\n"

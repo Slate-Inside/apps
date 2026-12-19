@@ -8,7 +8,7 @@
 
 #include <algorithm>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 QString serviceState(const QString &active, const QString &sub)
@@ -67,4 +67,4 @@ QString serviceProcsFile(const QString &unit, const QString &cgroupRoot)
     return cgroupRoot + QStringLiteral("/system.slice/") + unit + QStringLiteral("/cgroup.procs");
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

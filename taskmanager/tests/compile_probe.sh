@@ -22,7 +22,7 @@ set -eu
 
 here=$(cd "$(dirname "$0")/../.." && pwd)
 src=$here/taskmanager/src
-ecm=${RAYE_ECM_SETTINGS:-}
+ecm=${SLATE_ECM_SETTINGS:-}
 
 # The definitions are READ from KDECompilerSettings when it can be found,
 # never written here: a hard-coded list freezes today's flags and goes
@@ -38,7 +38,7 @@ ecm=${RAYE_ECM_SETTINGS:-}
 [ -r "$ecm" ] || {
     echo "FAIL: $ecm is not readable, so the real flags cannot be read."
     echo "      This probe is worth nothing with guessed flags -- install"
-    echo "      extra-cmake-modules, or point RAYE_ECM_SETTINGS at a copy."
+    echo "      extra-cmake-modules, or point SLATE_ECM_SETTINGS at a copy."
     exit 1
 }
 defs=$(grep -oE "QT_NO_[A-Z_]+" "$ecm" | sort -u | sed 's/^/-D/' | tr '\n' ' ')

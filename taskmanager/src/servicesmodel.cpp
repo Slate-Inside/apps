@@ -13,7 +13,7 @@
 #include <QFileInfo>
 #include <QMap>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 namespace
@@ -248,4 +248,4 @@ void ServicesModel::control(const QString &unit, const QString &verb)
     });
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

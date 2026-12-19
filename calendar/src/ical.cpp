@@ -287,7 +287,7 @@ CalEvent readEvent(const QStringList &body)
             ev.location = unescape(l.value);
         } else if (l.name == QLatin1String("DESCRIPTION")) {
             ev.description = unescape(l.value);
-        } else if (l.name == QLatin1String("X-RAYE-COLOR")) {
+        } else if (l.name == QLatin1String("X-SLATE-COLOR")) {
             ev.color = l.value;
         } else if (l.name == QLatin1String("DTSTAMP")) {
             ev.stamp = Ical::parseDateTime(l.value, {});
@@ -363,7 +363,7 @@ void writeEvent(QByteArray &out, const CalEvent &ev)
     if (!ev.description.isEmpty())
         fold(out, QStringLiteral("DESCRIPTION:") + escape(ev.description));
     if (!ev.color.isEmpty())
-        fold(out, QStringLiteral("X-RAYE-COLOR:") + ev.color);
+        fold(out, QStringLiteral("X-SLATE-COLOR:") + ev.color);
     if (!ev.rule.isNull())
         fold(out, QStringLiteral("RRULE:") + Ical::ruleText(ev.rule));
     for (const QDate &d : ev.exdays)
@@ -492,7 +492,7 @@ QString Ical::ruleText(const Rule &rule)
 
 QString Ical::newUid()
 {
-    return QUuid::createUuid().toString(QUuid::WithoutBraces) + QStringLiteral("@raye-calendar");
+    return QUuid::createUuid().toString(QUuid::WithoutBraces) + QStringLiteral("@slate-calendar");
 }
 
 CalFile Ical::parse(const QByteArray &data)
@@ -548,7 +548,7 @@ QByteArray Ical::serialize(const CalFile &file)
     QByteArray out;
     fold(out, QStringLiteral("BEGIN:VCALENDAR"));
     fold(out, QStringLiteral("VERSION:2.0"));
-    fold(out, QStringLiteral("PRODID:-//Raye Linux//Raye Calendar//EN"));
+    fold(out, QStringLiteral("PRODID:-//SlateOS//Slate Calendar//EN"));
     fold(out, QStringLiteral("CALSCALE:GREGORIAN"));
     for (const QString &l : file.other)
         fold(out, l);

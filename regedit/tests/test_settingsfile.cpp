@@ -15,7 +15,7 @@ class TestSettingsFile : public QObject
 private Q_SLOTS:
     void kconfigGroups()
     {
-        const auto f = SettingsFile::parse("top=1\n[General]\nName=Raye\n[Containments][1][General]\nplugin=org.kde.panel\n",
+        const auto f = SettingsFile::parse("top=1\n[General]\nName=Slate\n[Containments][1][General]\nplugin=org.kde.panel\n",
                                            Format::KConfig);
         const QList<QStringList> want{{}, {"General"}, {"Containments", "1", "General"}};
         QCOMPARE(f.groups(), want);
@@ -54,9 +54,9 @@ private Q_SLOTS:
     {
         const QByteArray before = "# made by hand\n[General]\n; old\nColorScheme=BreezeDark\n\n  Font = Inter,10\n[KDE]\nSingleClick=false\n";
         auto f = SettingsFile::parse(before, Format::KConfig);
-        QVERIFY(f.set({"General"}, "ColorScheme", "RayeNight"));
+        QVERIFY(f.set({"General"}, "ColorScheme", "SlateNight"));
         QCOMPARE(f.toBytes(),
-                 QByteArray("# made by hand\n[General]\n; old\nColorScheme=RayeNight\n\n  Font = Inter,10\n[KDE]\nSingleClick=false\n"));
+                 QByteArray("# made by hand\n[General]\n; old\nColorScheme=SlateNight\n\n  Font = Inter,10\n[KDE]\nSingleClick=false\n"));
         QCOMPARE(f.entry({"General"}, "Font")->text, QStringLiteral("Inter,10"));
         // the spacing around = stays as the file had it
         QVERIFY(f.set({"General"}, "Font", "Inter,11"));
@@ -117,8 +117,8 @@ private Q_SLOTS:
 
     void plainIsReadOnly()
     {
-        auto f = SettingsFile::parse("raye-test\n", Format::Plain);
-        QCOMPARE(f.entry({}, QString())->text, QStringLiteral("raye-test"));
+        auto f = SettingsFile::parse("slate-test\n", Format::Plain);
+        QCOMPARE(f.entry({}, QString())->text, QStringLiteral("slate-test"));
         QVERIFY(!f.set({}, QString(), "other"));
     }
 

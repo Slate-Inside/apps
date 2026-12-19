@@ -12,14 +12,14 @@ class TestRunTask : public QObject
 {
     Q_OBJECT
 
-    // a PC with Raye's apps, the Windows layer's launchers and a few programs
+    // a PC with Slate's apps, the Windows layer's launchers and a few programs
     RunTask::Environment pc()
     {
         RunTask::Environment env;
         env.findExecutable = [](const QString &name, bool systemOnly) -> QString {
             if (name == "regedit" || name == "notepad" || name == "mspaint")
                 return "/usr/bin/" + name; // the Windows layer's launchers
-            if (name == "kate" || name == "apt" || name == "raye-files")
+            if (name == "kate" || name == "apt" || name == "slate-files")
                 return "/usr/bin/" + name;
             if (name == "mytool" && !systemOnly)
                 return "/home/u/.local/bin/mytool";
@@ -28,13 +28,13 @@ class TestRunTask : public QObject
         env.isWindowsShim = [](const QString &path) { return path != "/usr/bin/kate" && path != "/usr/bin/apt"; };
         env.installedApp = [](const QStringList &ids) -> QString {
             for (const QString &id : ids) {
-                if (id == "org.raye.regedit" || id == "org.raye.taskmanager" || id == "org.raye.controlpanel"
+                if (id == "org.slate.regedit" || id == "org.slate.taskmanager" || id == "org.slate.controlpanel"
                     || id == "org.kde.konsole" || id == "org.kde.kate")
                     return id;
             }
             return {};
         };
-        env.hasWindow = [](const QString &path) { return path == "/usr/bin/kate" || path == "/usr/bin/raye-files"; };
+        env.hasWindow = [](const QString &path) { return path == "/usr/bin/kate" || path == "/usr/bin/slate-files"; };
         return env;
     }
 
@@ -75,15 +75,15 @@ private Q_SLOTS:
         qputenv("PATH", m_path);
     }
 
-    void windowsNamesOpenRayeApps()
+    void windowsNamesOpenSlateApps()
     {
         const auto env = pc();
-        QCOMPARE(RunTask::plan("regedit", false, env).desktopId, QStringLiteral("org.raye.regedit"));
-        QCOMPARE(RunTask::plan("TaskMgr", false, env).desktopId, QStringLiteral("org.raye.taskmanager"));
-        QCOMPARE(RunTask::plan("control", false, env).desktopId, QStringLiteral("org.raye.controlpanel"));
+        QCOMPARE(RunTask::plan("regedit", false, env).desktopId, QStringLiteral("org.slate.regedit"));
+        QCOMPARE(RunTask::plan("TaskMgr", false, env).desktopId, QStringLiteral("org.slate.taskmanager"));
+        QCOMPARE(RunTask::plan("control", false, env).desktopId, QStringLiteral("org.slate.controlpanel"));
         QCOMPARE(RunTask::plan("cmd", false, env).desktopId, QStringLiteral("org.kde.konsole"));
         QCOMPARE(RunTask::plan("notepad", false, env).desktopId, QStringLiteral("org.kde.kate"));
-        // no Raye app for it: the Windows layer's own one is fine
+        // no Slate app for it: the Windows layer's own one is fine
         QCOMPARE(RunTask::plan("mspaint", false, env).kind, RunTask::Program);
     }
 
@@ -103,7 +103,7 @@ private Q_SLOTS:
     {
         const auto env = pc();
         QCOMPARE(RunTask::plan("kate", true, env).kind, RunTask::NeedsWindow);
-        QCOMPARE(RunTask::plan("raye-files", true, env).kind, RunTask::NeedsWindow);
+        QCOMPARE(RunTask::plan("slate-files", true, env).kind, RunTask::NeedsWindow);
         QCOMPARE(RunTask::plan("regedit", true, env).kind, RunTask::NeedsWindow);
         const auto apt = RunTask::plan("apt update", true, env);
         QCOMPARE(apt.kind, RunTask::AsRoot);
@@ -153,9 +153,9 @@ private Q_SLOTS:
         standIn("kstart", "echo \"$*\" > \"$0.args\"\n");
         RunTask::Plan p;
         p.kind = RunTask::App;
-        p.desktopId = "org.raye.regedit";
+        p.desktopId = "org.slate.regedit";
         QCOMPARE(RunTask::start(p, this, {}), QStringLiteral("started"));
-        QCOMPARE(waitFor("kstart.args"), QByteArray("--application org.raye.regedit"));
+        QCOMPARE(waitFor("kstart.args"), QByteArray("--application org.slate.regedit"));
     }
 
     void programsStartDetached()

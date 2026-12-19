@@ -1,4 +1,4 @@
-# Brazilian Portuguese for Raye (picker).
+# Brazilian Portuguese for Slate (picker).
 msgid ""
 msgstr ""
 "Project-Id-Version: picker\n"

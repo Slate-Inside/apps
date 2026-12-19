@@ -1,6 +1,6 @@
-# Files of xdg-desktop-portal-kde carried by xdg-desktop-portal-raye.
+# Files of xdg-desktop-portal-kde carried by xdg-desktop-portal-slate.
 # sync-upstream.sh reads this. as-is: byte for byte the release below;
-# edited: changed here (look for "Raye:"), merge upstream changes by hand.
+# edited: changed here (look for "Slate:"), merge upstream changes by hand.
 upstream xdg-desktop-portal-kde
 version 6.6.6
 url https://download.kde.org/stable/plasma/@VERSION@/xdg-desktop-portal-kde-@VERSION@.tar.xz

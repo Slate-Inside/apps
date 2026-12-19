@@ -8,7 +8,7 @@
 # repository is not wired that way -- it has no override_dh_auto_test, so
 # dh_auto_test runs the whole of ctest -- but nothing stopped it from
 # becoming wired that way, and nothing noticed a test_*.cpp added to
-# portal/tests/ without the matching raye_add_qtest() line. Both are
+# portal/tests/ without the matching slate_add_qtest() line. Both are
 # silent: an unregistered file is simply never compiled, and a narrowed
 # ctest still prints "100% tests passed".
 cmake_minimum_required(VERSION 3.22)
@@ -37,7 +37,7 @@ endfunction()
 
 # ---- every test source is named by the CMakeLists.txt of its own folder
 # The folder's own list is the right place to look: that is where
-# raye_add_qtest() and add_test() live in this tree.
+# slate_add_qtest() and add_test() live in this tree.
 #
 # The folders are FOUND, not listed. An earlier version of this file
 # named three of them -- portal/tests, portal/qml/tests, cmake/tests --
@@ -81,7 +81,7 @@ foreach(dir IN LISTS folders)
         math(EXPR checked "${checked} + 1")
         names_file("${text}" "${name}" found)
         if(NOT found)
-            # raye_add_qtest() takes the stem, so accept that spelling too.
+            # slate_add_qtest() takes the stem, so accept that spelling too.
             get_filename_component(stem "${src}" NAME_WE)
             string(REGEX REPLACE "^test_" "" stem "${stem}")
             names_file("${text}" "${stem}" found)

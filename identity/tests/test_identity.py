@@ -15,10 +15,10 @@ import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-TOOL = ROOT / "raye-app-overrides"
+TOOL = ROOT / "slate-app-overrides"
 TABLE = ROOT / "identity.json"
 
-# Words nobody using Raye should read in the Start menu, search or Open with.
+# Words nobody using Slate should read in the Start menu, search or Open with.
 UPSTREAM = re.compile(
     r"\b(kde|plasma|wine|winetricks|konsole|kate|kcalc|okular|gwenview|haruna|elisa|ark|"
     r"spectacle|kolourpaint|kcharselect|krdc|skanpage|synaptic|btrfs|btop|htop|yakuake|"
@@ -67,15 +67,15 @@ class Table(unittest.TestCase):
     def setUp(self):
         self.table = json.loads(TABLE.read_text(encoding="utf-8"))["apps"]
 
-    def test_kdes_settings_leave_start_for_raye_settings(self):
+    def test_kdes_settings_leave_start_for_slate_settings(self):
         for desktop_id in ("systemsettings.desktop", "kdesystemsettings.desktop"):
             with self.subTest(desktop_id):
-                # Raye Settings does their work; the program stays for the
+                # Slate Settings does their work; the program stays for the
                 # pages of its own Settings opens
                 self.assertTrue(self.table[desktop_id].get("hidden"))
 
     def test_restore_points_stay_in_settings(self):
-        # Settings > Recovery does what Btrfs Assistant does; raye-desktop
+        # Settings > Recovery does what Btrfs Assistant does; slate-desktop
         # hides it, and this table must not show it again
         self.assertTrue(self.table["btrfs-assistant.desktop"].get("hidden"))
 
@@ -125,15 +125,15 @@ class Table(unittest.TestCase):
                 self.assertNotIn(name, seen, f"{desktop_id} and {seen.get(name)}")
                 seen[name] = desktop_id
 
-    def test_kde_clock_gives_way_to_raye_clock(self):
+    def test_kde_clock_gives_way_to_slate_clock(self):
         # both are called Clock: without this, Start lists two Clocks
         self.assertEqual(self.table["org.kde.kclock.desktop"].get("replaced_by"),
-                         "org.raye.clock.desktop")
+                         "org.slate.clock.desktop")
 
-    def test_skanpage_gives_way_to_raye_scan(self):
+    def test_skanpage_gives_way_to_slate_scan(self):
         # both are called Scan: without this, Start lists two Scans
         self.assertEqual(self.table["org.kde.skanpage.desktop"].get("replaced_by"),
-                         "org.raye.scan.desktop")
+                         "org.slate.scan.desktop")
 
 
 class Generator(unittest.TestCase):
@@ -158,7 +158,7 @@ class Generator(unittest.TestCase):
                 "name": {"en": "Task Manager", "fr": "Gestionnaire des tâches"},
                 "comment": {"en": "See what runs", "fr": "Voir ce qui tourne"},
                 "icon": "utilities-system-monitor",
-                "replaced_by": "org.raye.taskmanager.desktop",
+                "replaced_by": "org.slate.taskmanager.desktop",
             },
         }}), encoding="utf-8")
 
@@ -271,14 +271,14 @@ class Generator(unittest.TestCase):
         self.run_tool()
         self.assertTrue((self.output / "note.txt").exists())
 
-    def test_an_app_raye_replaced_is_hidden_and_keeps_no_name_of_its_own(self):
+    def test_an_app_slate_replaced_is_hidden_and_keeps_no_name_of_its_own(self):
         monitor = "[Desktop Entry]\nType=Application\nName=System Monitor\nExec=x\nIcon=y\n"
         self.write("org.kde.plasma-systemmonitor.desktop", monitor)
         self.run_tool()
         main = entry(self.output / "org.kde.plasma-systemmonitor.desktop")["Desktop Entry"]
         self.assertEqual(main["Name"], "Task Manager")
         self.assertNotIn("NoDisplay", main)
-        self.write("org.raye.taskmanager.desktop", monitor)
+        self.write("org.slate.taskmanager.desktop", monitor)
         self.run_tool()
         main = entry(self.output / "org.kde.plasma-systemmonitor.desktop")["Desktop Entry"]
         self.assertEqual(main["NoDisplay"], "true")
@@ -317,19 +317,19 @@ class EnvScript(unittest.TestCase):
         if value is not None:
             env["XDG_DATA_DIRS"] = value
         done = subprocess.run(
-            ["sh", "-c", f'. "{ROOT}/raye-app-overrides.sh"; printf %s "$XDG_DATA_DIRS"'],
+            ["sh", "-c", f'. "{ROOT}/slate-app-overrides.sh"; printf %s "$XDG_DATA_DIRS"'],
             env=env, check=True, capture_output=True, text=True)
         return done.stdout
 
     def test_overrides_come_first(self):
-        self.assertEqual(self.run_script("/a:/usr/share"), "/usr/share/raye/app-overrides:/a:/usr/share")
+        self.assertEqual(self.run_script("/a:/usr/share"), "/usr/share/slate/app-overrides:/a:/usr/share")
 
     def test_the_default_list_is_kept_when_nothing_is_set(self):
         self.assertEqual(self.run_script(None),
-                         "/usr/share/raye/app-overrides:/usr/local/share:/usr/share")
+                         "/usr/share/slate/app-overrides:/usr/local/share:/usr/share")
 
     def test_it_is_not_added_twice(self):
-        once = "/usr/share/raye/app-overrides:/usr/share"
+        once = "/usr/share/slate/app-overrides:/usr/share"
         self.assertEqual(self.run_script(once), once)
 
 

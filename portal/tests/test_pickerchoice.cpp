@@ -1,30 +1,30 @@
 // SPDX-FileCopyrightText: 2026 Raye Linux
 // SPDX-License-Identifier: LGPL-2.1-or-later
 
-#include "raye/pickerchoice.h"
+#include "slate/pickerchoice.h"
 
 #include <QTest>
 
-using namespace Raye;
+using namespace Slate;
 using namespace Qt::StringLiterals;
 
 class TestPickerChoice : public QObject
 {
     Q_OBJECT
 private Q_SLOTS:
-    void rayeWhenBuilt()
+    void slateWhenBuilt()
     {
         const PickerChoice choice = choosePicker(true, QString(), QByteArray());
-        QVERIFY(choice.raye);
-        QCOMPARE(choice.module, u"org.raye.portal.picker"_s);
+        QVERIFY(choice.slate);
+        QCOMPARE(choice.module, u"org.slate.portal.picker"_s);
         QCOMPARE(choice.component, u"SharePicker"_s);
-        QCOMPARE(choice.domain, u"xdg-desktop-portal-raye"_s);
+        QCOMPARE(choice.domain, u"xdg-desktop-portal-slate"_s);
     }
 
     void desktopWhenNotBuilt()
     {
         const PickerChoice choice = choosePicker(false, QString(), QByteArray());
-        QVERIFY(!choice.raye);
+        QVERIFY(!choice.slate);
         QCOMPARE(choice.module, u"org.kde.xdgdesktopportal"_s);
         QCOMPARE(choice.component, u"ScreenChooserDialog"_s);
         QCOMPARE(choice.domain, u"xdg-desktop-portal-kde"_s);
@@ -32,12 +32,12 @@ private Q_SLOTS:
 
     void userAsksForTheDesktopChooser()
     {
-        QVERIFY(!choosePicker(true, u"kde"_s, QByteArray()).raye);
-        QVERIFY(!choosePicker(true, u" KDE "_s, QByteArray()).raye);
-        QVERIFY(!choosePicker(true, QString(), "kde").raye);
-        // anything else keeps the Raye picker
-        QVERIFY(choosePicker(true, u"raye"_s, QByteArray()).raye);
-        QVERIFY(choosePicker(true, u"something"_s, "other").raye);
+        QVERIFY(!choosePicker(true, u"kde"_s, QByteArray()).slate);
+        QVERIFY(!choosePicker(true, u" KDE "_s, QByteArray()).slate);
+        QVERIFY(!choosePicker(true, QString(), "kde").slate);
+        // anything else keeps the Slate picker
+        QVERIFY(choosePicker(true, u"slate"_s, QByteArray()).slate);
+        QVERIFY(choosePicker(true, u"something"_s, "other").slate);
     }
 
     void cursorMode_data()

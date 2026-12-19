@@ -3,7 +3,7 @@
 
 #include "devicelist.h"
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 int DeviceList::rowCount(const QModelIndex &parent) const
@@ -36,4 +36,4 @@ void DeviceList::setDevices(const QVariantList &devices)
     });
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

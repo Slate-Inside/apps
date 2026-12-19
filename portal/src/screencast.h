@@ -13,7 +13,7 @@
 #include <QDBusObjectPath>
 #include "session.h"
 #include "waylandintegration.h"
-#include "raye/sharesessions.h"
+#include "slate/sharesessions.h"
 
 class QDBusMessage;
 
@@ -98,7 +98,7 @@ public:
     void setOptions(const QVariantMap &options);
 
     ScreenCastPortal::CursorModes cursorMode() const;
-    // Raye: "Share the pointer" in the picker can turn the pointer off
+    // Slate: "Share the pointer" in the picker can turn the pointer off
     void setCursorMode(ScreenCastPortal::CursorModes mode)
     {
         m_cursorMode = mode;
@@ -134,12 +134,12 @@ public:
     }
     void setStreams(const WaylandIntegration::Streams &streams);
 
-    // Raye: what the user chose, one per stream, for the sharing indicator
-    void setShareTargets(const QList<Raye::ShareTarget> &targets)
+    // Slate: what the user chose, one per stream, for the sharing indicator
+    void setShareTargets(const QList<Slate::ShareTarget> &targets)
     {
         m_shareTargets = targets;
     }
-    QList<Raye::ShareTarget> shareTargets() const
+    QList<Slate::ShareTarget> shareTargets() const
     {
         return m_shareTargets;
     }
@@ -161,7 +161,7 @@ private:
     void streamClosed();
 
     WaylandIntegration::Streams m_streams;
-    QList<Raye::ShareTarget> m_shareTargets;
+    QList<Slate::ShareTarget> m_shareTargets;
     friend class RemoteDesktopPortal;
 };
 

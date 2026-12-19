@@ -20,7 +20,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 struct AutostartEntry {
@@ -59,4 +59,4 @@ Impact impactForCpuUsec(qlonglong usec);
 // usage_usec of a cpu.stat file; -1 when absent.
 qlonglong parseCpuStatUsage(const QByteArray &cpuStat);
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

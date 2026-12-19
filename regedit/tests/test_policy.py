@@ -7,7 +7,7 @@ import pathlib
 import sys
 import xml.etree.ElementTree as ET
 
-POLICY = pathlib.Path(__file__).resolve().parent.parent / "src" / "org.raye.regedit.policy"
+POLICY = pathlib.Path(__file__).resolve().parent.parent / "src" / "org.slate.regedit.policy"
 
 
 def main():

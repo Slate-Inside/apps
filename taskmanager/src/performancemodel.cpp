@@ -7,7 +7,7 @@
 #include <QFile>
 #include <QNetworkInterface>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 namespace
@@ -330,4 +330,4 @@ double PerformanceModel::networkBitsPerSecond() const
     return m_netBits;
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

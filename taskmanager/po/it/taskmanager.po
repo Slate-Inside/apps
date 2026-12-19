@@ -1,4 +1,4 @@
-# Italian for Raye (taskmanager).
+# Italian for Slate (taskmanager).
 msgid ""
 msgstr ""
 "Project-Id-Version: taskmanager\n"
@@ -586,8 +586,8 @@ msgid "Run new task"
 msgstr "Esegui nuova attività"
 
 msgctxt "@info"
-msgid "Type the name of a program and Raye will open it for you."
-msgstr "Digita il nome di un programma e Raye lo aprirà."
+msgid "Type the name of a program and Slate will open it for you."
+msgstr "Digita il nome di un programma e Slate lo aprirà."
 
 msgctxt "@info"
 msgid "That program could not be found."

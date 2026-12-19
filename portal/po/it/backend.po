@@ -1,4 +1,4 @@
-# Italian for Raye (backend).
+# Italian for Slate (backend).
 msgid ""
 msgstr ""
 "Project-Id-Version: backend\n"

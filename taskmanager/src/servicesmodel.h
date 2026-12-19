@@ -18,7 +18,7 @@
 #include <QSet>
 #include <QTimer>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 class ServicesModel : public QAbstractListModel
@@ -77,4 +77,4 @@ private:
     QTimer m_timer;
 };
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

@@ -40,7 +40,7 @@ private Q_SLOTS:
     {
         QStandardPaths::setTestModeEnabled(true);
         m_config = m_tmp.filePath("config");
-        put("kdeglobals", "# keep me\n[General]\nColorScheme=BreezeDark\nAccentColor=123,60,255\n[KDE]\nSingleClick=false\n");
+        put("kdeglobals", "# keep me\n[General]\nColorScheme=BreezeDark\nAccentColor=102,107,119\n[KDE]\nSingleClick=false\n");
         put("gtk-3.0/settings.ini", "[Settings]\ngtk-font-name=Inter 10\n");
         put("locked", "[A]\nk[$i]=1\n");
     }
@@ -73,9 +73,9 @@ private Q_SLOTS:
         r.tree()->setPlaces(m_config, m_tmp.filePath("root"));
         const QByteArray before = get("kdeglobals");
         r.select(r.indexOfPath("HKEY_CURRENT_USER\\Config\\kdeglobals\\General"));
-        r.setValue("ColorScheme", "RayeNight");
-        QCOMPARE(get("kdeglobals"), QByteArray(before).replace("BreezeDark", "RayeNight"));
-        r.newValue("Text", "Name", "Raye");
+        r.setValue("ColorScheme", "SlateNight");
+        QCOMPARE(get("kdeglobals"), QByteArray(before).replace("BreezeDark", "SlateNight"));
+        r.newValue("Text", "Name", "Slate");
         r.deleteValue("AccentColor");
         QCOMPARE(r.values()->count(), 2);
         QVERIFY(r.canUndo());
@@ -85,7 +85,7 @@ private Q_SLOTS:
         QVERIFY(!r.canUndo());
         QCOMPARE(get("kdeglobals"), before);
         // every write kept a copy
-        QDir backups(QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + "/raye-regedit/backups");
+        QDir backups(QStandardPaths::writableLocation(QStandardPaths::GenericStateLocation) + "/slate-regedit/backups");
         QVERIFY(backups.exists());
     }
 
@@ -135,12 +135,12 @@ private Q_SLOTS:
         QCOMPARE(r.importSkipped(), 0);
         r.applyImport();
         QCOMPARE(get("kdeglobals").count("ColorScheme=BreezeDark"), 1);
-        QCOMPARE(get("kdeglobals").count("AccentColor=123,60,255"), 1);
+        QCOMPARE(get("kdeglobals").count("AccentColor=102,107,119"), 1);
         Q_UNUSED(before);
 
         QFile bad(m_tmp.filePath("bad.reg"));
         QVERIFY(bad.open(QIODevice::WriteOnly));
-        bad.write("Raye Registry Editor 1\n\n[HKEY_CURRENT_USER\\Config\\nothere\\G]\n\"a\"=\"b\"\n");
+        bad.write("Slate Registry Editor 1\n\n[HKEY_CURRENT_USER\\Config\\nothere\\G]\n\"a\"=\"b\"\n");
         bad.close();
         QCOMPARE(r.prepareImport(QUrl::fromLocalFile(bad.fileName())), 0);
         QCOMPARE(r.importSkipped(), 1);
@@ -175,16 +175,16 @@ private Q_SLOTS:
         write("/etc/xdg/mine", "[A]\nb=1\n");
         write("/etc/xdg/kwinrc.dpkg-dist", "[Windows]\nBorderSnapZone=12\n");
         write("/etc/systemd/system.conf", "[Manager]\nLogLevel=info\nDefaultEnvironment=\n");
-        write("/var/lib/dpkg/info/raye-theme.conffiles", "/etc/xdg/kwinrc\n");
+        write("/var/lib/dpkg/info/slate-theme.conffiles", "/etc/xdg/kwinrc\n");
         Registry r;
         r.tree()->setPlaces(m_config, root);
         QVERIFY(!r.indexOfPath("HKEY_LOCAL_MACHINE\\Defaults\\kwinrc.dpkg-dist").isValid());
         // straight to the file, never opened: still read only
         r.select(r.indexOfPath("HKEY_LOCAL_MACHINE\\Defaults\\kwinrc"));
         QVERIFY(!r.currentWritable());
-        QVERIFY(r.currentNote().contains("raye-theme"));
+        QVERIFY(r.currentNote().contains("slate-theme"));
         r.select(r.indexOfPath("HKEY_LOCAL_MACHINE\\Defaults\\kwinrc\\Windows"));
-        QVERIFY(r.currentNote().contains("raye-theme"));
+        QVERIFY(r.currentNote().contains("slate-theme"));
         QVERIFY(r.values()->lockedOf("BorderSnapZone"));
         r.select(r.indexOfPath("HKEY_LOCAL_MACHINE\\Defaults\\mine\\A"));
         QCOMPARE(r.currentNote(), QString());

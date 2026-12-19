@@ -17,16 +17,16 @@
 
 #include "debug.h"
 #include "desktopportal.h"
-#include "raye/sharesessions.h"
+#include "slate/sharesessions.h"
 
-#include <raye-apps-version.h>
+#include <slate-apps-version.h>
 
 #include <signal.h>
 
-#if RAYE_PORTAL_PICKER
+#if SLATE_PORTAL_PICKER
 #include <QtQml/QQmlExtensionPlugin>
-// Raye: the share picker is a static QML module linked in
-Q_IMPORT_QML_PLUGIN(org_raye_portal_pickerPlugin)
+// Slate: the share picker is a static QML module linked in
+Q_IMPORT_QML_PLUGIN(org_slate_portal_pickerPlugin)
 #endif
 
 using namespace Qt::StringLiterals;
@@ -48,11 +48,11 @@ int main(int argc, char *argv[])
     QCommandLineOption replaceOption(u"replace"_s, u"Replace running instance"_s);
     parser.addOption(replaceOption);
 
-    // Raye: its own name, so it runs next to the desktop's backend
-    KAboutData about(QStringLiteral("xdg-desktop-portal-raye"),
+    // Slate: its own name, so it runs next to the desktop's backend
+    KAboutData about(QStringLiteral("xdg-desktop-portal-slate"),
                      i18nc("@title the part of the system that shares the screen", "Screen sharing"),
-                     QStringLiteral(RAYE_APPS_VERSION));
-    about.setDesktopFileName(QStringLiteral("org.freedesktop.impl.portal.desktop.raye"));
+                     QStringLiteral(SLATE_APPS_VERSION));
+    about.setDesktopFileName(QStringLiteral("org.freedesktop.impl.portal.desktop.slate"));
     about.setupCommandLine(&parser);
     KAboutData::setApplicationData(about);
 
@@ -64,19 +64,19 @@ int main(int argc, char *argv[])
     const auto dbusQueueOption = parser.isSet(replaceOption) ? QDBusConnectionInterface::ReplaceExistingService : QDBusConnectionInterface::DontQueueService;
 
     QDBusConnection sessionBus = QDBusConnection::sessionBus();
-    if (sessionBus.interface()->registerService(u"org.freedesktop.impl.portal.desktop.raye"_s, dbusQueueOption, QDBusConnectionInterface::AllowReplacement)) {
+    if (sessionBus.interface()->registerService(u"org.freedesktop.impl.portal.desktop.slate"_s, dbusQueueOption, QDBusConnectionInterface::AllowReplacement)) {
         DesktopPortal *desktopPortal = new DesktopPortal(&a);
         if (sessionBus.registerObject(QStringLiteral("/org/freedesktop/portal/desktop"), desktopPortal, QDBusConnection::ExportAdaptors)) {
             qCDebug(XdgDesktopPortalKde) << "Desktop portal registered successfully";
         } else {
             qCDebug(XdgDesktopPortalKde) << "Failed to register desktop portal";
         }
-        // Raye: what is shared, for the sharing indicator
-        if (!Raye::ShareSessions::instance()->exportOn(sessionBus)) {
+        // Slate: what is shared, for the sharing indicator
+        if (!Slate::ShareSessions::instance()->exportOn(sessionBus)) {
             qCWarning(XdgDesktopPortalKde) << "Failed to export the list of shared screens";
         }
     } else {
-        qCDebug(XdgDesktopPortalKde) << "Failed to register org.freedesktop.impl.portal.desktop.raye service";
+        qCDebug(XdgDesktopPortalKde) << "Failed to register org.freedesktop.impl.portal.desktop.slate service";
         return 1;
     }
 

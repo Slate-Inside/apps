@@ -9,7 +9,7 @@
 #include <QString>
 #include <QStringList>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 struct ServiceRow {
@@ -34,4 +34,4 @@ QList<ServiceRow> mergeServices(const QList<QStringList> &units, const QList<QSt
 // gives is already escaped ("cups-browsed.service"), and is used as it is
 QString serviceProcsFile(const QString &unit, const QString &cgroupRoot = QStringLiteral("/sys/fs/cgroup"));
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

@@ -9,7 +9,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as QQC2
 import QtQuick.Layouts
-import org.raye.ui
+import org.slate.ui
 
 QQC2.ScrollView {
     id: page
@@ -66,7 +66,7 @@ QQC2.ScrollView {
             title: i18nc("@label", "NVIDIA Control Panel")
             description: page.model.nvidiaPanel
                          ? i18nc("@info", "Change this card's settings: performance, displays, color and more.")
-                         : i18nc("@info", "It comes with the NVIDIA driver, which Raye installs when the PC is online. Check Settings > Raye Update > Optional updates.")
+                         : i18nc("@info", "It comes with the NVIDIA driver, which Slate installs when the PC is online. Check Settings > Slate Update > Optional updates.")
             AccentButton {
                 visible: page.model.nvidiaPanel
                 text: i18nc("@action:button", "Open")

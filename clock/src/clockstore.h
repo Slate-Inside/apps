@@ -4,13 +4,13 @@
 // Where the clock keeps things, and how they are written: each file whole,
 // through a temporary file and a rename.
 //
-//   ~/.local/share/raye-clock/alarms.json      the alarms
-//   ~/.local/share/raye-clock/timers.json      the timers
-//   ~/.local/share/raye-clock/stopwatch.json   the stopwatch and its laps
-//   ~/.local/state/raye-clock/rings.json       what rang, and the snoozes
-//   ~/.local/state/raye-clock/wake             when the PC was last set to wake
-//   ~/.config/raye/raye-clock.conf             the world clocks, window choices
-//   ~/.config/systemd/user/raye-clock-ring.timer   the next ring
+//   ~/.local/share/slate-clock/alarms.json      the alarms
+//   ~/.local/share/slate-clock/timers.json      the timers
+//   ~/.local/share/slate-clock/stopwatch.json   the stopwatch and its laps
+//   ~/.local/state/slate-clock/rings.json       what rang, and the snoozes
+//   ~/.local/state/slate-clock/wake             when the PC was last set to wake
+//   ~/.config/slate/slate-clock.conf             the world clocks, window choices
+//   ~/.config/systemd/user/slate-clock-ring.timer   the next ring
 
 #pragma once
 

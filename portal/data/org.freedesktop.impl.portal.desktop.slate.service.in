@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.freedesktop.impl.portal.desktop.slate
+Exec=@KDE_INSTALL_FULL_LIBEXECDIR@/xdg-desktop-portal-slate
+SystemdService=xdg-desktop-portal-slate.service

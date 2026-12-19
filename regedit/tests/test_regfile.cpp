@@ -20,7 +20,7 @@ private Q_SLOTS:
             {"HKEY_CURRENT_USER\\Desktop\\org\\gnome\\desktop\\interface", {{"color-scheme", false, true, "'prefer-dark'"}}},
         };
         const QString text = writeRegFile(in);
-        QVERIFY(text.startsWith("Raye Registry Editor 1\n\n[HKEY_CURRENT_USER\\Config\\kdeglobals\\General]\n\"AccentColor\"=\"123,60,255\"\n"));
+        QVERIFY(text.startsWith("Slate Registry Editor 1\n\n[HKEY_CURRENT_USER\\Config\\kdeglobals\\General]\n\"AccentColor\"=\"123,60,255\"\n"));
         QVERIFY(text.contains("\"Old\"=-\n"));
         QVERIFY(text.contains("\"color-scheme\"=gvariant:'prefer-dark'\n"));
         const auto out = readRegFile(text);
@@ -40,12 +40,12 @@ private Q_SLOTS:
         int line = 0;
         QVERIFY(!readRegFile("Windows Registry Editor Version 5.00\n", &error, &line));
         QCOMPARE(line, 1);
-        QVERIFY(!readRegFile("Raye Registry Editor 1\n\"a\"=\"b\"\n", &error, &line));
+        QVERIFY(!readRegFile("Slate Registry Editor 1\n\"a\"=\"b\"\n", &error, &line));
         QCOMPARE(line, 2);
-        QVERIFY(!readRegFile("Raye Registry Editor 1\n[K]\n\"a\"=\"b\n", &error, &line));
+        QVERIFY(!readRegFile("Slate Registry Editor 1\n[K]\n\"a\"=\"b\n", &error, &line));
         QCOMPARE(line, 3);
-        QVERIFY(!readRegFile("Raye Registry Editor 1\n[K]\n\"a\"=\"b\" junk\n", &error, &line));
-        QVERIFY(readRegFile("Raye Registry Editor 1\r\n\r\n; comment\r\n[K]\r\n\"a\"=\"b\"\r\n"));
+        QVERIFY(!readRegFile("Slate Registry Editor 1\n[K]\n\"a\"=\"b\" junk\n", &error, &line));
+        QVERIFY(readRegFile("Slate Registry Editor 1\r\n\r\n; comment\r\n[K]\r\n\"a\"=\"b\"\r\n"));
     }
 };
 

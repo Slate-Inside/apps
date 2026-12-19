@@ -10,7 +10,7 @@
 #include <QStringList>
 #include <QTimer>
 
-// Opens what an item of the Control Panel points at: a page of Raye
+// Opens what an item of the Control Panel points at: a page of Slate
 // Settings (by its id in Settings' layout.json), or a program.
 class Launcher : public QObject
 {

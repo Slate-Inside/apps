@@ -1,4 +1,4 @@
-# Spanish for Raye (regedit).
+# Spanish for Slate (regedit).
 msgid ""
 msgstr ""
 "Project-Id-Version: regedit\n"
@@ -319,8 +319,8 @@ msgid "Export registry file"
 msgstr "Exportar archivo del Registro"
 
 msgctxt "@item file type"
-msgid "Registry files (*.rayereg)"
-msgstr "Archivos del Registro (*.rayereg)"
+msgid "Registry files (*.slatereg)"
+msgstr "Archivos del Registro (*.slatereg)"
 
 msgctxt "@title:window"
 msgid "Import registry file"

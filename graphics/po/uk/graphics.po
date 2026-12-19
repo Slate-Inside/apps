@@ -1,4 +1,4 @@
-# Ukrainian for Raye (graphics).
+# Ukrainian for Slate (graphics).
 msgid ""
 msgstr ""
 "Project-Id-Version: graphics\n"
@@ -200,8 +200,8 @@ msgid "Change this card's settings: performance, displays, color and more."
 msgstr "Змінюйте параметри цієї карти: швидкодію, дисплеї, кольори тощо."
 
 msgctxt "@info"
-msgid "It comes with the NVIDIA driver, which Raye installs when the PC is online. Check Settings > Raye Update > Optional updates."
-msgstr "Вона постачається з драйвером NVIDIA, який Raye встановлює, коли ПК у мережі. Перевірте Параметри > Оновлення Raye > Додаткові оновлення."
+msgid "It comes with the NVIDIA driver, which Slate installs when the PC is online. Check Settings > Slate Update > Optional updates."
+msgstr "Вона постачається з драйвером NVIDIA, який Slate встановлює, коли ПК у мережі. Перевірте Параметри > Оновлення Slate > Додаткові оновлення."
 
 msgctxt "@action:button"
 msgid "Open"

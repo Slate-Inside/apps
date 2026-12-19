@@ -1,9 +1,9 @@
 # French words of the graphics panel.
 msgid ""
 msgstr ""
-"Project-Id-Version: raye-graphics\n"
+"Project-Id-Version: slate-graphics\n"
 "PO-Revision-Date: 2026-11-18 12:00+0000\n"
-"Last-Translator: Raye Linux\n"
+"Last-Translator: SlateOS\n"
 "Language-Team: French\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
@@ -203,8 +203,8 @@ msgid "Change this card's settings: performance, displays, color and more."
 msgstr "Modifier les paramètres de cette carte : performances, écrans, couleurs et plus."
 
 msgctxt "@info"
-msgid "It comes with the NVIDIA driver, which Raye installs when the PC is online. Check Settings > Raye Update > Optional updates."
-msgstr "Il est fourni avec le pilote NVIDIA, que Raye installe dès que le PC est en ligne. Voir Paramètres > Raye Update > Mises à jour facultatives."
+msgid "It comes with the NVIDIA driver, which Slate installs when the PC is online. Check Settings > Slate Update > Optional updates."
+msgstr "Il est fourni avec le pilote NVIDIA, que Slate installe dès que le PC est en ligne. Voir Paramètres > Slate Update > Mises à jour facultatives."
 
 msgctxt "@action:button"
 msgid "Open"

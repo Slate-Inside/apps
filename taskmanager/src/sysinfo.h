@@ -14,7 +14,7 @@
 #include <QList>
 #include <QString>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 // One "cpu" or "cpuN" line of /proc/stat.
@@ -156,4 +156,4 @@ QList<GpuInfo> readGpus(const QString &sysRoot, const QByteArray &pciIds);
 // "Vendor Device" for two hex ids, from pci.ids. Empty when unknown.
 QString pciName(const QByteArray &pciIds, const QString &vendor, const QString &device);
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

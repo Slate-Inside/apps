@@ -3,7 +3,7 @@
 
 // The share picker: its logic (PickerLogic.js), then the window itself
 // with fake screens and windows, loaded the way the backend loads it.
-// The window part needs org.raye.ui (raye-style, or the theme's source
+// The window part needs org.slate.ui (slate-style, or the theme's source
 // tree next to this repo); without it those tests are skipped.
 
 #include "fakesources.h"
@@ -21,7 +21,7 @@
 
 #include <memory>
 
-Q_IMPORT_QML_PLUGIN(org_raye_portal_pickerPlugin)
+Q_IMPORT_QML_PLUGIN(org_slate_portal_pickerPlugin)
 
 using namespace Qt::StringLiterals;
 
@@ -96,7 +96,7 @@ class TestSharePicker : public QObject
 
     std::unique_ptr<QQmlEngine> m_logicEngine;
     QObject *m_logic = nullptr;
-    QString m_rayeUi;
+    QString m_slateUi;
 
     QVariant logic(const QString &function, const QVariantList &args)
     {
@@ -121,7 +121,7 @@ class TestSharePicker : public QObject
     {
         Picker p;
         p.engine = std::make_unique<QQmlApplicationEngine>();
-        PickerLoader::findRayeUi(*p.engine);
+        PickerLoader::findSlateUi(*p.engine);
         const bool screens = (o.sourceTypes & (Monitor | Virtual)) != 0;
         const bool windows = (o.sourceTypes & Window) != 0;
         if (screens) {
@@ -162,9 +162,9 @@ class TestSharePicker : public QObject
         return p;
     }
 
-#define NEED_RAYE_UI()                                                                                                                                         \
-    if (m_rayeUi.isEmpty())                                                                                                                                    \
-    QSKIP("org.raye.ui is not installed and the theme's source tree is not next to this repo")
+#define NEED_SLATE_UI()                                                                                                                                         \
+    if (m_slateUi.isEmpty())                                                                                                                                    \
+    QSKIP("org.slate.ui is not installed and the theme's source tree is not next to this repo")
 
 private Q_SLOTS:
     void initTestCase()
@@ -174,7 +174,7 @@ private Q_SLOTS:
         QQmlComponent component(m_logicEngine.get());
         component.setData(
             "import QtQuick\n"
-            "import \"qrc:/qt/qml/org/raye/portal/picker/PickerLogic.js\" as L\n"
+            "import \"qrc:/qt/qml/org/slate/portal/picker/PickerLogic.js\" as L\n"
             "QtObject { function call(name, args) { return L[name].apply(null, args) } }\n",
             QUrl(u"logic.qml"_s));
         m_logic = component.create();
@@ -182,8 +182,8 @@ private Q_SLOTS:
         m_logic->setParent(m_logicEngine.get());
 
         QQmlApplicationEngine probe;
-        m_rayeUi = PickerLoader::findRayeUi(probe);
-        qInfo() << "org.raye.ui:" << (m_rayeUi.isEmpty() ? u"not found"_s : m_rayeUi);
+        m_slateUi = PickerLoader::findSlateUi(probe);
+        qInfo() << "org.slate.ui:" << (m_slateUi.isEmpty() ? u"not found"_s : m_slateUi);
     }
 
     // --- logic ----------------------------------------------------------
@@ -281,7 +281,7 @@ private Q_SLOTS:
 
     void loadsWithTheContract()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Picker p = open({});
         QVERIFY(p.window);
         QCOMPARE(p.window->width(), 760);
@@ -299,7 +299,7 @@ private Q_SLOTS:
 
     void headline()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         {
             Picker p = open({});
             QVERIFY(p.window);
@@ -324,7 +324,7 @@ private Q_SLOTS:
 
     void cardsAndLabels()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Options o;
         o.screens = {{2560, 1440}, {1920, 1080}};
         Picker p = open(o);
@@ -350,7 +350,7 @@ private Q_SLOTS:
 
     void manyWindows()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Options o;
         o.windows = 30;
         o.screens = {{1920, 1080}, {1920, 1080}, {1920, 1080}, {1920, 1080}, {1920, 1080}, {1920, 1080}};
@@ -365,7 +365,7 @@ private Q_SLOTS:
     // never as markup (rich text could even fetch a picture from the web)
     void titlesAreNotMarkup()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Options o;
         o.windowTitles = {u"<img src=\"https://example.com/x.png\"><b>Bold</b>"_s, u"   "_s};
         o.appName = u"<b>Evil</b>"_s;
@@ -387,7 +387,7 @@ private Q_SLOTS:
 
     void noWindows()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Options o;
         o.sourceTypes = Window;
         o.windows = 0;
@@ -402,7 +402,7 @@ private Q_SLOTS:
 
     void singleChoice()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Options o;
         o.screens = {{2560, 1440}, {1920, 1080}};
         Picker p = open(o);
@@ -426,7 +426,7 @@ private Q_SLOTS:
 
     void severalChoices()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Options o;
         o.screens = {{2560, 1440}, {1920, 1080}};
         o.multiple = true;
@@ -453,7 +453,7 @@ private Q_SLOTS:
 
     void preselectsTheOnlyScreen()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Options o;
         o.sourceTypes = Monitor;
         Picker p = open(o);
@@ -477,7 +477,7 @@ private Q_SLOTS:
 
     void shareAndCancel()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Picker p = open({});
         QVERIFY(p.window);
         QSignalSpy accepted(p.window, SIGNAL(accept()));
@@ -507,7 +507,7 @@ private Q_SLOTS:
 
     void keyboard()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         Options o;
         o.screens = {{2560, 1440}, {1920, 1080}};
         Picker p = open(o);
@@ -549,7 +549,7 @@ private Q_SLOTS:
 
     void options()
     {
-        NEED_RAYE_UI();
+        NEED_SLATE_UI();
         {
             Options o;
             o.cursorMode = 1;
@@ -579,8 +579,8 @@ private Q_SLOTS:
     // last: it changes the language of the process
     void french()
     {
-        NEED_RAYE_UI();
-        if (!PickerLoader::useCatalog(u"fr"_s, QStringLiteral(RAYE_PICKER_MO))) {
+        NEED_SLATE_UI();
+        if (!PickerLoader::useCatalog(u"fr"_s, QStringLiteral(SLATE_PICKER_MO))) {
             QSKIP("no compiled French catalog, or no UTF-8 locale installed for gettext");
         }
         Options o;

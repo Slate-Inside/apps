@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A package whose QML imports org.raye.ui depends on raye-style, which
+"""A package whose QML imports org.slate.ui depends on slate-style, which
 ships that module: without it the window never loads.
 
     python3 tests/test_style_depends.py
@@ -10,8 +10,8 @@ import sys
 import unittest
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-APP = re.compile(r"^raye_add_app\((\w+)\s+PACKAGE\s+([\w.-]+)(?![^)]*NOT_WRITTEN_YET)", re.M)
-EXTRA = {"portal": "xdg-desktop-portal-raye"}
+APP = re.compile(r"^slate_add_app\((\w+)\s+PACKAGE\s+([\w.-]+)(?![^)]*NOT_WRITTEN_YET)", re.M)
+EXTRA = {"portal": "xdg-desktop-portal-slate"}
 
 
 def depends(package):
@@ -30,9 +30,9 @@ class StyleDepends(unittest.TestCase):
         self.assertIn("taskmanager", folders)
         missing = []
         for folder, package in sorted(folders.items()):
-            uses = any("import org.raye.ui" in q.read_text() for q in (REPO / folder).rglob("*.qml")
+            uses = any("import org.slate.ui" in q.read_text() for q in (REPO / folder).rglob("*.qml")
                        if "tests" not in q.relative_to(REPO).parts)
-            if uses and not re.search(r"\braye-style\b", depends(package)):
+            if uses and not re.search(r"\bslate-style\b", depends(package)):
                 missing.append(package)
         self.assertEqual(missing, [])
 

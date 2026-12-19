@@ -16,7 +16,7 @@
 
 #include <cmath>
 
-namespace Raye::Graphics
+namespace Slate::Graphics
 {
 
 struct DpmLevel {
@@ -102,4 +102,4 @@ Limits readLimits(const Card &card);
 // the temperature a fan curve follows: the junction if there is one
 double curveTemperature(const Reading &r);
 
-} // namespace Raye::Graphics
+} // namespace Slate::Graphics

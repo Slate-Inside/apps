@@ -17,7 +17,7 @@
 #include <QQmlEngine>
 #include <QSet>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 class ProcessGroupsModel : public DiffableListModel
@@ -25,7 +25,7 @@ class ProcessGroupsModel : public DiffableListModel
     Q_OBJECT
     QML_ELEMENT
 
-    Q_PROPERTY(Raye::TaskManager::ProcessModel *source READ source WRITE setSource NOTIFY sourceChanged)
+    Q_PROPERTY(Slate::TaskManager::ProcessModel *source READ source WRITE setSource NOTIFY sourceChanged)
     Q_PROPERTY(QString filter READ filter WRITE setFilter NOTIFY filterChanged)
     // "name", "cpu", "memory", "disk", "pid"
     Q_PROPERTY(QString sortColumn READ sortColumn WRITE setSortColumn NOTIFY sortChanged)
@@ -88,4 +88,4 @@ private:
     bool m_sortDescending = false;
 };
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

@@ -12,8 +12,8 @@
 
 #include "region-select/SelectionEditor.h"
 
-#include "raye/appidentity.h"
-#include "raye/pickerchoice.h"
+#include "slate/appidentity.h"
+#include "slate/pickerchoice.h"
 
 #include <KLocalizedString>
 #include <KWayland/Client/plasmawindowmanagement.h>
@@ -266,20 +266,20 @@ ScreenChooserDialog::ScreenChooserDialog(const QString &appName, bool multiple, 
     }
     props.insert(u"mainText"_s, mainText);
 
-    // Raye: the Raye picker when it is built in, with what it needs to say
+    // Slate: the Slate picker when it is built in, with what it needs to say
     // "Discord wants to share your screen"; the desktop's chooser otherwise
-    const Raye::PickerChoice picker = Raye::currentPicker();
-    if (picker.raye) {
-        QVariantMap rayeProps = props;
-        const Raye::AppIdentity app = Raye::appIdentity(appName);
-        rayeProps.insert(u"appId"_s, appName);
-        rayeProps.insert(u"appName"_s, app.name);
-        rayeProps.insert(u"appIconName"_s, app.iconName);
-        rayeProps.insert(u"appKnown"_s, app.known);
-        rayeProps.insert(u"sourceTypes"_s, uint(types));
-        rayeProps.insert(u"cursorMode"_s, cursorMode);
-        rayeProps.insert(u"persistRequested"_s, persistRequested);
-        create(picker.module, picker.component, rayeProps, picker.domain);
+    const Slate::PickerChoice picker = Slate::currentPicker();
+    if (picker.slate) {
+        QVariantMap slateProps = props;
+        const Slate::AppIdentity app = Slate::appIdentity(appName);
+        slateProps.insert(u"appId"_s, appName);
+        slateProps.insert(u"appName"_s, app.name);
+        slateProps.insert(u"appIconName"_s, app.iconName);
+        slateProps.insert(u"appKnown"_s, app.known);
+        slateProps.insert(u"sourceTypes"_s, uint(types));
+        slateProps.insert(u"cursorMode"_s, cursorMode);
+        slateProps.insert(u"persistRequested"_s, persistRequested);
+        create(picker.module, picker.component, slateProps, picker.domain);
     }
     if (!m_theDialog) {
         // a picker that does not load must not stop the share: fall back

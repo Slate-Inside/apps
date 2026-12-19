@@ -24,7 +24,7 @@
 #include <sys/resource.h>
 #include <unistd.h>
 
-namespace Raye::TaskManager
+namespace Slate::TaskManager
 {
 
 namespace
@@ -754,4 +754,4 @@ ProcessModel::EfficiencyResult ProcessModel::setEfficiency(int pid, bool on)
     return Refused;
 }
 
-} // namespace Raye::TaskManager
+} // namespace Slate::TaskManager

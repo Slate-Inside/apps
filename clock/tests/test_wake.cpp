@@ -63,9 +63,9 @@ private Q_SLOTS:
         const QByteArray unit = Wake::timerUnit(local(18, 7).toSecsSinceEpoch());
         QVERIFY(unit.contains("OnCalendar=2026-11-18 12:00:00 UTC"));
         QVERIFY(unit.contains("WakeSystem=true"));
-        QVERIFY(unit.contains("Unit=raye-clock-wake.service"));
+        QVERIFY(unit.contains("Unit=slate-clock-wake.service"));
         QVERIFY(!unit.contains("Persistent=true"));
-        QCOMPARE(Wake::unitName(1000), QStringLiteral("raye-clock-wake-1000.timer"));
+        QCOMPARE(Wake::unitName(1000), QStringLiteral("slate-clock-wake-1000.timer"));
     }
 
     void helper_refuses_odd_times()
