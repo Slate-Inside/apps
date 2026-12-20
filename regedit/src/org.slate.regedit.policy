@@ -3,7 +3,7 @@
  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
 <policyconfig>
   <vendor>SlateOS</vendor>
-  <vendor_url>https://slateos.invalid</vendor_url>
+  <vendor_url>https://slateinside.com</vendor_url>
   <action id="org.slate.regedit.write">
     <description>Change a system setting in the Registry Editor</description>
     <description xml:lang="fr">Modifier un paramètre du système dans l’Éditeur du Registre</description>
