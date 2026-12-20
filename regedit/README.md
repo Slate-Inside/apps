@@ -127,7 +127,7 @@ for a few minutes). The helper:
     Slate Registry Editor 1
 
     [HKEY_CURRENT_USER\Config\kdeglobals\General]
-    "AccentColor"="123,60,255"
+    "AccentColor"="102,107,119"
     "Name"=-
 
     [HKEY_CURRENT_USER\Desktop\org\gnome\desktop\interface]

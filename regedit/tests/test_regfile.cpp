@@ -16,11 +16,11 @@ private Q_SLOTS:
     {
         const QList<RegSection> in{
             {"HKEY_CURRENT_USER\\Config\\kdeglobals\\General",
-             {{"AccentColor", false, false, "123,60,255"}, {"Quote \"x\"", false, false, "a\\b\nc"}, {"Old", true, false, {}}}},
+             {{"AccentColor", false, false, "102,107,119"}, {"Quote \"x\"", false, false, "a\\b\nc"}, {"Old", true, false, {}}}},
             {"HKEY_CURRENT_USER\\Desktop\\org\\gnome\\desktop\\interface", {{"color-scheme", false, true, "'prefer-dark'"}}},
         };
         const QString text = writeRegFile(in);
-        QVERIFY(text.startsWith("Slate Registry Editor 1\n\n[HKEY_CURRENT_USER\\Config\\kdeglobals\\General]\n\"AccentColor\"=\"123,60,255\"\n"));
+        QVERIFY(text.startsWith("Slate Registry Editor 1\n\n[HKEY_CURRENT_USER\\Config\\kdeglobals\\General]\n\"AccentColor\"=\"102,107,119\"\n"));
         QVERIFY(text.contains("\"Old\"=-\n"));
         QVERIFY(text.contains("\"color-scheme\"=gvariant:'prefer-dark'\n"));
         const auto out = readRegFile(text);

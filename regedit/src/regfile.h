@@ -13,7 +13,7 @@
 //   Slate Registry Editor 1
 //
 //   [HKEY_CURRENT_USER\Config\kdeglobals\General]
-//   "AccentColor"="123,60,255"
+//   "AccentColor"="102,107,119"
 //   "Old"=-
 //   "color-scheme"=gvariant:'prefer-dark'
 namespace Reg

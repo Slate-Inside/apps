@@ -132,8 +132,8 @@ private Q_SLOTS:
         QCOMPARE(guessType("yes", Format::Ini), ValueType::YesNo);
         QCOMPARE(guessType("yes", Format::KConfig), ValueType::Text);
         QCOMPARE(guessType("-12", Format::Shell), ValueType::Number);
-        QCOMPARE(guessType("123,60,255", Format::KConfig), ValueType::List);
-        QCOMPARE(guessType("123,60,255", Format::Ini), ValueType::Text);
+        QCOMPARE(guessType("102,107,119", Format::KConfig), ValueType::List);
+        QCOMPARE(guessType("102,107,119", Format::Ini), ValueType::Text);
         QVERIFY(fitsType("true", "false", ValueType::YesNo));
         QVERIFY(!fitsType("true", "no", ValueType::YesNo));
         QVERIFY(fitsType("no", "yes", ValueType::YesNo));
